@@ -10,7 +10,7 @@ Most of this tech stack had a recent major version, so your training data is lik
 
 ## Deployment
 
-The app runs on Cloudflare Workers, configured in `wrangler.jsonc` and deployed by the GitHub Actions workflows in `.github/workflows/`. Server code runs in the Workers runtime, not Node. Check the Cloudflare and SvelteKit adapter docs before changing deployment or adding bindings.
+The app runs on Cloudflare Workers, configured in `wrangler.jsonc` and deployed by the GitHub Actions workflows in `.github/workflows/`.
 
 ## Skills
 
