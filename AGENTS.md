@@ -10,13 +10,7 @@ Most of this tech stack had a recent major version, so your training data is lik
 
 ## Deployment
 
-The app runs on Cloudflare Workers through `@sveltejs/adapter-cloudflare`. The Worker is configured in `wrangler.jsonc`.
-
-- GitHub Actions deploys every push to `main` to production (`.github/workflows/deploy-production.yml`).
-- Every pull request from this repository gets its own Workers Preview named `pr-<number>`, shown on the pull request as a deployment (`.github/workflows/deploy-preview.yml`).
-- Server code runs in the Workers runtime, not Node, so check that any dependency or Node API you add works there.
-- Cloudflare bindings (env vars, KV, D1, R2 and so on) are declared in `wrangler.jsonc` and reached through `event.platform.env` in server code. Type them in `App.Platform` in `src/app.d.ts`.
-- To try the production build in the Workers runtime locally, run `npm run build` and then `npx wrangler dev`.
+The app runs on Cloudflare Workers, configured in `wrangler.jsonc` and deployed by the GitHub Actions workflows in `.github/workflows/`. Server code runs in the Workers runtime, not Node. Check the Cloudflare and SvelteKit adapter docs before changing deployment or adding bindings.
 
 ## Skills
 
