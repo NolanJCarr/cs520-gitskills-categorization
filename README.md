@@ -2,6 +2,8 @@
 
 A SvelteKit web app
 
+Live at **[cs520.nolantatum6.workers.dev](https://cs520.nolantatum6.workers.dev)**
+
 ## Tech Stack
 
 - **[Svelte](https://svelte.dev)** (Svelte 5) - frontend framework
