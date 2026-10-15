@@ -1,5 +1,5 @@
 {
-	"name": "cs520-gitskills-categorization",
+	"name": "cs520",
 	"main": ".svelte-kit/cloudflare/_worker.js",
 	"compatibility_date": "2026-10-01",
 	"assets": {
