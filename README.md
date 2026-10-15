@@ -8,6 +8,7 @@ A SvelteKit web app
 - **[SvelteKit](https://svelte.dev/docs/kit)** (SvelteKit 3) - full-stack framework
 - **[Tailwind CSS](https://tailwindcss.com)** (Tailwind 4) - styling
 - **[shadcn-svelte](https://shadcn-svelte.com)** - UI components (built on **[bits-ui](https://bits-ui.com)**)
+- **[Cloudflare Workers](https://developers.cloudflare.com/workers)** - hosting, deployed with GitHub Actions (production on `main`, a preview per pull request)
 
 ## Getting Started
 
