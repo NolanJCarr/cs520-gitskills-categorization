@@ -21,3 +21,6 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Local pipeline data (DuckDB file, raw downloads); large and license-restricted
+/data

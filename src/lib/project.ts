@@ -1,0 +1,117 @@
+// Hand-maintained project narrative: research questions, milestones and the decision log.
+// Update this file as the project moves; the Overview and Process pages render it.
+
+export type Status = 'done' | 'active' | 'next' | 'later';
+
+export const project = {
+	title: 'What do developers codify in agent skills?',
+	course: 'CS 520, UMass Amherst, Fall 2026',
+	track: 'MSR 2027 Mining Challenge: GitSkills dataset',
+	team: ['Nolan Carreiro', 'Walter Lloyd', 'Oleg Polin', 'Grigory Shvechkov'],
+	summary:
+		'Agent skills (SKILL.md files) package instructions that coding agents load on demand. Developers copy them between repositories by hand, since there is no package manager. We build a taxonomy of what skills are for and where they live, then measure which purposes spread by copying and which are written again from scratch, and whether the most reinvented ones could be one shared skill.'
+};
+
+export const researchQuestions: { id: string; title: string; question: string; method: string; status: Status }[] = [
+	{
+		id: 'RQ1',
+		title: 'What do developers codify?',
+		question: 'What purposes do skills serve, and in which repository contexts (operational projects, catalogs, templates, demos, personal setups) do they appear?',
+		method: 'Two-level purpose taxonomy and a repository-context taxonomy, applied to every unique skill with Claude Haiku 5.5 and checked by human review.',
+		status: 'active'
+	},
+	{
+		id: 'RQ2',
+		title: 'Reuse or reinvention?',
+		question: 'For each purpose, how much spreads by verbatim copying versus being written again from scratch by unrelated repositories?',
+		method: 'Exact copies by content hash, near copies by text similarity, reinventions as same-task skills with low similarity across unrelated owners.',
+		status: 'next'
+	},
+	{
+		id: 'RQ3',
+		title: 'Can it be generalized?',
+		question: 'For the most reinvented purposes, what is shared core versus project-specific binding, and how many variants could one consolidated skill cover?',
+		method: 'Case study of the 3 to 5 most reinvented tasks from RQ2: compare variants section by section.',
+		status: 'later'
+	}
+];
+
+export const milestones: { date: string; title: string; detail: string; status: Status }[] = [
+	{ date: '2026-09-24', title: 'Team and project chosen', detail: 'MSR 2027 Mining Challenge, GitSkills dataset.', status: 'done' },
+	{ date: '2026-10-13', title: 'Project plan submitted', detail: 'One-page plan with research questions, experiments and risks.', status: 'done' },
+	{ date: '2026-10-17', title: 'Research and pipeline design', detail: 'Related work, dataset deep dive, method and architecture decisions (see the decision log).', status: 'done' },
+	{ date: '2026-10-18', title: 'Pilot pipeline', detail: 'Sample and full metadata loaded, GitHub signals fetched for the 11.8k sample repositories, pilots 1 and 2 (100 skills each, purpose-v1 then v2) with their repository contexts.', status: 'active' },
+	{ date: 'Oct–Nov', title: 'Taxonomy iteration', detail: 'Revise the codebook from pilot runs until "Other" is under 5% and categories are stable.', status: 'next' },
+	{ date: '2026-11-05', title: 'Mid-point check-in', detail: 'Pilot results for RQ1 and the RQ2 method.', status: 'next' },
+	{ date: 'November', title: 'Human review and full run', detail: '~100 reviewed labels, then all 1.88M unique skills and 282k repositories.', status: 'later' },
+	{ date: 'Nov–Dec', title: 'RQ2 and RQ3 analysis', detail: 'Copy versus reinvention per purpose; consolidation case study.', status: 'later' },
+	{ date: '2026-12-15', title: 'Final report', detail: 'Course deadline. The MSR challenge deadline (4 pages, anonymized) is Dec 23.', status: 'later' }
+];
+
+export const decisions: { date: string; topic: string; decision: string; why: string; alternatives: string }[] = [
+	{
+		date: '2026-10-17',
+		topic: 'Research questions',
+		decision: 'RQ1 and RQ2 in full, RQ3 as a focused case study.',
+		why: 'Accepted challenge papers have 2 to 3 RQs (median 2 across 17 papers from 2024–2026). Purpose taxonomies of skills already exist for marketplaces; GitHub-wide data, repository context and copy-versus-reinvention are new.',
+		alternatives: 'RQ1 only; all three in full depth.'
+	},
+	{
+		date: '2026-10-17',
+		topic: 'What to classify',
+		decision: 'One label per unique content (file SHA), pushed to every copy; pilot on the authors\' 13,000-skill uniform sample, then all 1.88M unique contents.',
+		why: '50.5% of the 3.8M files are byte-identical copies, so classifying unique contents avoids paying for copies. RQ2 needs every content labeled.',
+		alternatives: 'A ~200k stratified sample; the 13k sample only.'
+	},
+	{
+		date: '2026-10-17',
+		topic: 'Where the pipeline runs',
+		decision: 'Locally, in a DuckDB file that is never committed. Only small JSON summaries are committed and shown on this site.',
+		why: 'The dataset is parquet and the analysis is mostly GROUP BY over millions of rows, which DuckDB does well with no server. The database is several GB and many skill texts come from unlicensed repositories, so they are not re-hosted.',
+		alternatives: 'Cloudflare Workflows with D1 and R2 (needs a paid plan); SQLite; Postgres.'
+	},
+	{
+		date: '2026-10-17',
+		topic: 'Building the taxonomy',
+		decision: 'Start from a seed taxonomy (13 groups with 55 codes, plus 2 residual codes) drafted from prior work, and revise it from pilot runs.',
+		why: 'Faster than full open coding; prior taxonomies (SWEBOK, skill-marketplace studies, context-file studies) cover most of the space.',
+		alternatives: 'Hybrid LLM induction plus team open coding; fully LLM-induced taxonomy.'
+	},
+	{
+		date: '2026-10-17',
+		topic: 'Repository context signals',
+		decision: 'Dataset metadata plus README excerpt, topics and template flag fetched through the GitHub GraphQL API with the local gh login.',
+		why: 'The dataset has no READMEs. GraphQL fetches 50 repositories per query: about 15 minutes for the pilot, 4 to 8 hours for all 282k repositories.',
+		alternatives: 'Dataset metadata only; one REST call per repository (~56 hours).'
+	},
+	{
+		date: '2026-10-17',
+		topic: 'Validation',
+		decision: 'Human review of ~100 random labels per final run: a blind one-click guess of the top-level group, then a verdict on the model\'s label.',
+		why: 'Reviewers who see the model\'s label first tend to accept it (anchoring), which inflates accuracy. The blind guess gives an unbiased top-level agreement at almost no extra effort.',
+		alternatives: 'Plain accept/correct review; reviewing only flagged items; fully blind labeling.'
+	},
+	{
+		date: '2026-10-18',
+		topic: 'Purpose codebook v2',
+		decision: 'purpose-v2: justification written before the code, new M7 (professional domain practice), a content_quality facet for mass-generated boilerplate, narrower H3, broader A5/M2/F4/J3, stricter secondary codes. Context runs can now cover exactly the repositories of a purpose run.',
+		why: 'In pilot 1 (100 skills) 19% of labels were low confidence, several justifications named a better code than the chosen one, H3 absorbed non-software planning, and legal or clinical skills were scattered. On the same 100 skills, v2 raised high-confidence labels from 17% to 33% and cut low-confidence ones to 7%.',
+		alternatives: 'Raising model effort instead of changing the prompt; adding many more leaf codes.'
+	},
+	{
+		date: '2026-10-18',
+		topic: 'Run-to-run stability',
+		decision: 'Measure noise by repeating a run with the same codebook, prompt and skills before reading anything into differences between codebook versions.',
+		why: 'Two purpose-v2 runs on the same 100 skills agreed on 85% of codes (Cohen\'s κ 0.84) and 87% of groups (κ 0.85), while v1 and v2 agreed on only 47–56%, so the v1-to-v2 change is mostly systematic. Confidence predicts stability: high-confidence labels never changed, medium kept 79–80%, low only 57–67%, so low and medium labels are the ones to review and adjudicate.',
+		alternatives: 'Majority vote over three runs for every skill (planned for the final run if budget allows).'
+	},
+	{
+		date: '2026-10-18',
+		topic: 'Model settings',
+		decision: 'Claude Haiku 5.5 with structured JSON output, low effort, cached codebook system prompt; Message Batches API for large runs.',
+		why: 'Classification does not need deep reasoning; batches halve the price. A full pass over 1.88M skills is estimated at $150–300.',
+		alternatives: 'Larger models for adjudication only, if pilots show low agreement.'
+	}
+];
+
+export const statusLabel: Record<Status, string> = { done: 'Done', active: 'In progress', next: 'Next', later: 'Later' };

@@ -1,16 +1,56 @@
-# cs520
+# cs520: What do developers codify in agent skills?
 
-A SvelteKit web app
+CS 520 (UMass Amherst, Fall 2026) final project for the [MSR 2027 Mining Challenge](https://2027.msrconf.org/track/msr-2027-mining-challenge), on the [GitSkills](https://huggingface.co/datasets/mvaccargiu/gitskills) dataset of 3.8M agent skill files (SKILL.md) from 282k GitHub repositories. Team: Nolan Carreiro, Walter Lloyd, Oleg Polin, Grigory Shvechkov.
 
-Live at **[cs520.nolantatum6.workers.dev](https://cs520.nolantatum6.workers.dev)**
+Live at **[cs520.nolantatum6.workers.dev](https://cs520.nolantatum6.workers.dev)**: research questions, progress, the full process and decision log, the taxonomy exactly as the model sees it, and results of every classification run.
+
+## Research questions
+
+1. **What do developers codify?** A purpose taxonomy of skills and a context taxonomy of the repositories they live in (operational project, catalog, template, demo, product companion, personal configuration).
+2. **Reuse or reinvention?** For each purpose, how much spreads by verbatim copying versus being written again by unrelated repositories.
+3. **Can it be generalized?** For the most reinvented purposes, the shared core versus project-specific parts, and how many variants one skill could cover.
+
+## How it works
+
+The web app (this SvelteKit site) documents the project and shows results. The categorization runs locally:
+
+1. `pipeline/` loads GitSkills into a local DuckDB file (`data/gitskills.duckdb`, never committed): the authors' 13k-skill uniform sample, then metadata of the full dataset, then full text.
+2. It fetches README excerpts, topics and template flags for repositories through the GitHub GraphQL API, using your `gh` login.
+3. It classifies each unique skill (purpose) and each repository (context) with Claude Haiku 5.5, using the versioned codebooks in `src/lib/taxonomy/`. Small runs call the API directly; large runs use the Message Batches API.
+4. Teammates review a random sample of labels (blind top-level guess first, then a verdict).
+5. It exports small JSON summaries to `src/lib/data/`, which are committed and rendered by the deployed site.
+
+## Running the pipeline
+
+Requirements: Node 24+, the GitHub CLI logged in (`gh auth login`), and an Anthropic API key.
+
+```sh
+npm i
+cp .env.example .env   # then set ANTHROPIC_API_KEY
+npm run pipeline       # terminal 1: local pipeline server on 127.0.0.1:5174
+npm run dev            # terminal 2: open http://localhost:5173/control
+```
+
+On the Control page: load the sample and metadata, fetch GitHub signals, start runs, create review sets, and export. Commit `src/lib/data/` to publish results. The same steps work from the command line (stop `npm run pipeline` first; only one process can open the database):
+
+```sh
+npm run pipeline:cli -- ingest sample      # then: ingest metadata, ingest full
+npm run pipeline:cli -- github sample      # or: github all (several hours)
+npm run pipeline:cli -- run purpose sample 200
+npm run pipeline:cli -- run context sample 200
+npm run pipeline:cli -- export
+```
 
 ## Tech Stack
 
 - **[Svelte](https://svelte.dev)** (Svelte 5) - frontend framework
-- **[SvelteKit](https://svelte.dev/docs/kit)** (SvelteKit 3) - full-stack framework
+- **[SvelteKit](https://svelte.dev/docs/kit)** (SvelteKit 3) - full-stack framework, with remote functions
 - **[Tailwind CSS](https://tailwindcss.com)** (Tailwind 4) - styling
 - **[shadcn-svelte](https://shadcn-svelte.com)** - UI components (built on **[bits-ui](https://bits-ui.com)**)
 - **[Cloudflare Workers](https://developers.cloudflare.com/workers)** - hosting, deployed with GitHub Actions
+- **[DuckDB](https://duckdb.org)** (`@duckdb/node-api`) - local analytical database for the pipeline
+- **[Claude API](https://platform.claude.com/docs)** (`@anthropic-ai/sdk`, Claude Haiku 5.5) - classification
+- **[Valibot](https://valibot.dev)** - validation of remote function arguments
 
 ## Getting Started
 
@@ -18,3 +58,7 @@ Live at **[cs520.nolantatum6.workers.dev](https://cs520.nolantatum6.workers.dev)
 npm i
 npm run dev
 ```
+
+## Data and AI use
+
+Skill texts stay in the local database because many source repositories have no license; only aggregates, metadata and model-written summaries are published. Labels are produced by Claude Haiku 5.5, and the pipeline and site were built with help from Claude Code, as the course's AI policy requires us to disclose.
