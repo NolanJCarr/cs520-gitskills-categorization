@@ -107,6 +107,20 @@ export const decisions: { date: string; topic: string; decision: string; why: st
 	},
 	{
 		date: '2026-10-18',
+		topic: 'Pilot 3 (500 fresh skills)',
+		decision: 'purpose-v2 holds up at 500 skills (31% high, 62% medium, 7% low confidence), with open questions for v3: the A5 boundary, mass-generated skill families, and rarely used codes.',
+		why: 'A5 (framework/platform usage) is the largest code at 11% and the most contested, against A4, A1, A3 and I2: library guides land in A5 whatever layer they serve. 16% of skills are generic boilerplate, including families of templated skills ("u07958-…-for-eldercare-coordination") that fall into Z1 with low confidence. 15 codes have 3 or fewer of 500 skills. Repository context: 38% catalogs, 37% operational projects, 16% personal configuration; security (69%), non-software (66%) and agent-engineering (63%) skill files mostly sit in catalogs, while code construction and version control skills sit in operational projects.',
+		alternatives: 'Freeze v2 as is; split A5 by layer; merge rare codes after the full run instead of before.'
+	},
+	{
+		date: '2026-10-18',
+		topic: 'Purpose codebook v3 (pilot 4)',
+		decision: 'purpose-v3: A5 is a pure library and platform reference code (the layer goes in tech_stack), new Z3 for mass-generated template families, sharper J2, G1/B1, C4/B1 and L1/A4 edges. Pilot 4 ran through the Batches API to test the path the full run uses.',
+		why: 'On 500 fresh skills, compared with v2 on another 500: A5 fell from 11% to 7%, and A5 conflicts with A4, A1 and A3 dropped from 53 to 31 mentions. Z3 caught 17 template-family skills (3.4%), Z1 fell from 7 to 5, and B1 high confidence rose from 18% to 56%. Remaining edges: Z2/Z3, B1/G1, B1/C4 and J1/J2. Confidence stayed at 28% high, 66% medium and 5% low. The batch run cost $0.00026 per skill, and 1 of 500 requests was refused by the safety classifier.',
+		alternatives: 'Freeze v2; more codes for the remaining edges.'
+	},
+	{
+		date: '2026-10-18',
 		topic: 'Model settings',
 		decision: 'Claude Haiku 5.5 with structured JSON output, low effort, cached codebook system prompt; Message Batches API for large runs.',
 		why: 'Classification does not need deep reasoning; batches halve the price. A full pass over 1.88M skills is estimated at $150–300.',

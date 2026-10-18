@@ -2,7 +2,7 @@
 	"runId": "context-20261018-041010",
 	"task": "context",
 	"taxonomyId": "context-v1",
-	"generatedAt": "2026-10-18T04:38:47.360Z",
+	"generatedAt": "2026-10-18T12:52:04.278Z",
 	"labeled": 115,
 	"errors": 0,
 	"codes": [
@@ -64,6 +64,40 @@
 		}
 	],
 	"examples": {
+		"C1": [
+			{
+				"repo": "coralogix/cx-cli",
+				"summary": "Coralogix CLI in Rust for querying and managing observability resources; bundles agent skills that teach agents to use the cx tool.",
+				"confidence": "high",
+				"stars": 110,
+				"files": 18,
+				"url": "https://github.com/coralogix/cx-cli"
+			},
+			{
+				"repo": "DollarDill/beads-superpowers",
+				"summary": "Plugin distributing Superpowers workflow skills and Beads task-memory integration for many AI coding agents, including Claude Code, Codex and Cursor.",
+				"confidence": "medium",
+				"stars": 18,
+				"files": 20,
+				"url": "https://github.com/DollarDill/beads-superpowers"
+			},
+			{
+				"repo": "apply-the/canon",
+				"summary": "Rust CLI governance runtime for AI-assisted engineering; ships canon-* skills that teach agents to run its governed packet workflows.",
+				"confidence": "medium",
+				"stars": 2,
+				"files": 34,
+				"url": "https://github.com/apply-the/canon"
+			},
+			{
+				"repo": "decision-labs/geobase-skills",
+				"summary": "Agent skills repository for the Geobase platform covering GeoEmbeddings, worker jobs, tileserver, titiler and database import, distributed for users to install.",
+				"confidence": "medium",
+				"stars": 0,
+				"files": 13,
+				"url": "https://github.com/decision-labs/geobase-skills"
+			}
+		],
 		"P4": [
 			{
 				"repo": "NeuralBlitz/ncx",
@@ -106,90 +140,6 @@
 				"stars": 0,
 				"files": 2308,
 				"url": "https://github.com/miounet11/maoclaw"
-			}
-		],
-		"C1": [
-			{
-				"repo": "coralogix/cx-cli",
-				"summary": "Coralogix CLI in Rust for querying and managing observability resources; bundles agent skills that teach agents to use the cx tool.",
-				"confidence": "high",
-				"stars": 110,
-				"files": 18,
-				"url": "https://github.com/coralogix/cx-cli"
-			},
-			{
-				"repo": "DollarDill/beads-superpowers",
-				"summary": "Plugin distributing Superpowers workflow skills and Beads task-memory integration for many AI coding agents, including Claude Code, Codex and Cursor.",
-				"confidence": "medium",
-				"stars": 18,
-				"files": 20,
-				"url": "https://github.com/DollarDill/beads-superpowers"
-			},
-			{
-				"repo": "apply-the/canon",
-				"summary": "Rust CLI governance runtime for AI-assisted engineering; ships canon-* skills that teach agents to run its governed packet workflows.",
-				"confidence": "medium",
-				"stars": 2,
-				"files": 34,
-				"url": "https://github.com/apply-the/canon"
-			},
-			{
-				"repo": "decision-labs/geobase-skills",
-				"summary": "Agent skills repository for the Geobase platform covering GeoEmbeddings, worker jobs, tileserver, titiler and database import, distributed for users to install.",
-				"confidence": "medium",
-				"stars": 0,
-				"files": 13,
-				"url": "https://github.com/decision-labs/geobase-skills"
-			}
-		],
-		"P1": [
-			{
-				"repo": "ftc8569/ftcmetrics",
-				"summary": "A scouting and analytics web platform for FIRST Tech Challenge teams, built with Next.js, Hono, Prisma and Bun workspaces.",
-				"confidence": "high",
-				"stars": 2,
-				"files": 8,
-				"url": "https://github.com/ftc8569/ftcmetrics"
-			},
-			{
-				"repo": "Globussoft-Technologies/medcore",
-				"summary": "MedCore is an open-source multi-tenant hospital information system monorepo in TypeScript, with internal Claude skills for its development workflow.",
-				"confidence": "high",
-				"stars": 1,
-				"files": 11,
-				"url": "https://github.com/Globussoft-Technologies/medcore"
-			},
-			{
-				"repo": "steviem101/market-entry-secrets",
-				"summary": "Private-style product repository for the Market Entry Secrets (MES) platform, a React/Supabase app, with agent skills guiding development work.",
-				"confidence": "high",
-				"stars": 1,
-				"files": 21,
-				"url": "https://github.com/steviem101/market-entry-secrets"
-			},
-			{
-				"repo": "AdaskoTheBeAsT/AdaskoTheBeAsT.Interop",
-				"summary": "C# interop helper libraries for native, COM, threading and worker execution, published as NuGet packages with dev-workflow skills.",
-				"confidence": "high",
-				"stars": 0,
-				"files": 3,
-				"url": "https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Interop"
-			},
-			{
-				"repo": "Hoang-it/legal-graph-kb",
-				"summary": "Python research project building a Vietnamese Social Insurance Law knowledge graph and GraphRAG chatbot with provenance-cited answers.",
-				"confidence": "high",
-				"stars": 0,
-				"files": 2,
-				"url": "https://github.com/Hoang-it/legal-graph-kb"
-			},
-			{
-				"repo": "edwardlong-ctrl/Headhunting-OS",
-				"summary": "Monorepo for a governed AI recruiting platform with React web app, Spring Boot core API, shared contracts, and infrastructure notes.",
-				"confidence": "high",
-				"stars": 0,
-				"files": 5,
-				"url": "https://github.com/edwardlong-ctrl/Headhunting-OS"
 			}
 		],
 		"U1": [
@@ -242,6 +192,24 @@
 				"url": "https://github.com/sputnikus/opencodedots"
 			}
 		],
+		"P3": [
+			{
+				"repo": "davidrrowley/DFMDemoV2",
+				"summary": "A baseline spec-driven multi-agent engineering template with spec-kit assets, agent catalogue, skills, and Carbon-aligned UX structure for new projects.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 16,
+				"url": "https://github.com/davidrrowley/DFMDemoV2"
+			},
+			{
+				"repo": "davidrrowley/CortexYouV3",
+				"summary": "Personal project-template repo for spec-driven multi-agent engineering, bundling many Azure SDK skills, spec-kit assets, and agent governance under .agents.",
+				"confidence": "medium",
+				"stars": 0,
+				"files": 169,
+				"url": "https://github.com/davidrrowley/CortexYouV3"
+			}
+		],
 		"P2": [
 			{
 				"repo": "Klotzkette/claude-fuer-deutsches-recht",
@@ -292,22 +260,54 @@
 				"url": "https://github.com/dvcrn/openclaw-skills-marketplace"
 			}
 		],
-		"P3": [
+		"P1": [
 			{
-				"repo": "davidrrowley/DFMDemoV2",
-				"summary": "A baseline spec-driven multi-agent engineering template with spec-kit assets, agent catalogue, skills, and Carbon-aligned UX structure for new projects.",
+				"repo": "ftc8569/ftcmetrics",
+				"summary": "A scouting and analytics web platform for FIRST Tech Challenge teams, built with Next.js, Hono, Prisma and Bun workspaces.",
 				"confidence": "high",
-				"stars": 0,
-				"files": 16,
-				"url": "https://github.com/davidrrowley/DFMDemoV2"
+				"stars": 2,
+				"files": 8,
+				"url": "https://github.com/ftc8569/ftcmetrics"
 			},
 			{
-				"repo": "davidrrowley/CortexYouV3",
-				"summary": "Personal project-template repo for spec-driven multi-agent engineering, bundling many Azure SDK skills, spec-kit assets, and agent governance under .agents.",
-				"confidence": "medium",
+				"repo": "Globussoft-Technologies/medcore",
+				"summary": "MedCore is an open-source multi-tenant hospital information system monorepo in TypeScript, with internal Claude skills for its development workflow.",
+				"confidence": "high",
+				"stars": 1,
+				"files": 11,
+				"url": "https://github.com/Globussoft-Technologies/medcore"
+			},
+			{
+				"repo": "steviem101/market-entry-secrets",
+				"summary": "Private-style product repository for the Market Entry Secrets (MES) platform, a React/Supabase app, with agent skills guiding development work.",
+				"confidence": "high",
+				"stars": 1,
+				"files": 21,
+				"url": "https://github.com/steviem101/market-entry-secrets"
+			},
+			{
+				"repo": "AdaskoTheBeAsT/AdaskoTheBeAsT.Interop",
+				"summary": "C# interop helper libraries for native, COM, threading and worker execution, published as NuGet packages with dev-workflow skills.",
+				"confidence": "high",
 				"stars": 0,
-				"files": 169,
-				"url": "https://github.com/davidrrowley/CortexYouV3"
+				"files": 3,
+				"url": "https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Interop"
+			},
+			{
+				"repo": "Hoang-it/legal-graph-kb",
+				"summary": "Python research project building a Vietnamese Social Insurance Law knowledge graph and GraphRAG chatbot with provenance-cited answers.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 2,
+				"url": "https://github.com/Hoang-it/legal-graph-kb"
+			},
+			{
+				"repo": "edwardlong-ctrl/Headhunting-OS",
+				"summary": "Monorepo for a governed AI recruiting platform with React web app, Spring Boot core API, shared contracts, and infrastructure notes.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 5,
+				"url": "https://github.com/edwardlong-ctrl/Headhunting-OS"
 			}
 		]
 	}
