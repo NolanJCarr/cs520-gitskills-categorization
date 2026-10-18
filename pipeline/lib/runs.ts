@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import Anthropic from '@anthropic-ai/sdk';
 import { getTaxonomy, latestTaxonomy, outputSchema, systemPrompt, type Taxonomy } from '../../src/lib/taxonomy/index.ts';
 import { DEFAULT_MODEL } from './config.ts';
+import type { DuckDBAppender } from '@duckdb/node-api';
 import { all, now, one, run, withConnection } from './db.ts';
 import { datasetStage } from './ingest.ts';
 import { sleep, startJob, type JobContext } from './jobs.ts';
@@ -251,27 +252,44 @@ function saveLabel(runId: string, task: Taxonomy['task'], item: string, parsed: 
 	return saveLabels(runId, task, [{ item, parsed }], batch);
 }
 
-/** Writes many labels in one transaction; batch results arrive by the thousand. */
+/**
+ * Writes many labels at once. Rows go through an appender into a temporary staging table and
+ * are merged with set-based statements: row-by-row upserts manage only a few hundred per minute
+ * once the tables hold millions of rows, far too slow for batch results.
+ */
 async function saveLabels(runId: string, task: Taxonomy['task'], results: { item: string; parsed: Parsed }[], batch: boolean) {
 	if (results.length === 0) return;
+	const text = (value: string | null, appender: DuckDBAppender) => (value === null ? appender.appendNull() : appender.appendVarchar(value));
 	await withConnection(async (db) => {
-		const insert = await db.prepare('INSERT OR REPLACE INTO labels VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)');
-		const update = await db.prepare(`UPDATE run_items SET status = $3 WHERE run_id = $1 AND item_id = $2`);
+		await db.run(`CREATE OR REPLACE TEMP TABLE staged_labels AS SELECT * FROM labels LIMIT 0`);
+		const appender = await db.createAppender('staged_labels', 'main', 'temp');
+		const createdAt = now();
+		for (const { item, parsed } of results) {
+			const label = parsed.label;
+			text(runId, appender);
+			text(item, appender);
+			text(label ? JSON.stringify(label) : null, appender);
+			text(label ? String(task === 'purpose' ? label.primary : label.context) : null, appender);
+			text(label && task === 'purpose' && label.secondary !== 'none' ? String(label.secondary) : null, appender);
+			text(label ? String(label.confidence) : null, appender);
+			text(parsed.stopReason, appender);
+			appender.appendInteger(parsed.usage.input_tokens);
+			appender.appendInteger(parsed.usage.cache_write_tokens);
+			appender.appendInteger(parsed.usage.cache_read_tokens);
+			appender.appendInteger(parsed.usage.output_tokens);
+			appender.appendBoolean(batch);
+			text(parsed.error, appender);
+			text(createdAt, appender);
+			appender.endRow();
+		}
+		appender.closeSync();
 		await db.run('BEGIN TRANSACTION');
 		try {
-			for (const { item, parsed } of results) {
-				const label = parsed.label;
-				const primary = label ? String(task === 'purpose' ? label.primary : label.context) : null;
-				const secondary = label && task === 'purpose' && label.secondary !== 'none' ? String(label.secondary) : null;
-				insert.bind([
-					runId, item, label ? JSON.stringify(label) : null, primary, secondary, label ? String(label.confidence) : null,
-					parsed.stopReason, parsed.usage.input_tokens, parsed.usage.cache_write_tokens, parsed.usage.cache_read_tokens,
-					parsed.usage.output_tokens, batch, parsed.error, now()
-				]);
-				await insert.run();
-				update.bind([runId, item, parsed.error ? 'error' : 'done']);
-				await update.run();
-			}
+			await db.run(`DELETE FROM labels WHERE run_id = $1 AND item_id IN (SELECT item_id FROM staged_labels)`, [runId]);
+			await db.run(`INSERT INTO labels SELECT * FROM staged_labels`);
+			await db.run(`
+				UPDATE run_items SET status = CASE WHEN s.error IS NULL THEN 'done' ELSE 'error' END
+				FROM staged_labels s WHERE run_items.run_id = s.run_id AND run_items.item_id = s.item_id`);
 			await db.run('COMMIT');
 		} catch (error) {
 			await db.run('ROLLBACK');
@@ -363,7 +381,11 @@ async function submitBatches(row: RunRow, taxonomy: Taxonomy, ctx: JobContext) {
 			batch = await anthropic().messages.batches.create({ requests });
 		} catch (error) {
 			// The batch queue has a per-tier limit; wait for running batches to drain and try at the next poll.
-			if (error instanceof Anthropic.RateLimitError || (error instanceof Anthropic.APIError && (error.status ?? 0) >= 500)) {
+			if (
+				error instanceof Anthropic.RateLimitError ||
+				error instanceof Anthropic.APIConnectionError ||
+				(error instanceof Anthropic.APIError && (error.status ?? 0) >= 500)
+			) {
 				ctx.log(`Batch submission deferred: ${error.message.slice(0, 200)}`);
 				return;
 			}
@@ -383,31 +405,30 @@ async function submitBatches(row: RunRow, taxonomy: Taxonomy, ctx: JobContext) {
 async function ingestBatch(row: RunRow, batchId: string, ctx: JobContext) {
 	const items = await all<{ item_id: string }>(`SELECT item_id FROM run_items WHERE run_id = $1 AND batch_id = $2`, [row.id, batchId]);
 	const byCustomId = new Map(items.map((r) => [customId(row.task, r.item_id), r.item_id]));
-	let count = 0;
-	let buffer: { item: string; parsed: Parsed }[] = [];
-	const flush = async () => {
-		await saveLabels(row.id, row.task, buffer, true);
-		buffer = [];
-		await progress(row, ctx);
-	};
+	// Read the whole result stream before touching the database: a slow consumer leaves the
+	// download idle long enough for the connection to be dropped ("terminated").
+	const parsed: { item: string; parsed: Parsed }[] = [];
+	const expired: string[] = [];
 	for await (const result of await anthropic().messages.batches.results(batchId)) {
 		const item = byCustomId.get(result.custom_id);
 		if (!item) continue;
-		count++;
 		if (result.result.type === 'succeeded') {
-			buffer.push({ item, parsed: parseMessage(result.result.message) });
+			parsed.push({ item, parsed: parseMessage(result.result.message) });
 		} else if (result.result.type === 'expired') {
-			// Expired requests go back to pending so the next submission retries them.
-			await run(`UPDATE run_items SET status = 'pending', batch_id = NULL WHERE run_id = $1 AND item_id = $2`, [row.id, item]);
+			expired.push(item);
 		} else {
 			const error = result.result.type === 'errored' ? `errored: ${result.result.error.error.type}` : result.result.type;
-			buffer.push({ item, parsed: { label: null, stopReason: null, error, usage: EMPTY_USAGE } });
+			parsed.push({ item, parsed: { label: null, stopReason: null, error, usage: EMPTY_USAGE } });
 		}
-		if (buffer.length >= 1000) await flush();
 	}
-	await flush();
+	await saveLabels(row.id, row.task, parsed, true);
+	if (expired.length) {
+		// Expired requests go back to pending so the next submission retries them.
+		await run(`UPDATE run_items SET status = 'pending', batch_id = NULL WHERE run_id = $1 AND item_id IN (${expired.map(quote).join(',')})`, [row.id]);
+	}
 	await run(`UPDATE batches SET ingested = true WHERE id = $1`, [batchId]);
-	ctx.log(`Ingested ${count} results from ${batchId}`);
+	await progress(row, ctx);
+	ctx.log(`Ingested ${parsed.length + expired.length} results from ${batchId}`);
 }
 
 async function runBatch(row: RunRow, ctx: JobContext): Promise<void> {
@@ -416,12 +437,19 @@ async function runBatch(row: RunRow, ctx: JobContext): Promise<void> {
 		await submitBatches(row, taxonomy, ctx);
 		const open = await all<{ id: string; status: string; ingested: boolean }>(`SELECT id, status, ingested FROM batches WHERE run_id = $1 AND NOT ingested`, [row.id]);
 		for (const batch of open) {
-			const remote = await anthropic().messages.batches.retrieve(batch.id);
-			const counts = remote.request_counts;
-			await run(`UPDATE batches SET status = $2, succeeded = $3, errored = $4, expired = $5, canceled = $6, ended_at = $7 WHERE id = $1`, [
-				batch.id, remote.processing_status, counts.succeeded, counts.errored, counts.expired, counts.canceled, remote.ended_at ?? null
-			]);
-			if (remote.processing_status === 'ended') await ingestBatch(row, batch.id, ctx);
+			try {
+				const remote = await anthropic().messages.batches.retrieve(batch.id);
+				const counts = remote.request_counts;
+				await run(`UPDATE batches SET status = $2, succeeded = $3, errored = $4, expired = $5, canceled = $6, ended_at = $7 WHERE id = $1`, [
+					batch.id, remote.processing_status, counts.succeeded, counts.errored, counts.expired, counts.canceled, remote.ended_at ?? null
+				]);
+				if (remote.processing_status === 'ended') await ingestBatch(row, batch.id, ctx);
+			} catch (error) {
+				if (ctx.signal.aborted || error instanceof Anthropic.AuthenticationError) throw error;
+				// Dropped connections while streaming results are common on long runs. Labels are
+				// upserted, so the next poll simply downloads the batch's results again.
+				ctx.log(`Batch ${batch.id} will be retried: ${error instanceof Error ? error.message : String(error)}`);
+			}
 		}
 		await progress(row, ctx);
 		const remaining = await one<{ n: number }>(`SELECT count(*)::INTEGER n FROM run_items WHERE run_id = $1 AND status IN ('pending', 'submitted')`, [row.id]);
