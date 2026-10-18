@@ -1,0 +1,154 @@
+{
+	"generatedAt": "2026-10-18T04:38:46.258Z",
+	"stage": "metadata",
+	"revision": "mvaccargiu/gitskills@ebab17454a7c236f8f26b183567f1a126f42e3f8",
+	"counts": {
+		"files": 3797117,
+		"unique": 1877981,
+		"withText": 13000,
+		"repos": 282200,
+		"owners": 195841,
+		"sample": 13000
+	},
+	"copyBuckets": [
+		{
+			"bucket": "1",
+			"contents": 1489480,
+			"files": 1489480
+		},
+		{
+			"bucket": "2",
+			"contents": 179980,
+			"files": 359960
+		},
+		{
+			"bucket": "3-5",
+			"contents": 135872,
+			"files": 491820
+		},
+		{
+			"bucket": "6-20",
+			"contents": 56966,
+			"files": 532418
+		},
+		{
+			"bucket": "21-100",
+			"contents": 13580,
+			"files": 604076
+		},
+		{
+			"bucket": "101-1000",
+			"contents": 2098,
+			"files": 313207
+		},
+		{
+			"bucket": ">1000",
+			"contents": 5,
+			"files": 6156
+		}
+	],
+	"locationClasses": [
+		{
+			"key": "skills-dir",
+			"files": 2102053,
+			"unique": 1095285
+		},
+		{
+			"key": "other",
+			"files": 1321412,
+			"unique": 686902
+		},
+		{
+			"key": "canonical",
+			"files": 373652,
+			"unique": 273721
+		}
+	],
+	"agentDirs": [
+		{
+			"key": "(none)",
+			"files": 2371115,
+			"unique": 1305696
+		},
+		{
+			"key": ".claude",
+			"files": 431622,
+			"unique": 305826
+		},
+		{
+			"key": ".agents",
+			"files": 324607,
+			"unique": 184008
+		},
+		{
+			"key": ".opencode",
+			"files": 129554,
+			"unique": 71279
+		},
+		{
+			"key": ".agent",
+			"files": 117342,
+			"unique": 36328
+		},
+		{
+			"key": ".github",
+			"files": 91670,
+			"unique": 61814
+		},
+		{
+			"key": ".cursor",
+			"files": 48304,
+			"unique": 33737
+		},
+		{
+			"key": ".codex",
+			"files": 45768,
+			"unique": 32595
+		},
+		{
+			"key": ".gemini",
+			"files": 29274,
+			"unique": 13005
+		},
+		{
+			"key": ".antigravity",
+			"files": 13413,
+			"unique": 4167
+		},
+		{
+			"key": ".kiro",
+			"files": 9931,
+			"unique": 5212
+		},
+		{
+			"key": ".windsurf",
+			"files": 8984,
+			"unique": 5736
+		},
+		{
+			"key": ".trae",
+			"files": 8267,
+			"unique": 5387
+		},
+		{
+			"key": ".pi",
+			"files": 8257,
+			"unique": 6159
+		}
+	],
+	"lengthPercentiles": {
+		"p10": 927,
+		"p25": 2129,
+		"p50": 4600,
+		"p75": 8664,
+		"p90": 14841,
+		"p99": 41113
+	},
+	"github": {
+		"ok": 10889,
+		"notFound": 952,
+		"errors": 0,
+		"withReadme": 9897,
+		"templates": 143
+	}
+}

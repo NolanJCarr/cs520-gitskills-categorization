@@ -1,0 +1,66 @@
+// Command-line entry for the pipeline. The same steps can be started from the
+// web app's Control page while `npm run pipeline` (the local server) is running;
+// only one of the two can have the DuckDB file open at a time.
+//
+//   npm run pipeline:cli -- ingest sample|metadata|full
+//   npm run pipeline:cli -- github sample|all
+//   npm run pipeline:cli -- run purpose|context sample|all [limit] [direct|batch]
+//   npm run pipeline:cli -- export
+//   npm run pipeline:cli -- sql "SELECT count(*) FROM skills"
+import { all } from './lib/db.ts';
+import { exportAll } from './lib/export.ts';
+import { fetchGithub } from './lib/github.ts';
+import { ingestFull, ingestMetadata, ingestSample } from './lib/ingest.ts';
+import { listJobs, startJob, type Job } from './lib/jobs.ts';
+import { createRun } from './lib/runs.ts';
+
+const [command, ...args] = process.argv.slice(2);
+
+async function waitFor(job: Job) {
+	let last = '';
+	while (job.status === 'running') {
+		await new Promise((resolve) => setTimeout(resolve, 2000));
+		const p = job.progress;
+		const line = p ? `${p.done}/${p.total} ${p.unit}` : '';
+		if (line && line !== last) console.log(`[${job.id}] ${line}`);
+		last = line;
+	}
+	if (job.status === 'failed') {
+		console.error(job.error);
+		process.exitCode = 1;
+	}
+}
+
+const INGEST = { sample: ingestSample, metadata: ingestMetadata, full: ingestFull } as const;
+
+switch (command) {
+	case 'ingest': {
+		const step = (args[0] ?? 'sample') as keyof typeof INGEST;
+		if (!INGEST[step]) throw new Error('ingest sample|metadata|full');
+		await waitFor(startJob('ingest', 'ingest', `Load dataset (${step})`, INGEST[step]));
+		break;
+	}
+	case 'github':
+		await waitFor(startJob('github', 'github', 'Fetch GitHub signals', (ctx) => fetchGithub(args[0] === 'all' ? 'all' : 'sample', ctx)));
+		break;
+	case 'run': {
+		const [task, scope, limit, mode] = args;
+		const created = await createRun({
+			task: task === 'context' ? 'context' : 'purpose',
+			scope: scope === 'all' ? 'all' : 'sample',
+			limit: limit ? Number(limit) : undefined,
+			mode: mode === 'direct' || mode === 'batch' ? mode : 'auto'
+		});
+		console.log(`Started ${created.id} (${created.item_count} items, ${created.mode})`);
+		await waitFor(listJobs().find((job) => job.id === `run:${created.id}`)!);
+		break;
+	}
+	case 'export':
+		await waitFor(startJob('export', 'export', 'Export JSON summaries', exportAll));
+		break;
+	case 'sql':
+		console.table(await all(args.join(' ')));
+		break;
+	default:
+		console.log('Commands: ingest <step> | github <scope> | run <task> <scope> [limit] [mode] | export | sql <query>');
+}

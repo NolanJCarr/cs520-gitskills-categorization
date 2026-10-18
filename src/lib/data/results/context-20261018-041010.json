@@ -1,0 +1,314 @@
+{
+	"runId": "context-20261018-041010",
+	"task": "context",
+	"taxonomyId": "context-v1",
+	"generatedAt": "2026-10-18T04:38:47.360Z",
+	"labeled": 115,
+	"errors": 0,
+	"codes": [
+		{
+			"code": "P2",
+			"n": 49,
+			"files": 516001,
+			"owners": 46
+		},
+		{
+			"code": "P1",
+			"n": 41,
+			"files": 17570,
+			"owners": 38
+		},
+		{
+			"code": "U1",
+			"n": 14,
+			"files": 15795,
+			"owners": 14
+		},
+		{
+			"code": "C1",
+			"n": 4,
+			"files": 85,
+			"owners": 4
+		},
+		{
+			"code": "P4",
+			"n": 4,
+			"files": 63147,
+			"owners": 4
+		},
+		{
+			"code": "P3",
+			"n": 2,
+			"files": 185,
+			"owners": 1
+		},
+		{
+			"code": "X1",
+			"n": 1,
+			"files": 2308,
+			"owners": 1
+		}
+	],
+	"confidence": [
+		{
+			"key": "medium",
+			"n": 67
+		},
+		{
+			"key": "high",
+			"n": 40
+		},
+		{
+			"key": "low",
+			"n": 8
+		}
+	],
+	"examples": {
+		"P4": [
+			{
+				"repo": "NeuralBlitz/ncx",
+				"summary": "Production implementation of NeuralBlitz AI framework with DRS engine, audit system, FastAPI and React components, plus a large set of agent skills in .opencode.",
+				"confidence": "low",
+				"stars": 6,
+				"files": 63128,
+				"url": "https://github.com/NeuralBlitz/ncx"
+			},
+			{
+				"repo": "whopointer/enterprise-office-agent",
+				"summary": "Python reference implementation of a DeepAgent SKILL.md middleware pipeline for discovery, routing, evaluation, with a bundled collection of third-party-style skills.",
+				"confidence": "medium",
+				"stars": 1,
+				"files": 15,
+				"url": "https://github.com/whopointer/enterprise-office-agent"
+			},
+			{
+				"repo": "sandersonfx/openclaw-curso-operacional",
+				"summary": "Portuguese course repository teaching entrepreneurs to build a digital COO with OpenClaw, shipping student templates and skill files.",
+				"confidence": "medium",
+				"stars": 0,
+				"files": 2,
+				"url": "https://github.com/sandersonfx/openclaw-curso-operacional"
+			},
+			{
+				"repo": "zhavia-bot/nia-hack-shipper-agent",
+				"summary": "A TypeScript hackathon-style repository containing two generic git workflow agent skills (git-commit and pr), with no README.",
+				"confidence": "low",
+				"stars": 0,
+				"files": 2,
+				"url": "https://github.com/zhavia-bot/nia-hack-shipper-agent"
+			}
+		],
+		"X1": [
+			{
+				"repo": "miounet11/maoclaw",
+				"summary": "Rust project (maoclaw) with a large test-conformance corpus of third-party agent skills from other owners' collections, apparently mirrored for testing an agent tool.",
+				"confidence": "medium",
+				"stars": 0,
+				"files": 2308,
+				"url": "https://github.com/miounet11/maoclaw"
+			}
+		],
+		"C1": [
+			{
+				"repo": "coralogix/cx-cli",
+				"summary": "Coralogix CLI in Rust for querying and managing observability resources; bundles agent skills that teach agents to use the cx tool.",
+				"confidence": "high",
+				"stars": 110,
+				"files": 18,
+				"url": "https://github.com/coralogix/cx-cli"
+			},
+			{
+				"repo": "DollarDill/beads-superpowers",
+				"summary": "Plugin distributing Superpowers workflow skills and Beads task-memory integration for many AI coding agents, including Claude Code, Codex and Cursor.",
+				"confidence": "medium",
+				"stars": 18,
+				"files": 20,
+				"url": "https://github.com/DollarDill/beads-superpowers"
+			},
+			{
+				"repo": "apply-the/canon",
+				"summary": "Rust CLI governance runtime for AI-assisted engineering; ships canon-* skills that teach agents to run its governed packet workflows.",
+				"confidence": "medium",
+				"stars": 2,
+				"files": 34,
+				"url": "https://github.com/apply-the/canon"
+			},
+			{
+				"repo": "decision-labs/geobase-skills",
+				"summary": "Agent skills repository for the Geobase platform covering GeoEmbeddings, worker jobs, tileserver, titiler and database import, distributed for users to install.",
+				"confidence": "medium",
+				"stars": 0,
+				"files": 13,
+				"url": "https://github.com/decision-labs/geobase-skills"
+			}
+		],
+		"P1": [
+			{
+				"repo": "ftc8569/ftcmetrics",
+				"summary": "A scouting and analytics web platform for FIRST Tech Challenge teams, built with Next.js, Hono, Prisma and Bun workspaces.",
+				"confidence": "high",
+				"stars": 2,
+				"files": 8,
+				"url": "https://github.com/ftc8569/ftcmetrics"
+			},
+			{
+				"repo": "Globussoft-Technologies/medcore",
+				"summary": "MedCore is an open-source multi-tenant hospital information system monorepo in TypeScript, with internal Claude skills for its development workflow.",
+				"confidence": "high",
+				"stars": 1,
+				"files": 11,
+				"url": "https://github.com/Globussoft-Technologies/medcore"
+			},
+			{
+				"repo": "steviem101/market-entry-secrets",
+				"summary": "Private-style product repository for the Market Entry Secrets (MES) platform, a React/Supabase app, with agent skills guiding development work.",
+				"confidence": "high",
+				"stars": 1,
+				"files": 21,
+				"url": "https://github.com/steviem101/market-entry-secrets"
+			},
+			{
+				"repo": "AdaskoTheBeAsT/AdaskoTheBeAsT.Interop",
+				"summary": "C# interop helper libraries for native, COM, threading and worker execution, published as NuGet packages with dev-workflow skills.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 3,
+				"url": "https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Interop"
+			},
+			{
+				"repo": "Hoang-it/legal-graph-kb",
+				"summary": "Python research project building a Vietnamese Social Insurance Law knowledge graph and GraphRAG chatbot with provenance-cited answers.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 2,
+				"url": "https://github.com/Hoang-it/legal-graph-kb"
+			},
+			{
+				"repo": "edwardlong-ctrl/Headhunting-OS",
+				"summary": "Monorepo for a governed AI recruiting platform with React web app, Spring Boot core API, shared contracts, and infrastructure notes.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 5,
+				"url": "https://github.com/edwardlong-ctrl/Headhunting-OS"
+			}
+		],
+		"U1": [
+			{
+				"repo": "mantrandev/mydotbot",
+				"summary": "Public dotbot-managed dotfiles repo holding a personal setup for shell, Claude/Codex/Pi agents, and a collection of skills.",
+				"confidence": "high",
+				"stars": 2,
+				"files": 69,
+				"url": "https://github.com/mantrandev/mydotbot"
+			},
+			{
+				"repo": "ibuibu/nix",
+				"summary": "Personal Nix and chezmoi dotfiles repository holding an individual's Claude Code skills for dotfile sync, clipboard, reviews and worktrees.",
+				"confidence": "high",
+				"stars": 1,
+				"files": 4,
+				"url": "https://github.com/ibuibu/nix"
+			},
+			{
+				"repo": "EquilOne/dotfiles",
+				"summary": "Personal dotfiles repository managed with Chezmoi, containing the owner's agent skills and OpenCode configuration under dot_agents and dot_config.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 14,
+				"url": "https://github.com/EquilOne/dotfiles"
+			},
+			{
+				"repo": "TimRudorf/dotfiles",
+				"summary": "Personal dotfiles repository managed with GNU Stow, including a personal ~/.claude skill setup for Tim's workflows and notes.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 28,
+				"url": "https://github.com/TimRudorf/dotfiles"
+			},
+			{
+				"repo": "ctxzz/dotfiles",
+				"summary": "Personal dotfiles repository for macOS, Linux and Windows with shell, editor, tmux configs and a personal Claude Code setup.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 10,
+				"url": "https://github.com/ctxzz/dotfiles"
+			},
+			{
+				"repo": "sputnikus/opencodedots",
+				"summary": "Personal OpenCode configuration repository with presets, custom agents, MCP settings, and workspace skills for coding assistance.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 11,
+				"url": "https://github.com/sputnikus/opencodedots"
+			}
+		],
+		"P2": [
+			{
+				"repo": "Klotzkette/claude-fuer-deutsches-recht",
+				"summary": "Large German-law skill and prompt collection with plugins, legal workflows, test files and documentation for law practitioners; experimental, not legal advice.",
+				"confidence": "high",
+				"stars": 1332,
+				"files": 21955,
+				"url": "https://github.com/Klotzkette/claude-fuer-deutsches-recht"
+			},
+			{
+				"repo": "majiayu000/claude-skill-registry",
+				"summary": "Searchable aggregate catalog and mirror of about 28k Claude Code SKILL.md files collected from many GitHub repositories, published as a generated registry site.",
+				"confidence": "high",
+				"stars": 498,
+				"files": 28460,
+				"url": "https://github.com/majiayu000/claude-skill-registry"
+			},
+			{
+				"repo": "diegosouzapw/awesome-omni-skill",
+				"summary": "Auto-synced aggregator distributing about 10,000 scraped SKILL.md agent skills from 1,237 source repositories across many categories.",
+				"confidence": "high",
+				"stars": 48,
+				"files": 14408,
+				"url": "https://github.com/diegosouzapw/awesome-omni-skill"
+			},
+			{
+				"repo": "kursku/skills",
+				"summary": "Portuguese-language catalog of over 2,300 Claude AI skills covering marketing, sales, SEO, development and more, distributed for others to install.",
+				"confidence": "high",
+				"stars": 36,
+				"files": 1645,
+				"url": "https://github.com/kursku/skills"
+			},
+			{
+				"repo": "CaseMark/skills",
+				"summary": "Large collection of agent skills for legal, medical, finance and capital markets workflows, plus case.dev platform skills, published openly by CaseMark.",
+				"confidence": "high",
+				"stars": 28,
+				"files": 1954,
+				"url": "https://github.com/CaseMark/skills"
+			},
+			{
+				"repo": "dvcrn/openclaw-skills-marketplace",
+				"summary": "Archived automatic conversion of the openclaw/skills corpus into a Claude Skills marketplace with thousands of generated plugins.",
+				"confidence": "high",
+				"stars": 23,
+				"files": 22669,
+				"url": "https://github.com/dvcrn/openclaw-skills-marketplace"
+			}
+		],
+		"P3": [
+			{
+				"repo": "davidrrowley/DFMDemoV2",
+				"summary": "A baseline spec-driven multi-agent engineering template with spec-kit assets, agent catalogue, skills, and Carbon-aligned UX structure for new projects.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 16,
+				"url": "https://github.com/davidrrowley/DFMDemoV2"
+			},
+			{
+				"repo": "davidrrowley/CortexYouV3",
+				"summary": "Personal project-template repo for spec-driven multi-agent engineering, bundling many Azure SDK skills, spec-kit assets, and agent governance under .agents.",
+				"confidence": "medium",
+				"stars": 0,
+				"files": 169,
+				"url": "https://github.com/davidrrowley/CortexYouV3"
+			}
+		]
+	}
+}
