@@ -53,7 +53,9 @@ const DIRECT_LIMIT = 500;
 const DIRECT_CONCURRENCY = 8;
 const BATCH_MAX_REQUESTS = 5000;
 const BATCH_MAX_BYTES = 150e6;
-const MAX_IN_FLIGHT = 100_000;
+// Requests waiting at Anthropic per run. Batches take ~20 min, so this caps throughput; a full
+// queue for the account tier is handled by deferring submission (see submitBatches).
+const MAX_IN_FLIGHT = 200_000;
 const POLL_MS = 60_000;
 
 // USD per million tokens (standard rates; the Batches API charges half).
