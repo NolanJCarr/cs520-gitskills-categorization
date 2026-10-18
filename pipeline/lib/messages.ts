@@ -56,7 +56,7 @@ ${text}
 </skill_file>`
 		);
 	}
-	return messages;
+	return wellFormed(messages);
 }
 
 interface RepoRow {
@@ -143,9 +143,18 @@ ${readme}
 </repository>`
 		);
 	}
-	return messages;
+	return wellFormed(messages);
 }
 
 export function quote(value: string): string {
 	return `'${value.replaceAll("'", "''")}'`;
+}
+
+/**
+ * Cutting text at a fixed length can split an emoji's surrogate pair, and a lone surrogate
+ * makes the request body invalid JSON. Replace any lone surrogates before sending.
+ */
+function wellFormed(messages: Map<string, string>): Map<string, string> {
+	for (const [id, text] of messages) messages.set(id, text.toWellFormed());
+	return messages;
 }

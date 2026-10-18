@@ -3,11 +3,12 @@
 import { contextV1 } from './context-v1.ts';
 import { purposeV1 } from './purpose-v1.ts';
 import { purposeV2 } from './purpose-v2.ts';
+import { purposeV3 } from './purpose-v3.ts';
 import { leaves, type Taxonomy } from './types.ts';
 
 export * from './types.ts';
 
-export const taxonomies: Taxonomy[] = [purposeV1, purposeV2, contextV1];
+export const taxonomies: Taxonomy[] = [purposeV1, purposeV2, purposeV3, contextV1];
 
 export function getTaxonomy(id: string): Taxonomy {
 	const taxonomy = taxonomies.find((t) => t.id === id);

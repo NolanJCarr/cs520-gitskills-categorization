@@ -1,11 +1,11 @@
 {
-	"generatedAt": "2026-10-18T04:38:46.258Z",
-	"stage": "metadata",
+	"generatedAt": "2026-10-18T12:51:47.791Z",
+	"stage": "full",
 	"revision": "mvaccargiu/gitskills@ebab17454a7c236f8f26b183567f1a126f42e3f8",
 	"counts": {
 		"files": 3797117,
 		"unique": 1877981,
-		"withText": 13000,
+		"withText": 1877981,
 		"repos": 282200,
 		"owners": 195841,
 		"sample": 13000
@@ -145,10 +145,10 @@
 		"p99": 41113
 	},
 	"github": {
-		"ok": 10889,
-		"notFound": 952,
+		"ok": 224447,
+		"notFound": 14251,
 		"errors": 0,
-		"withReadme": 9897,
-		"templates": 143
+		"withReadme": 202854,
+		"templates": 2512
 	}
 }
