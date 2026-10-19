@@ -2,7 +2,7 @@
 	"runId": "context-20261018-144151",
 	"task": "context",
 	"taxonomyId": "context-v1",
-	"generatedAt": "2026-10-19T03:53:52.104Z",
+	"generatedAt": "2026-10-19T14:49:59.029Z",
 	"labeled": 282184,
 	"errors": 16,
 	"codes": [
@@ -64,106 +64,6 @@
 		}
 	],
 	"examples": {
-		"P1": [
-			{
-				"repo": "react/react",
-				"summary": "The React JavaScript library for building web and native user interfaces, with internal compiler work and Claude skills for contributors.",
-				"confidence": "high",
-				"stars": 246506,
-				"files": 7,
-				"url": "https://github.com/react/react"
-			},
-			{
-				"repo": "n8n-io/n8n",
-				"summary": "Fair-code workflow automation platform with AI capabilities; its skills guide developers contributing to and working inside the n8n codebase.",
-				"confidence": "high",
-				"stars": 196579,
-				"files": 28,
-				"url": "https://github.com/n8n-io/n8n"
-			},
-			{
-				"repo": "microsoft/vscode",
-				"summary": "Microsoft's Visual Studio Code open-source editor repository, with internal agent skills for developing and debugging VS Code itself.",
-				"confidence": "high",
-				"stars": 187621,
-				"files": 19,
-				"url": "https://github.com/microsoft/vscode"
-			},
-			{
-				"repo": "flutter/flutter",
-				"summary": "Flutter SDK monorepo for building cross-platform apps; includes framework, engine tooling, and internal skills for contributors maintaining the Flutter repo.",
-				"confidence": "high",
-				"stars": 177909,
-				"files": 11,
-				"url": "https://github.com/flutter/flutter"
-			},
-			{
-				"repo": "langflow-ai/langflow",
-				"summary": "Langflow is an open-source platform for visually building, deploying and serving AI agents and workflows, with a Python backend and React frontend.",
-				"confidence": "high",
-				"stars": 151918,
-				"files": 6,
-				"url": "https://github.com/langflow-ai/langflow"
-			},
-			{
-				"repo": "langgenius/dify",
-				"summary": "Production-ready open-source platform for building agentic LLM workflows, with its own frontend, backend, and e2e tests.",
-				"confidence": "high",
-				"stars": 148958,
-				"files": 5,
-				"url": "https://github.com/langgenius/dify"
-			}
-		],
-		"P4": [
-			{
-				"repo": "microsoft/ai-agents-for-beginners",
-				"summary": "Microsoft's 18-lesson open course teaching beginners to build AI agents, with code samples, translations, and agent skills for developing the course.",
-				"confidence": "high",
-				"stars": 69434,
-				"files": 215,
-				"url": "https://github.com/microsoft/ai-agents-for-beginners"
-			},
-			{
-				"repo": "leonardomso/33-js-concepts",
-				"summary": "Educational repository of 33 JavaScript concept explanations; its agent skills support writing, fact-checking, testing and SEO for the concept documentation.",
-				"confidence": "high",
-				"stars": 66495,
-				"files": 11,
-				"url": "https://github.com/leonardomso/33-js-concepts"
-			},
-			{
-				"repo": "datawhalechina/hello-agents",
-				"summary": "Datawhale's Chinese tutorial 'Hello-Agents' teaching agent principles and practice, with community co-creation project folders containing financial agent skills.",
-				"confidence": "high",
-				"stars": 66431,
-				"files": 6,
-				"url": "https://github.com/datawhalechina/hello-agents"
-			},
-			{
-				"repo": "luongnv89/claude-howto",
-				"summary": "A visual, example-driven tutorial and guide teaching Claude Code features, with lessons, templates, and bundled example skills.",
-				"confidence": "high",
-				"stars": 39880,
-				"files": 27,
-				"url": "https://github.com/luongnv89/claude-howto"
-			},
-			{
-				"repo": "patchy631/ai-engineering-hub",
-				"summary": "Large collection of AI engineering tutorials and projects on LLMs, RAG and agents, with some bundled skill files for agents.",
-				"confidence": "high",
-				"stars": 36516,
-				"files": 10,
-				"url": "https://github.com/patchy631/ai-engineering-hub"
-			},
-			{
-				"repo": "walkinglabs/learn-harness-engineering",
-				"summary": "A project-based beginner course teaching how to build harnesses that make AI coding agents reliable, with one harness-creator skill.",
-				"confidence": "high",
-				"stars": 10561,
-				"files": 1,
-				"url": "https://github.com/walkinglabs/learn-harness-engineering"
-			}
-		],
 		"C1": [
 			{
 				"repo": "browser-use/browser-use",
@@ -212,56 +112,6 @@
 				"stars": 47790,
 				"files": 26,
 				"url": "https://github.com/pixijs/pixijs"
-			}
-		],
-		"P2": [
-			{
-				"repo": "affaan-m/ECC",
-				"summary": "Agent harness performance optimization system bundling many skills, instincts, memory and security configs for Claude Code, Codex, Cursor and other coding agents.",
-				"confidence": "high",
-				"stars": 230097,
-				"files": 194,
-				"url": "https://github.com/affaan-m/ECC"
-			},
-			{
-				"repo": "addyosmani/agent-skills",
-				"summary": "Curated collection of production-grade engineering skills and slash-command workflows packaged for AI coding agents to install and use.",
-				"confidence": "high",
-				"stars": 79566,
-				"files": 7,
-				"url": "https://github.com/addyosmani/agent-skills"
-			},
-			{
-				"repo": "ComposioHQ/awesome-claude-skills",
-				"summary": "Curated awesome list distributing 1000+ Claude Skills and plugins, mostly Composio Rube MCP automation skills, for use across coding agents.",
-				"confidence": "high",
-				"stars": 67807,
-				"files": 262,
-				"url": "https://github.com/ComposioHQ/awesome-claude-skills"
-			},
-			{
-				"repo": "sickn33/agentic-awesome-skills",
-				"summary": "Installable library of 1,900+ agentic SKILL.md skills and plugins for Claude Code, Cursor, Codex and other agents, with installer CLI and collections.",
-				"confidence": "high",
-				"stars": 43345,
-				"files": 4357,
-				"url": "https://github.com/sickn33/agentic-awesome-skills"
-			},
-			{
-				"repo": "coreyhaines31/marketingskills",
-				"summary": "Collection of marketing agent skills (CRO, copywriting, SEO, ads, analytics) distributed for Claude Code, Codex, Cursor and other agents.",
-				"confidence": "high",
-				"stars": 39712,
-				"files": 16,
-				"url": "https://github.com/coreyhaines31/marketingskills"
-			},
-			{
-				"repo": "wshobson/agents",
-				"summary": "Multi-harness plugin marketplace distributing 94 plugins with agents, skills, and commands for Claude Code, Codex, Cursor, Copilot and others.",
-				"confidence": "high",
-				"stars": 37940,
-				"files": 141,
-				"url": "https://github.com/wshobson/agents"
 			}
 		],
 		"U1": [
@@ -314,6 +164,56 @@
 				"url": "https://github.com/mitsuhiko/agent-stuff"
 			}
 		],
+		"X1": [
+			{
+				"repo": "DiRaiks/curator",
+				"summary": "Desktop agentic IDE for Markdown knowledge vaults in Tauri, React and Rust; one example skill in a demo vault.",
+				"confidence": "high",
+				"stars": 3,
+				"files": 1,
+				"url": "https://github.com/DiRaiks/curator"
+			},
+			{
+				"repo": "YouTubeRobski87/mittpsyke",
+				"summary": "Swedish mental wellbeing SvelteKit web platform offering AI chat, diary, progress tracking and support lines; the one skill is vendored from a third-party CMB2 dependency.",
+				"confidence": "high",
+				"stars": 1,
+				"files": 1,
+				"url": "https://github.com/YouTubeRobski87/mittpsyke"
+			},
+			{
+				"repo": "toivuvan/Agrimind",
+				"summary": "AgriMind is a greenhouse monitoring and smart garden management system with NestJS backend, Flutter app, and FastAPI AI forecasting service.",
+				"confidence": "high",
+				"stars": 1,
+				"files": 1,
+				"url": "https://github.com/toivuvan/Agrimind"
+			},
+			{
+				"repo": "DamEmi64/LS_App",
+				"summary": "Modular backend-first web application (LS App) with React frontend; one generated API doc contains a skill file.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 1,
+				"url": "https://github.com/DamEmi64/LS_App"
+			},
+			{
+				"repo": "DebugDroid-15/msme-financial-health-copilot",
+				"summary": "AI-powered financial health platform for MSMEs with dashboard, reports and scheme recommendations; skill file is a vendored fastapi dependency inside a venv.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 1,
+				"url": "https://github.com/DebugDroid-15/msme-financial-health-copilot"
+			},
+			{
+				"repo": "Guvnoh/noris_stitches",
+				"summary": "A website for an African women's fashion brand built with React and TypeScript; contains one copied agent-skills meta-skill file.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 1,
+				"url": "https://github.com/Guvnoh/noris_stitches"
+			}
+		],
 		"P3": [
 			{
 				"repo": "fastapi/full-stack-fastapi-template",
@@ -364,54 +264,154 @@
 				"url": "https://github.com/brocoders/nestjs-boilerplate"
 			}
 		],
-		"X1": [
+		"P4": [
 			{
-				"repo": "DiRaiks/curator",
-				"summary": "Desktop agentic IDE for Markdown knowledge vaults in Tauri, React and Rust; one example skill in a demo vault.",
+				"repo": "microsoft/ai-agents-for-beginners",
+				"summary": "Microsoft's 18-lesson open course teaching beginners to build AI agents, with code samples, translations, and agent skills for developing the course.",
 				"confidence": "high",
-				"stars": 3,
-				"files": 1,
-				"url": "https://github.com/DiRaiks/curator"
+				"stars": 69434,
+				"files": 215,
+				"url": "https://github.com/microsoft/ai-agents-for-beginners"
 			},
 			{
-				"repo": "YouTubeRobski87/mittpsyke",
-				"summary": "Swedish mental wellbeing SvelteKit web platform offering AI chat, diary, progress tracking and support lines; the one skill is vendored from a third-party CMB2 dependency.",
+				"repo": "leonardomso/33-js-concepts",
+				"summary": "Educational repository of 33 JavaScript concept explanations; its agent skills support writing, fact-checking, testing and SEO for the concept documentation.",
 				"confidence": "high",
-				"stars": 1,
-				"files": 1,
-				"url": "https://github.com/YouTubeRobski87/mittpsyke"
+				"stars": 66495,
+				"files": 11,
+				"url": "https://github.com/leonardomso/33-js-concepts"
 			},
 			{
-				"repo": "toivuvan/Agrimind",
-				"summary": "AgriMind is a greenhouse monitoring and smart garden management system with NestJS backend, Flutter app, and FastAPI AI forecasting service.",
+				"repo": "datawhalechina/hello-agents",
+				"summary": "Datawhale's Chinese tutorial 'Hello-Agents' teaching agent principles and practice, with community co-creation project folders containing financial agent skills.",
 				"confidence": "high",
-				"stars": 1,
-				"files": 1,
-				"url": "https://github.com/toivuvan/Agrimind"
+				"stars": 66431,
+				"files": 6,
+				"url": "https://github.com/datawhalechina/hello-agents"
 			},
 			{
-				"repo": "DamEmi64/LS_App",
-				"summary": "Modular backend-first web application (LS App) with React frontend; one generated API doc contains a skill file.",
+				"repo": "luongnv89/claude-howto",
+				"summary": "A visual, example-driven tutorial and guide teaching Claude Code features, with lessons, templates, and bundled example skills.",
 				"confidence": "high",
-				"stars": 0,
-				"files": 1,
-				"url": "https://github.com/DamEmi64/LS_App"
+				"stars": 39880,
+				"files": 27,
+				"url": "https://github.com/luongnv89/claude-howto"
 			},
 			{
-				"repo": "DebugDroid-15/msme-financial-health-copilot",
-				"summary": "AI-powered financial health platform for MSMEs with dashboard, reports and scheme recommendations; skill file is a vendored fastapi dependency inside a venv.",
+				"repo": "patchy631/ai-engineering-hub",
+				"summary": "Large collection of AI engineering tutorials and projects on LLMs, RAG and agents, with some bundled skill files for agents.",
 				"confidence": "high",
-				"stars": 0,
-				"files": 1,
-				"url": "https://github.com/DebugDroid-15/msme-financial-health-copilot"
+				"stars": 36516,
+				"files": 10,
+				"url": "https://github.com/patchy631/ai-engineering-hub"
 			},
 			{
-				"repo": "Guvnoh/noris_stitches",
-				"summary": "A website for an African women's fashion brand built with React and TypeScript; contains one copied agent-skills meta-skill file.",
+				"repo": "walkinglabs/learn-harness-engineering",
+				"summary": "A project-based beginner course teaching how to build harnesses that make AI coding agents reliable, with one harness-creator skill.",
 				"confidence": "high",
-				"stars": 0,
+				"stars": 10561,
 				"files": 1,
-				"url": "https://github.com/Guvnoh/noris_stitches"
+				"url": "https://github.com/walkinglabs/learn-harness-engineering"
+			}
+		],
+		"P2": [
+			{
+				"repo": "affaan-m/ECC",
+				"summary": "Agent harness performance optimization system bundling many skills, instincts, memory and security configs for Claude Code, Codex, Cursor and other coding agents.",
+				"confidence": "high",
+				"stars": 230097,
+				"files": 194,
+				"url": "https://github.com/affaan-m/ECC"
+			},
+			{
+				"repo": "addyosmani/agent-skills",
+				"summary": "Curated collection of production-grade engineering skills and slash-command workflows packaged for AI coding agents to install and use.",
+				"confidence": "high",
+				"stars": 79566,
+				"files": 7,
+				"url": "https://github.com/addyosmani/agent-skills"
+			},
+			{
+				"repo": "ComposioHQ/awesome-claude-skills",
+				"summary": "Curated awesome list distributing 1000+ Claude Skills and plugins, mostly Composio Rube MCP automation skills, for use across coding agents.",
+				"confidence": "high",
+				"stars": 67807,
+				"files": 262,
+				"url": "https://github.com/ComposioHQ/awesome-claude-skills"
+			},
+			{
+				"repo": "sickn33/agentic-awesome-skills",
+				"summary": "Installable library of 1,900+ agentic SKILL.md skills and plugins for Claude Code, Cursor, Codex and other agents, with installer CLI and collections.",
+				"confidence": "high",
+				"stars": 43345,
+				"files": 4357,
+				"url": "https://github.com/sickn33/agentic-awesome-skills"
+			},
+			{
+				"repo": "coreyhaines31/marketingskills",
+				"summary": "Collection of marketing agent skills (CRO, copywriting, SEO, ads, analytics) distributed for Claude Code, Codex, Cursor and other agents.",
+				"confidence": "high",
+				"stars": 39712,
+				"files": 16,
+				"url": "https://github.com/coreyhaines31/marketingskills"
+			},
+			{
+				"repo": "wshobson/agents",
+				"summary": "Multi-harness plugin marketplace distributing 94 plugins with agents, skills, and commands for Claude Code, Codex, Cursor, Copilot and others.",
+				"confidence": "high",
+				"stars": 37940,
+				"files": 141,
+				"url": "https://github.com/wshobson/agents"
+			}
+		],
+		"P1": [
+			{
+				"repo": "react/react",
+				"summary": "The React JavaScript library for building web and native user interfaces, with internal compiler work and Claude skills for contributors.",
+				"confidence": "high",
+				"stars": 246506,
+				"files": 7,
+				"url": "https://github.com/react/react"
+			},
+			{
+				"repo": "n8n-io/n8n",
+				"summary": "Fair-code workflow automation platform with AI capabilities; its skills guide developers contributing to and working inside the n8n codebase.",
+				"confidence": "high",
+				"stars": 196579,
+				"files": 28,
+				"url": "https://github.com/n8n-io/n8n"
+			},
+			{
+				"repo": "microsoft/vscode",
+				"summary": "Microsoft's Visual Studio Code open-source editor repository, with internal agent skills for developing and debugging VS Code itself.",
+				"confidence": "high",
+				"stars": 187621,
+				"files": 19,
+				"url": "https://github.com/microsoft/vscode"
+			},
+			{
+				"repo": "flutter/flutter",
+				"summary": "Flutter SDK monorepo for building cross-platform apps; includes framework, engine tooling, and internal skills for contributors maintaining the Flutter repo.",
+				"confidence": "high",
+				"stars": 177909,
+				"files": 11,
+				"url": "https://github.com/flutter/flutter"
+			},
+			{
+				"repo": "langflow-ai/langflow",
+				"summary": "Langflow is an open-source platform for visually building, deploying and serving AI agents and workflows, with a Python backend and React frontend.",
+				"confidence": "high",
+				"stars": 151918,
+				"files": 6,
+				"url": "https://github.com/langflow-ai/langflow"
+			},
+			{
+				"repo": "langgenius/dify",
+				"summary": "Production-ready open-source platform for building agentic LLM workflows, with its own frontend, backend, and e2e tests.",
+				"confidence": "high",
+				"stars": 148958,
+				"files": 5,
+				"url": "https://github.com/langgenius/dify"
 			}
 		]
 	}

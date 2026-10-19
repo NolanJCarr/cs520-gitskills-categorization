@@ -2,7 +2,7 @@
 	"runId": "context-20261018-041010",
 	"task": "context",
 	"taxonomyId": "context-v1",
-	"generatedAt": "2026-10-19T03:55:22.689Z",
+	"generatedAt": "2026-10-19T14:55:16.068Z",
 	"labeled": 115,
 	"errors": 0,
 	"codes": [
@@ -64,6 +64,56 @@
 		}
 	],
 	"examples": {
+		"P1": [
+			{
+				"repo": "ftc8569/ftcmetrics",
+				"summary": "A scouting and analytics web platform for FIRST Tech Challenge teams, built with Next.js, Hono, Prisma and Bun workspaces.",
+				"confidence": "high",
+				"stars": 2,
+				"files": 8,
+				"url": "https://github.com/ftc8569/ftcmetrics"
+			},
+			{
+				"repo": "Globussoft-Technologies/medcore",
+				"summary": "MedCore is an open-source multi-tenant hospital information system monorepo in TypeScript, with internal Claude skills for its development workflow.",
+				"confidence": "high",
+				"stars": 1,
+				"files": 11,
+				"url": "https://github.com/Globussoft-Technologies/medcore"
+			},
+			{
+				"repo": "steviem101/market-entry-secrets",
+				"summary": "Private-style product repository for the Market Entry Secrets (MES) platform, a React/Supabase app, with agent skills guiding development work.",
+				"confidence": "high",
+				"stars": 1,
+				"files": 21,
+				"url": "https://github.com/steviem101/market-entry-secrets"
+			},
+			{
+				"repo": "AdaskoTheBeAsT/AdaskoTheBeAsT.Interop",
+				"summary": "C# interop helper libraries for native, COM, threading and worker execution, published as NuGet packages with dev-workflow skills.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 3,
+				"url": "https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Interop"
+			},
+			{
+				"repo": "Hoang-it/legal-graph-kb",
+				"summary": "Python research project building a Vietnamese Social Insurance Law knowledge graph and GraphRAG chatbot with provenance-cited answers.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 2,
+				"url": "https://github.com/Hoang-it/legal-graph-kb"
+			},
+			{
+				"repo": "edwardlong-ctrl/Headhunting-OS",
+				"summary": "Monorepo for a governed AI recruiting platform with React web app, Spring Boot core API, shared contracts, and infrastructure notes.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 5,
+				"url": "https://github.com/edwardlong-ctrl/Headhunting-OS"
+			}
+		],
 		"C1": [
 			{
 				"repo": "coralogix/cx-cli",
@@ -114,6 +164,56 @@
 				"stars": 0,
 				"files": 169,
 				"url": "https://github.com/davidrrowley/CortexYouV3"
+			}
+		],
+		"P2": [
+			{
+				"repo": "Klotzkette/claude-fuer-deutsches-recht",
+				"summary": "Large German-law skill and prompt collection with plugins, legal workflows, test files and documentation for law practitioners; experimental, not legal advice.",
+				"confidence": "high",
+				"stars": 1332,
+				"files": 21955,
+				"url": "https://github.com/Klotzkette/claude-fuer-deutsches-recht"
+			},
+			{
+				"repo": "majiayu000/claude-skill-registry",
+				"summary": "Searchable aggregate catalog and mirror of about 28k Claude Code SKILL.md files collected from many GitHub repositories, published as a generated registry site.",
+				"confidence": "high",
+				"stars": 498,
+				"files": 28460,
+				"url": "https://github.com/majiayu000/claude-skill-registry"
+			},
+			{
+				"repo": "diegosouzapw/awesome-omni-skill",
+				"summary": "Auto-synced aggregator distributing about 10,000 scraped SKILL.md agent skills from 1,237 source repositories across many categories.",
+				"confidence": "high",
+				"stars": 48,
+				"files": 14408,
+				"url": "https://github.com/diegosouzapw/awesome-omni-skill"
+			},
+			{
+				"repo": "kursku/skills",
+				"summary": "Portuguese-language catalog of over 2,300 Claude AI skills covering marketing, sales, SEO, development and more, distributed for others to install.",
+				"confidence": "high",
+				"stars": 36,
+				"files": 1645,
+				"url": "https://github.com/kursku/skills"
+			},
+			{
+				"repo": "CaseMark/skills",
+				"summary": "Large collection of agent skills for legal, medical, finance and capital markets workflows, plus case.dev platform skills, published openly by CaseMark.",
+				"confidence": "high",
+				"stars": 28,
+				"files": 1954,
+				"url": "https://github.com/CaseMark/skills"
+			},
+			{
+				"repo": "dvcrn/openclaw-skills-marketplace",
+				"summary": "Archived automatic conversion of the openclaw/skills corpus into a Claude Skills marketplace with thousands of generated plugins.",
+				"confidence": "high",
+				"stars": 23,
+				"files": 22669,
+				"url": "https://github.com/dvcrn/openclaw-skills-marketplace"
 			}
 		],
 		"P4": [
@@ -208,106 +308,6 @@
 				"stars": 0,
 				"files": 11,
 				"url": "https://github.com/sputnikus/opencodedots"
-			}
-		],
-		"P2": [
-			{
-				"repo": "Klotzkette/claude-fuer-deutsches-recht",
-				"summary": "Large German-law skill and prompt collection with plugins, legal workflows, test files and documentation for law practitioners; experimental, not legal advice.",
-				"confidence": "high",
-				"stars": 1332,
-				"files": 21955,
-				"url": "https://github.com/Klotzkette/claude-fuer-deutsches-recht"
-			},
-			{
-				"repo": "majiayu000/claude-skill-registry",
-				"summary": "Searchable aggregate catalog and mirror of about 28k Claude Code SKILL.md files collected from many GitHub repositories, published as a generated registry site.",
-				"confidence": "high",
-				"stars": 498,
-				"files": 28460,
-				"url": "https://github.com/majiayu000/claude-skill-registry"
-			},
-			{
-				"repo": "diegosouzapw/awesome-omni-skill",
-				"summary": "Auto-synced aggregator distributing about 10,000 scraped SKILL.md agent skills from 1,237 source repositories across many categories.",
-				"confidence": "high",
-				"stars": 48,
-				"files": 14408,
-				"url": "https://github.com/diegosouzapw/awesome-omni-skill"
-			},
-			{
-				"repo": "kursku/skills",
-				"summary": "Portuguese-language catalog of over 2,300 Claude AI skills covering marketing, sales, SEO, development and more, distributed for others to install.",
-				"confidence": "high",
-				"stars": 36,
-				"files": 1645,
-				"url": "https://github.com/kursku/skills"
-			},
-			{
-				"repo": "CaseMark/skills",
-				"summary": "Large collection of agent skills for legal, medical, finance and capital markets workflows, plus case.dev platform skills, published openly by CaseMark.",
-				"confidence": "high",
-				"stars": 28,
-				"files": 1954,
-				"url": "https://github.com/CaseMark/skills"
-			},
-			{
-				"repo": "dvcrn/openclaw-skills-marketplace",
-				"summary": "Archived automatic conversion of the openclaw/skills corpus into a Claude Skills marketplace with thousands of generated plugins.",
-				"confidence": "high",
-				"stars": 23,
-				"files": 22669,
-				"url": "https://github.com/dvcrn/openclaw-skills-marketplace"
-			}
-		],
-		"P1": [
-			{
-				"repo": "ftc8569/ftcmetrics",
-				"summary": "A scouting and analytics web platform for FIRST Tech Challenge teams, built with Next.js, Hono, Prisma and Bun workspaces.",
-				"confidence": "high",
-				"stars": 2,
-				"files": 8,
-				"url": "https://github.com/ftc8569/ftcmetrics"
-			},
-			{
-				"repo": "Globussoft-Technologies/medcore",
-				"summary": "MedCore is an open-source multi-tenant hospital information system monorepo in TypeScript, with internal Claude skills for its development workflow.",
-				"confidence": "high",
-				"stars": 1,
-				"files": 11,
-				"url": "https://github.com/Globussoft-Technologies/medcore"
-			},
-			{
-				"repo": "steviem101/market-entry-secrets",
-				"summary": "Private-style product repository for the Market Entry Secrets (MES) platform, a React/Supabase app, with agent skills guiding development work.",
-				"confidence": "high",
-				"stars": 1,
-				"files": 21,
-				"url": "https://github.com/steviem101/market-entry-secrets"
-			},
-			{
-				"repo": "AdaskoTheBeAsT/AdaskoTheBeAsT.Interop",
-				"summary": "C# interop helper libraries for native, COM, threading and worker execution, published as NuGet packages with dev-workflow skills.",
-				"confidence": "high",
-				"stars": 0,
-				"files": 3,
-				"url": "https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Interop"
-			},
-			{
-				"repo": "Hoang-it/legal-graph-kb",
-				"summary": "Python research project building a Vietnamese Social Insurance Law knowledge graph and GraphRAG chatbot with provenance-cited answers.",
-				"confidence": "high",
-				"stars": 0,
-				"files": 2,
-				"url": "https://github.com/Hoang-it/legal-graph-kb"
-			},
-			{
-				"repo": "edwardlong-ctrl/Headhunting-OS",
-				"summary": "Monorepo for a governed AI recruiting platform with React web app, Spring Boot core API, shared contracts, and infrastructure notes.",
-				"confidence": "high",
-				"stars": 0,
-				"files": 5,
-				"url": "https://github.com/edwardlong-ctrl/Headhunting-OS"
 			}
 		]
 	}

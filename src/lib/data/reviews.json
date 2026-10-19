@@ -1,1 +1,136 @@
-[]
+[
+	{
+		"setId": "review-purpose-20261018-125507-1",
+		"runId": "purpose-20261018-125507",
+		"size": 50,
+		"reviewed": 50,
+		"reviewers": [
+			{
+				"key": "Oleg",
+				"n": 50
+			}
+		],
+		"guessAgreement": 0.76,
+		"verdicts": [
+			{
+				"key": "correct",
+				"n": 38
+			},
+			{
+				"key": "partial",
+				"n": 7
+			},
+			{
+				"key": "wrong",
+				"n": 5
+			}
+		],
+		"confusion": [
+			{
+				"guess": "A",
+				"model": "A",
+				"n": 3
+			},
+			{
+				"guess": "B",
+				"model": "A",
+				"n": 1
+			},
+			{
+				"guess": "B",
+				"model": "B",
+				"n": 1
+			},
+			{
+				"guess": "C",
+				"model": "C",
+				"n": 2
+			},
+			{
+				"guess": "C",
+				"model": "F",
+				"n": 1
+			},
+			{
+				"guess": "E",
+				"model": "E",
+				"n": 3
+			},
+			{
+				"guess": "F",
+				"model": "F",
+				"n": 3
+			},
+			{
+				"guess": "F",
+				"model": "K",
+				"n": 1
+			},
+			{
+				"guess": "G",
+				"model": "G",
+				"n": 3
+			},
+			{
+				"guess": "H",
+				"model": "I",
+				"n": 1
+			},
+			{
+				"guess": "I",
+				"model": "I",
+				"n": 2
+			},
+			{
+				"guess": "J",
+				"model": "A",
+				"n": 1
+			},
+			{
+				"guess": "J",
+				"model": "J",
+				"n": 4
+			},
+			{
+				"guess": "K",
+				"model": "K",
+				"n": 4
+			},
+			{
+				"guess": "K",
+				"model": "L",
+				"n": 2
+			},
+			{
+				"guess": "L",
+				"model": "A",
+				"n": 2
+			},
+			{
+				"guess": "L",
+				"model": "L",
+				"n": 4
+			},
+			{
+				"guess": "M",
+				"model": "A",
+				"n": 2
+			},
+			{
+				"guess": "M",
+				"model": "K",
+				"n": 1
+			},
+			{
+				"guess": "M",
+				"model": "M",
+				"n": 7
+			},
+			{
+				"guess": "Z",
+				"model": "Z",
+				"n": 2
+			}
+		]
+	}
+]

@@ -2,7 +2,7 @@
 	"runId": "context-20261018-040039",
 	"task": "context",
 	"taxonomyId": "context-v1",
-	"generatedAt": "2026-10-19T03:55:27.706Z",
+	"generatedAt": "2026-10-19T14:56:02.061Z",
 	"labeled": 100,
 	"errors": 0,
 	"codes": [
@@ -58,48 +58,6 @@
 		}
 	],
 	"examples": {
-		"P3": [
-			{
-				"repo": "BostonOrange/claude-code-framework",
-				"summary": "Template repository for a Claude Code AI development workflow framework with skills, CI/CD, memory patterns and a setup wizard that installs into target projects.",
-				"confidence": "high",
-				"stars": 1,
-				"files": 37,
-				"url": "https://github.com/BostonOrange/claude-code-framework"
-			},
-			{
-				"repo": "sdsc-ordes/open-pulse-webkit",
-				"summary": "GitHub template repo that ships Claude/agent skills and tooling so users can build an Open Pulse data dashboard with an AI coding agent.",
-				"confidence": "high",
-				"stars": 0,
-				"files": 22,
-				"url": "https://github.com/sdsc-ordes/open-pulse-webkit"
-			},
-			{
-				"repo": "chen3feng/ai-code-analysis",
-				"summary": "Reusable methodology and toolkit with a single SKILL.md, templates and scripts for AI-assisted deep-dive codebase analysis documentation.",
-				"confidence": "medium",
-				"stars": 5,
-				"files": 1,
-				"url": "https://github.com/chen3feng/ai-code-analysis"
-			},
-			{
-				"repo": "richardnpaul/everything-vscode-copilot",
-				"summary": "GitHub template repository bundling 137 generic agent skills (API, testing, architecture, workflows) copied from a Claude Code skill collection for Copilot use.",
-				"confidence": "medium",
-				"stars": 0,
-				"files": 137,
-				"url": "https://github.com/richardnpaul/everything-vscode-copilot"
-			},
-			{
-				"repo": "xoolix/sdd-flow",
-				"summary": "Spanish-language boilerplate for spec-driven development with Claude Code, shipping a CLI and skills that scaffold feature workflows into projects.",
-				"confidence": "medium",
-				"stars": 0,
-				"files": 11,
-				"url": "https://github.com/xoolix/sdd-flow"
-			}
-		],
 		"P1": [
 			{
 				"repo": "sleepyvani/tablemax",
@@ -148,6 +106,82 @@
 				"stars": 0,
 				"files": 7,
 				"url": "https://github.com/createtree2017/createtree-office"
+			}
+		],
+		"C1": [
+			{
+				"repo": "garrytan/gbrain",
+				"summary": "GBrain: a TypeScript memory system giving AI agents a personal, source-tracked brain, shipping its own skills for agents to use with the product.",
+				"confidence": "medium",
+				"stars": 26314,
+				"files": 37,
+				"url": "https://github.com/garrytan/gbrain"
+			},
+			{
+				"repo": "odylith/odylith",
+				"summary": "Odylith is a Python tool installed into projects that gives coding agents governed repo context, backlog, bug, and workflow skills for Codex and Claude Code.",
+				"confidence": "medium",
+				"stars": 30,
+				"files": 151,
+				"url": "https://github.com/odylith/odylith"
+			},
+			{
+				"repo": "weshopai/skills",
+				"summary": "Large collection of agent skills for WeShop AI image, video and fashion generation tools, installable by agents like Coworker and OpenClaw.",
+				"confidence": "medium",
+				"stars": 1,
+				"files": 223,
+				"url": "https://github.com/weshopai/skills"
+			},
+			{
+				"repo": "zytedata/skills",
+				"summary": "Zyte's official agent plugin of 14 skills that turn URLs into Scrapy spiders with web-poet page objects, for end users of Zyte tooling.",
+				"confidence": "medium",
+				"stars": 1,
+				"files": 14,
+				"url": "https://github.com/zytedata/skills"
+			}
+		],
+		"P3": [
+			{
+				"repo": "BostonOrange/claude-code-framework",
+				"summary": "Template repository for a Claude Code AI development workflow framework with skills, CI/CD, memory patterns and a setup wizard that installs into target projects.",
+				"confidence": "high",
+				"stars": 1,
+				"files": 37,
+				"url": "https://github.com/BostonOrange/claude-code-framework"
+			},
+			{
+				"repo": "sdsc-ordes/open-pulse-webkit",
+				"summary": "GitHub template repo that ships Claude/agent skills and tooling so users can build an Open Pulse data dashboard with an AI coding agent.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 22,
+				"url": "https://github.com/sdsc-ordes/open-pulse-webkit"
+			},
+			{
+				"repo": "chen3feng/ai-code-analysis",
+				"summary": "Reusable methodology and toolkit with a single SKILL.md, templates and scripts for AI-assisted deep-dive codebase analysis documentation.",
+				"confidence": "medium",
+				"stars": 5,
+				"files": 1,
+				"url": "https://github.com/chen3feng/ai-code-analysis"
+			},
+			{
+				"repo": "richardnpaul/everything-vscode-copilot",
+				"summary": "GitHub template repository bundling 137 generic agent skills (API, testing, architecture, workflows) copied from a Claude Code skill collection for Copilot use.",
+				"confidence": "medium",
+				"stars": 0,
+				"files": 137,
+				"url": "https://github.com/richardnpaul/everything-vscode-copilot"
+			},
+			{
+				"repo": "xoolix/sdd-flow",
+				"summary": "Spanish-language boilerplate for spec-driven development with Claude Code, shipping a CLI and skills that scaffold feature workflows into projects.",
+				"confidence": "medium",
+				"stars": 0,
+				"files": 11,
+				"url": "https://github.com/xoolix/sdd-flow"
 			}
 		],
 		"P2": [
@@ -200,38 +234,54 @@
 				"url": "https://github.com/dimagi/dimagi-claude-workflows"
 			}
 		],
-		"C1": [
+		"P4": [
 			{
-				"repo": "garrytan/gbrain",
-				"summary": "GBrain: a TypeScript memory system giving AI agents a personal, source-tracked brain, shipping its own skills for agents to use with the product.",
-				"confidence": "medium",
-				"stars": 26314,
-				"files": 37,
-				"url": "https://github.com/garrytan/gbrain"
+				"repo": "Rex-shark/JavaExample",
+				"summary": "Java Spring Boot 3 example repository with multiple learning modules (JPA, Redis, RESTful API) plus AI OpenAI demo skills.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 2,
+				"url": "https://github.com/Rex-shark/JavaExample"
 			},
 			{
-				"repo": "odylith/odylith",
-				"summary": "Odylith is a Python tool installed into projects that gives coding agents governed repo context, backlog, bug, and workflow skills for Codex and Claude Code.",
-				"confidence": "medium",
-				"stars": 30,
-				"files": 151,
-				"url": "https://github.com/odylith/odylith"
+				"repo": "malafronte/book-scout-mobile",
+				"summary": "Italian demo repository building a .NET MAUI Android book-search app to showcase AI agent skills and a Man-in-the-Loop workflow.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 5,
+				"url": "https://github.com/malafronte/book-scout-mobile"
 			},
 			{
-				"repo": "weshopai/skills",
-				"summary": "Large collection of agent skills for WeShop AI image, video and fashion generation tools, installable by agents like Coworker and OpenClaw.",
+				"repo": "cxcscmu/SkillLearnBench",
+				"summary": "Benchmark for evaluating continual learning methods that automatically generate agent skills, with tasks, baselines and pre-generated skill sets.",
 				"confidence": "medium",
-				"stars": 1,
-				"files": 223,
-				"url": "https://github.com/weshopai/skills"
+				"stars": 70,
+				"files": 1018,
+				"url": "https://github.com/cxcscmu/SkillLearnBench"
 			},
 			{
-				"repo": "zytedata/skills",
-				"summary": "Zyte's official agent plugin of 14 skills that turn URLs into Scrapy spiders with web-poet page objects, for end users of Zyte tooling.",
+				"repo": "jesperancinha/spring-master-test-drives",
+				"summary": "Study project exploring the Spring Framework in depth, with Kotlin test examples covering Spring Boot, JPA, MVC and Cassandra.",
 				"confidence": "medium",
-				"stars": 1,
-				"files": 14,
-				"url": "https://github.com/zytedata/skills"
+				"stars": 2,
+				"files": 3,
+				"url": "https://github.com/jesperancinha/spring-master-test-drives"
+			},
+			{
+				"repo": "axel-sirota/chatbots-with-genai",
+				"summary": "Exercise files repository for a course on building chatbots with generative AI, including course-building and workflow skills in .claude.",
+				"confidence": "medium",
+				"stars": 0,
+				"files": 10,
+				"url": "https://github.com/axel-sirota/chatbots-with-genai"
+			},
+			{
+				"repo": "birdayz/bazel-vite-demo",
+				"summary": "Demo project building a Vite frontend with Bazel and rules_js, featuring an AI chat UI; includes one shadcn skill.",
+				"confidence": "medium",
+				"stars": 0,
+				"files": 1,
+				"url": "https://github.com/birdayz/bazel-vite-demo"
 			}
 		],
 		"U1": [
@@ -282,56 +332,6 @@
 				"stars": 0,
 				"files": 71,
 				"url": "https://github.com/aslaii/dotfiles"
-			}
-		],
-		"P4": [
-			{
-				"repo": "Rex-shark/JavaExample",
-				"summary": "Java Spring Boot 3 example repository with multiple learning modules (JPA, Redis, RESTful API) plus AI OpenAI demo skills.",
-				"confidence": "high",
-				"stars": 0,
-				"files": 2,
-				"url": "https://github.com/Rex-shark/JavaExample"
-			},
-			{
-				"repo": "malafronte/book-scout-mobile",
-				"summary": "Italian demo repository building a .NET MAUI Android book-search app to showcase AI agent skills and a Man-in-the-Loop workflow.",
-				"confidence": "high",
-				"stars": 0,
-				"files": 5,
-				"url": "https://github.com/malafronte/book-scout-mobile"
-			},
-			{
-				"repo": "cxcscmu/SkillLearnBench",
-				"summary": "Benchmark for evaluating continual learning methods that automatically generate agent skills, with tasks, baselines and pre-generated skill sets.",
-				"confidence": "medium",
-				"stars": 70,
-				"files": 1018,
-				"url": "https://github.com/cxcscmu/SkillLearnBench"
-			},
-			{
-				"repo": "jesperancinha/spring-master-test-drives",
-				"summary": "Study project exploring the Spring Framework in depth, with Kotlin test examples covering Spring Boot, JPA, MVC and Cassandra.",
-				"confidence": "medium",
-				"stars": 2,
-				"files": 3,
-				"url": "https://github.com/jesperancinha/spring-master-test-drives"
-			},
-			{
-				"repo": "axel-sirota/chatbots-with-genai",
-				"summary": "Exercise files repository for a course on building chatbots with generative AI, including course-building and workflow skills in .claude.",
-				"confidence": "medium",
-				"stars": 0,
-				"files": 10,
-				"url": "https://github.com/axel-sirota/chatbots-with-genai"
-			},
-			{
-				"repo": "birdayz/bazel-vite-demo",
-				"summary": "Demo project building a Vite frontend with Bazel and rules_js, featuring an AI chat UI; includes one shadcn skill.",
-				"confidence": "medium",
-				"stars": 0,
-				"files": 1,
-				"url": "https://github.com/birdayz/bazel-vite-demo"
 			}
 		]
 	}

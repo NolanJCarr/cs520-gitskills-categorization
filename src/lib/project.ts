@@ -43,7 +43,7 @@ export const milestones: { date: string; title: string; detail: string; status: 
 	{ date: '2026-10-18', title: 'Pilot pipeline', detail: 'Sample, full metadata and full text loaded; GitHub signals for 281.6k repositories; four pilots (100 to 500 skills) with their repository contexts.', status: 'done' },
 	{ date: '2026-10-18', title: 'Taxonomy iteration', detail: 'purpose-v1 → v2 → v3 over four pilots; v3 frozen for the full run (Other under 2%).', status: 'done' },
 	{ date: '2026-10-19', title: 'Full classification run', detail: 'purpose-v3 on all 1,877,981 unique skills and context-v1 on all 282,200 repositories through the Batches API; 99.98% labeled for $519.', status: 'done' },
-	{ date: 'Oct–Nov', title: 'Human review', detail: '50 random labels of the full purpose run, blind top-level guess first, to measure accuracy.', status: 'active' },
+	{ date: '2026-10-19', title: 'Human review', detail: '50 random labels of the full purpose run: 76% exact code, 90% exact or partly right, 76% blind top-level agreement.', status: 'done' },
 	{ date: '2026-11-05', title: 'Mid-point check-in', detail: 'RQ1 results from the full run and the RQ2 method.', status: 'next' },
 	{ date: 'Nov–Dec', title: 'RQ2 and RQ3 analysis', detail: 'Copy versus reinvention per purpose; consolidation case study.', status: 'later' },
 	{ date: '2026-12-15', title: 'Final report', detail: 'Course deadline. The MSR challenge deadline (4 pages, anonymized) is Dec 23.', status: 'later' }
@@ -119,6 +119,13 @@ export const decisions: { date: string; topic: string; decision: string; why: st
 		decision: 'purpose-v3: A5 is a pure library and platform reference code (the layer goes in tech_stack), new Z3 for mass-generated template families, sharper J2, G1/B1, C4/B1 and L1/A4 edges. Pilot 4 ran through the Batches API to test the path the full run uses.',
 		why: 'On 500 fresh skills, compared with v2 on another 500: A5 fell from 11% to 7%, and A5 conflicts with A4, A1 and A3 dropped from 53 to 31 mentions. Z3 caught 17 template-family skills (3.4%), Z1 fell from 7 to 5, and B1 high confidence rose from 18% to 56%. Remaining edges: Z2/Z3, B1/G1, B1/C4 and J1/J2. Confidence stayed at 28% high, 66% medium and 5% low. The batch run cost $0.00026 per skill, and 1 of 500 requests was refused by the safety classifier.',
 		alternatives: 'Freeze v2; more codes for the remaining edges.'
+	},
+	{
+		date: '2026-10-19',
+		topic: 'Human review results',
+		decision: 'Report label accuracy from the 50-item review, and treat the code construction share as an upper bound until it is corrected.',
+		why: 'The primary code was correct for 38 of 50 skills (76%, 95% Wilson interval 63–86%) and correct or partly right for 45 (90%, 79–96%). The blind top-level guess matched the model for 38 of 50 (76%). Confidence is informative: all 12 high-confidence labels were correct, against 24 of 35 medium (69%; 86% counting partly right). The errors are systematic: 6 of the 12 top-level disagreements are skills the model put in code construction (A) while the reviewer chose tool operation, non-software work, agent workflow or code quality. Examples are a slide deck written in JSX, motion graphics rendered with HTML, personal project folders and a game-art brief: the model reads technology mentions as building software. Corrected codes were taken from the reviewer\'s notes where the dropdown was left empty.',
+		alternatives: 'A larger second review; prediction-powered correction of category shares from the review sample; a targeted rerun of A-coded skills with a sharper rule.'
 	},
 	{
 		date: '2026-10-19',
