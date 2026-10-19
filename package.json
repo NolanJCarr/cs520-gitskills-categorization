@@ -18,6 +18,7 @@
 		"@anthropic-ai/sdk": "^0.135.0",
 		"@duckdb/node-api": "^1.5.6-r.1",
 		"@fontsource-variable/inter": "^5.3.0",
+		"@fontsource-variable/plus-jakarta-sans": "^5.3.0",
 		"@internationalized/date": "^3.12.4",
 		"@lucide/svelte": "^1.59.0",
 		"@sveltejs/adapter-cloudflare": "^8.0.1",
@@ -43,5 +44,8 @@
 	"imports": {
 		"#lib": "./src/lib/index.js",
 		"#lib/*": "./src/lib/*"
+	},
+	"dependencies": {
+		"mode-watcher": "^1.1.0"
 	}
 }

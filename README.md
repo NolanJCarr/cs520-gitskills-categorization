@@ -49,6 +49,8 @@ npm run pipeline:cli -- export
 - **[SvelteKit](https://svelte.dev/docs/kit)** (SvelteKit 3) - full-stack framework, with remote functions
 - **[Tailwind CSS](https://tailwindcss.com)** (Tailwind 4) - styling
 - **[shadcn-svelte](https://shadcn-svelte.com)** - UI components (built on **[bits-ui](https://bits-ui.com)**)
+- **[Fontsource](https://fontsource.org)** - self-hosted Inter (body) and Plus Jakarta Sans (headings)
+- **[mode-watcher](https://mode-watcher.sveltekit.io)** - dark mode, following the system theme by default
 - **[Cloudflare Workers](https://developers.cloudflare.com/workers)** - hosting, deployed with GitHub Actions
 - **[DuckDB](https://duckdb.org)** (`@duckdb/node-api`) - local analytical database for the pipeline
 - **[Claude API](https://platform.claude.com/docs)** (`@anthropic-ai/sdk`, Claude Haiku 5.5) - classification

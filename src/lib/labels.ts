@@ -10,6 +10,16 @@ export const metricLabels: Record<Metric, string> = {
 	owners: 'Distinct owners'
 };
 
+/** A short human name for a run, from what it covered. */
+export function runKind(run: { task: string; scope: string }): string {
+	const what = run.task === 'purpose' ? 'purpose' : 'context';
+	if (run.scope.startsWith('merge:')) return 'Final purpose labels';
+	if (run.scope.startsWith('rerun:')) return 'Purpose relabel';
+	if (run.scope === 'all') return `Full ${what} run`;
+	if (run.scope.startsWith('run:')) return 'Pilot context (pilot repositories)';
+	return `Pilot ${what}`;
+}
+
 export function codeName(taxonomyId: string, code: string): string {
 	return leaves(getTaxonomy(taxonomyId)).find((leaf) => leaf.code === code)?.name ?? code;
 }

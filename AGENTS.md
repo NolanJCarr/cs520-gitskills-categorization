@@ -18,6 +18,8 @@ The app runs on Cloudflare Workers, configured in `wrangler.jsonc` and deployed 
 - `src/lib/taxonomy/` holds the versioned codebooks, system prompts and output schemas. Both the pipeline and the site import it, so keep it free of runtime imports other than its own files. Never change a published taxonomy version in place: add a new version file and register it in `index.ts`. Bump `PROMPT_VERSION` when the prompt wording changes.
 - `src/lib/data/` holds the JSON summaries the pipeline exports. They are the only pipeline data the deployed site sees; do not hand-edit them.
 - `src/lib/project.ts` is the hand-maintained narrative (research questions, milestones, decision log). Update it when the project moves or a decision is made.
+- `src/routes/layout.css` defines every color as a token for light (`:root`) and dark (`.dark`). Use the semantic classes (`bg-card`, `text-muted-foreground`, `bg-data` for chart bars) and never `dark:` color overrides. mode-watcher (`<ModeWatcher>` in `src/routes/+layout.svelte`) follows the system theme until the visitor toggles it, and sets the `.dark` class before paint.
+- Pages must work at phone width (375px) without horizontal page scroll. Wide tables get their own scroll container or a card list below `md`, and grid items holding long unbreakable text need `min-w-0`.
 - `src/lib/pipeline.remote.ts` proxies the local-only Control and Review pages to the pipeline server and does nothing outside `npm run dev`.
 
 ## Data rules

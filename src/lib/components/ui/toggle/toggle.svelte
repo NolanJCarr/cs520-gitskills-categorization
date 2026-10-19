@@ -7,9 +7,11 @@
 			variant: {
 				default: "bg-transparent",
 				outline: "border-input hover:bg-muted border bg-transparent",
+				// A segment inside a muted track; the selected one is raised.
+				segmented: "rounded-md border border-transparent bg-transparent text-muted-foreground hover:bg-transparent hover:text-foreground-emphasis aria-pressed:bg-background data-[state=on]:bg-background data-[state=on]:text-foreground-emphasis data-[state=on]:border-border data-[state=on]:shadow-control dark:data-[state=on]:bg-accent",
 			},
 			size: {
-				default: "h-8 min-w-8 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+				default: "h-8 min-w-8 px-3 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
 				sm: "h-7 min-w-7 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
 				lg: "h-9 min-w-9 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
 			},

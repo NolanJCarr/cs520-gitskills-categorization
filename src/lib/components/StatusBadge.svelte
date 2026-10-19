@@ -1,10 +1,4 @@
 <script lang="ts">
-	import { Badge } from '#lib/components/ui/badge/index.js';
-	import CircleCheck from '@lucide/svelte/icons/circle-check';
-	import CircleDot from '@lucide/svelte/icons/circle-dot';
-	import Circle from '@lucide/svelte/icons/circle';
-	import CircleX from '@lucide/svelte/icons/circle-x';
-
 	let { status }: { status: string } = $props();
 
 	const labels: Record<string, string> = {
@@ -16,17 +10,20 @@
 		failed: 'Failed',
 		cancelled: 'Cancelled'
 	};
+
+	// A dot plus a word, so state never depends on colour alone.
+	const dot = $derived(
+		status === 'done'
+			? 'bg-success-foreground'
+			: status === 'active' || status === 'running'
+				? 'bg-info-foreground'
+				: status === 'failed'
+					? 'bg-destructive'
+					: 'border border-border-emphasis bg-transparent'
+	);
 </script>
 
-<Badge variant={status === 'done' ? 'default' : status === 'failed' ? 'destructive' : status === 'active' || status === 'running' ? 'secondary' : 'outline'}>
-	{#if status === 'done'}
-		<CircleCheck data-icon="inline-start" />
-	{:else if status === 'active' || status === 'running'}
-		<CircleDot data-icon="inline-start" />
-	{:else if status === 'failed' || status === 'cancelled'}
-		<CircleX data-icon="inline-start" />
-	{:else}
-		<Circle data-icon="inline-start" />
-	{/if}
+<span class="inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full border bg-background px-2.5 text-xs font-medium whitespace-nowrap text-foreground">
+	<span class={['size-1.5 rounded-full', dot]} aria-hidden="true"></span>
 	{labels[status] ?? status}
-</Badge>
+</span>

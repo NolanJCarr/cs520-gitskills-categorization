@@ -87,7 +87,7 @@
 				<div class="grid gap-4 md:grid-cols-2">
 					<Field.Field>
 						<Field.Label>Task</Field.Label>
-						<ToggleGroup.Root type="single" variant="outline" value={task} onValueChange={(v) => v && (task = v as typeof task)}>
+						<ToggleGroup.Root type="single" variant="segmented" value={task} onValueChange={(v) => v && (task = v as typeof task)}>
 							<ToggleGroup.Item value="purpose">Skill purpose</ToggleGroup.Item>
 							<ToggleGroup.Item value="context">Repository context</ToggleGroup.Item>
 						</ToggleGroup.Root>
@@ -105,7 +105,7 @@
 					</Field.Field>
 					<Field.Field>
 						<Field.Label>Scope</Field.Label>
-						<ToggleGroup.Root type="single" variant="outline" value={effectiveScope} onValueChange={(v) => v && (scope = v as typeof scope)}>
+						<ToggleGroup.Root type="single" variant="segmented" value={effectiveScope} onValueChange={(v) => v && (scope = v as typeof scope)}>
 							<ToggleGroup.Item value="sample">Pilot sample</ToggleGroup.Item>
 							{#if task === 'context'}
 								<ToggleGroup.Item value="run" disabled={purposeRuns.length === 0}>Repos of a purpose run</ToggleGroup.Item>
@@ -138,7 +138,7 @@
 					</Field.Field>
 					<Field.Field>
 						<Field.Label>Mode</Field.Label>
-						<ToggleGroup.Root type="single" variant="outline" value={mode} onValueChange={(v) => v && (mode = v as typeof mode)}>
+						<ToggleGroup.Root type="single" variant="segmented" value={mode} onValueChange={(v) => v && (mode = v as typeof mode)}>
 							<ToggleGroup.Item value="auto">Auto</ToggleGroup.Item>
 							<ToggleGroup.Item value="direct">Direct</ToggleGroup.Item>
 							<ToggleGroup.Item value="batch">Batch</ToggleGroup.Item>
@@ -150,7 +150,7 @@
 					</Field.Field>
 					<Field.Field>
 						<Field.Label>Effort</Field.Label>
-						<ToggleGroup.Root type="single" variant="outline" value={effort} onValueChange={(v) => v && (effort = v as typeof effort)}>
+						<ToggleGroup.Root type="single" variant="segmented" value={effort} onValueChange={(v) => v && (effort = v as typeof effort)}>
 							<ToggleGroup.Item value="low">Low</ToggleGroup.Item>
 							<ToggleGroup.Item value="medium">Medium</ToggleGroup.Item>
 							<ToggleGroup.Item value="high">High</ToggleGroup.Item>
@@ -158,7 +158,7 @@
 					</Field.Field>
 					<Field.Field>
 						<Field.Label>Thinking</Field.Label>
-						<ToggleGroup.Root type="single" variant="outline" value={thinking} onValueChange={(v) => v && (thinking = v as typeof thinking)}>
+						<ToggleGroup.Root type="single" variant="segmented" value={thinking} onValueChange={(v) => v && (thinking = v as typeof thinking)}>
 							<ToggleGroup.Item value="adaptive">Adaptive</ToggleGroup.Item>
 							<ToggleGroup.Item value="disabled">Off</ToggleGroup.Item>
 						</ToggleGroup.Root>

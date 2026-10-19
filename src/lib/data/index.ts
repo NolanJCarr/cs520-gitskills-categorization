@@ -22,3 +22,18 @@ export async function loadResults(runId: string): Promise<RunResults | null> {
 }
 
 export const totalCostUsd = runs.reduce((sum, run) => sum + run.costUsd, 0);
+
+const done = runsWithResults.filter((run) => run.status === 'done');
+
+/** The headline purpose labels: a merged final run if there is one, else the newest full run. */
+export const headlinePurpose =
+	done.find((run) => run.task === 'purpose' && run.scope.startsWith('merge:')) ??
+	done.find((run) => run.task === 'purpose' && run.scope === 'all') ??
+	done.find((run) => run.task === 'purpose');
+
+/** The headline repository-context labels: the newest run over every repository, else any. */
+export const headlineContext =
+	done.find((run) => run.task === 'context' && run.scope === 'all') ?? done.find((run) => run.task === 'context');
+
+/** The largest human review, used for the accuracy headline. */
+export const mainReview = [...reviews].sort((a, b) => b.reviewed - a.reviewed)[0];
