@@ -19,9 +19,16 @@ export interface RunOptions {
 	effort?: 'low' | 'medium' | 'high';
 	thinking?: 'adaptive' | 'disabled';
 	mode?: 'auto' | 'direct' | 'batch';
-	/** 'run' classifies the repositories that contain the skills labeled in `fromRun` (context task only). */
-	scope: 'sample' | 'all' | 'run';
+	/**
+	 * 'run' classifies the repositories that contain the skills labeled in `fromRun` (context task only).
+	 * 'rerun' relabels a subset of `fromRun`'s skills, filtered by code prefix and confidence (purpose only).
+	 */
+	scope: 'sample' | 'all' | 'run' | 'rerun';
 	fromRun?: string;
+	/** For 'rerun': only labels whose primary code starts with this, e.g. "A". */
+	codePrefix?: string;
+	/** For 'rerun': only labels with these confidences. */
+	confidences?: ('high' | 'medium' | 'low')[];
 	limit?: number;
 	seed?: number;
 	note?: string;
@@ -119,9 +126,18 @@ export async function createRun(options: RunOptions): Promise<RunRow> {
 		const source = options.fromRun ? await getRun(options.fromRun) : undefined;
 		if (source?.task !== 'purpose') throw new Error('Pick a purpose run whose repositories to classify.');
 	}
+	const confidences = (options.confidences?.length ? options.confidences : ['high', 'medium', 'low']).filter((c) => ['high', 'medium', 'low'].includes(c));
+	if (options.scope === 'rerun') {
+		if (options.task !== 'purpose') throw new Error('Only purpose runs can relabel a subset of another run.');
+		const source = options.fromRun ? await getRun(options.fromRun) : undefined;
+		if (source?.task !== 'purpose' || source.status !== 'done') throw new Error('Pick a finished purpose run to relabel.');
+	}
 	const pool =
 		options.task === 'purpose'
-			? `SELECT file_sha AS item FROM skills WHERE content IS NOT NULL ${options.scope === 'sample' ? 'AND in_sample' : ''}`
+			? options.scope === 'rerun'
+				? `SELECT item_id AS item FROM labels WHERE run_id = ${quote(options.fromRun!)} AND error IS NULL
+					AND primary_code LIKE ${quote(`${options.codePrefix ?? ''}%`)} AND confidence IN (${confidences.map(quote).join(',')})`
+				: `SELECT file_sha AS item FROM skills WHERE content IS NOT NULL ${options.scope === 'sample' ? 'AND in_sample' : ''}`
 			: options.scope === 'run'
 				? // Every repository holding a copy of a labeled skill, so purpose and context can be crossed.
 					`SELECT DISTINCT o.repo_full_name AS item FROM occurrences o JOIN labels l ON l.item_id = o.file_sha
@@ -129,7 +145,12 @@ export async function createRun(options: RunOptions): Promise<RunRow> {
 				: options.scope === 'sample'
 					? `SELECT DISTINCT o.repo_full_name AS item FROM occurrences o JOIN skills s USING (file_sha) WHERE s.in_sample`
 					: `SELECT full_name AS item FROM repos`;
-	const scope = options.scope === 'run' ? `run:${options.fromRun}` : options.scope;
+	const scope =
+		options.scope === 'run'
+			? `run:${options.fromRun}`
+			: options.scope === 'rerun'
+				? `rerun:${options.fromRun}:${options.codePrefix ?? ''}*:${confidences.join('+')}`
+				: options.scope;
 	const count = (await one<{ n: number }>(`SELECT count(*)::INTEGER n FROM (${pool})`))?.n ?? 0;
 	const itemCount = limit ? Math.min(limit, count) : count;
 	if (itemCount === 0) throw new Error('No items match this scope.');
@@ -237,6 +258,54 @@ export function startFallback(runId: string, model: string) {
 		await Promise.all(Array.from({ length: 4 }, worker));
 		ctx.log(`Fixed ${fixed} of ${items.length} with ${model}`);
 	});
+}
+
+/**
+ * Builds a final run from a base run and a later 'rerun' of part of it: every label comes from
+ * the base, except items the rerun labeled, which take the rerun's label. Token counts are zeroed
+ * so the merged run adds no cost; the run record names both sources.
+ */
+export async function mergeRuns(baseId: string, overrideId: string): Promise<RunRow> {
+	const [base, override] = [await getRun(baseId), await getRun(overrideId)];
+	if (!base || !override || base.task !== 'purpose' || override.task !== 'purpose') throw new Error('Merge needs two purpose runs.');
+	if (base.status !== 'done' || override.status !== 'done') throw new Error('Both runs must be finished.');
+	const stamp = new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15);
+	const id = `purpose-final-${stamp}`;
+	const createdAt = now();
+	await withConnection(async (db) => {
+		await db.run('BEGIN TRANSACTION');
+		try {
+			await db.run(
+				`INSERT INTO runs VALUES ($1, 'purpose', $2, $3, $4, $5, $6, $7, 'merge', $8, NULL, $9, $10, 'done', $11, $12, $12, $12, NULL)`,
+				[
+					id, override.taxonomy_id, override.prompt_version, override.prompt_hash, base.model, base.effort, base.thinking,
+					`merge:${baseId}+${overrideId}`, base.seed,
+					`Final labels: ${baseId} (${base.taxonomy_id}) with the items relabeled by ${overrideId} (${override.taxonomy_id})`,
+					base.item_count, createdAt
+				]
+			);
+			await db.run(`INSERT INTO run_items SELECT $1, item_id, status, NULL FROM run_items WHERE run_id = $2`, [id, baseId]);
+			await db.run(
+				`INSERT INTO labels
+				SELECT $1, b.item_id,
+					CASE WHEN o.item_id IS NULL THEN b.label ELSE o.label END,
+					CASE WHEN o.item_id IS NULL THEN b.primary_code ELSE o.primary_code END,
+					CASE WHEN o.item_id IS NULL THEN b.secondary_code ELSE o.secondary_code END,
+					CASE WHEN o.item_id IS NULL THEN b.confidence ELSE o.confidence END,
+					CASE WHEN o.item_id IS NULL THEN b.stop_reason ELSE o.stop_reason END,
+					0, 0, 0, 0, b.batch, b.error, $4,
+					CASE WHEN o.item_id IS NULL THEN coalesce(b.model, $5) ELSE coalesce(o.model, $6) END
+				FROM labels b LEFT JOIN labels o ON o.run_id = $3 AND o.item_id = b.item_id AND o.error IS NULL
+				WHERE b.run_id = $2`,
+				[id, baseId, overrideId, createdAt, base.model, override.model]
+			);
+			await db.run('COMMIT');
+		} catch (error) {
+			await db.run('ROLLBACK');
+			throw error;
+		}
+	});
+	return (await getRun(id))!;
 }
 
 export async function cancelRun(id: string): Promise<void> {

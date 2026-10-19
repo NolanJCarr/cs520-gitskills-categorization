@@ -153,7 +153,7 @@ async function exportPurpose(run: RunSummary): Promise<void> {
 		secondaryPairs: await all(`SELECT primary_code "primary", secondary_code secondary, count(*)::INTEGER n ${ok} AND secondary_code IS NOT NULL GROUP BY 1, 2 ORDER BY 3 DESC LIMIT 20`, id),
 		examples: grouped,
 		crosstab,
-		comparison: await comparePurpose(run.id)
+		comparison: await comparePurpose(run.id, run.scope.startsWith('merge:') ? run.scope.slice(6).split('+')[0] : '')
 	};
 	write(`results/${run.id}.json`, results);
 }
@@ -176,7 +176,8 @@ function cohensKappa(pairs: [string, string][]): number {
 }
 
 /** How a purpose run's labels differ from the latest earlier purpose run on the same skills. */
-async function comparePurpose(runId: string): Promise<RunComparison | null> {
+// A merged final run is compared with its base run, so the page shows what the relabel changed.
+async function comparePurpose(runId: string, preferred: string): Promise<RunComparison | null> {
 	const previous = await one<{ id: string; taxonomy_id: string; overlap: number; same_code: number; same_group: number }>(`
 		SELECT b.run_id id, any_value(rb.taxonomy_id) taxonomy_id, count(*)::INTEGER overlap,
 			count(*) FILTER (WHERE a.primary_code = b.primary_code)::INTEGER same_code,
@@ -185,7 +186,7 @@ async function comparePurpose(runId: string): Promise<RunComparison | null> {
 		JOIN labels b ON b.item_id = a.item_id AND b.run_id <> a.run_id AND b.error IS NULL
 		JOIN runs rb ON rb.id = b.run_id AND rb.task = 'purpose' AND rb.created_at < (SELECT created_at FROM runs WHERE id = $1)
 		WHERE a.run_id = $1 AND a.error IS NULL
-		GROUP BY 1 HAVING count(*) >= 20 ORDER BY max(rb.created_at) DESC LIMIT 1`, [runId]);
+		GROUP BY 1 HAVING count(*) >= 20 ORDER BY (b.run_id = $2) DESC, max(rb.created_at) DESC LIMIT 1`, [runId, preferred]);
 	if (!previous) return null;
 	const pair = `FROM labels a JOIN labels b ON b.item_id = a.item_id AND b.run_id = $2 AND b.error IS NULL WHERE a.run_id = $1 AND a.error IS NULL`;
 	const pairs = await all<{ a: string; b: string; confidence: string }>(`SELECT a.primary_code a, b.primary_code b, a.confidence ${pair}`, [runId, previous.id]);
