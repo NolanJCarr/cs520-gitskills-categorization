@@ -2,7 +2,7 @@
 	"runId": "context-20261018-045328",
 	"task": "context",
 	"taxonomyId": "context-v1",
-	"generatedAt": "2026-10-18T12:51:57.142Z",
+	"generatedAt": "2026-10-19T19:01:21.900Z",
 	"labeled": 643,
 	"errors": 0,
 	"codes": [
@@ -64,6 +64,106 @@
 		}
 	],
 	"examples": {
+		"P1": [
+			{
+				"repo": "PostHog/posthog",
+				"summary": "PostHog monorepo: an open-source all-in-one product analytics, session replay, feature flags and data platform, with internal agent skills for its developers.",
+				"confidence": "high",
+				"stars": 35560,
+				"files": 190,
+				"url": "https://github.com/PostHog/posthog"
+			},
+			{
+				"repo": "rolldown/rolldown",
+				"summary": "Rust-based JavaScript/TypeScript bundler with Rollup-compatible API; repo includes internal agent skills for REPL URLs and oxc upgrades.",
+				"confidence": "high",
+				"stars": 13950,
+				"files": 2,
+				"url": "https://github.com/rolldown/rolldown"
+			},
+			{
+				"repo": "robustmq/robustmq",
+				"summary": "RobustMQ is a Rust communication infrastructure project: a multi-protocol message broker and storage layer for AI-era messaging.",
+				"confidence": "high",
+				"stars": 1654,
+				"files": 9,
+				"url": "https://github.com/robustmq/robustmq"
+			},
+			{
+				"repo": "Dimillian/PokeSwift",
+				"summary": "Native macOS Swift/SwiftUI reimplementation of the Pokemon Red engine, using content extracted from the pret/pokered disassembly.",
+				"confidence": "high",
+				"stars": 351,
+				"files": 3,
+				"url": "https://github.com/Dimillian/PokeSwift"
+			},
+			{
+				"repo": "y5-snowies/nourish",
+				"summary": "Nourish is a Rust Linux Wayland compositor and desktop operating system project with infinite canvas, developed in its own repository.",
+				"confidence": "high",
+				"stars": 219,
+				"files": 3,
+				"url": "https://github.com/y5-snowies/nourish"
+			},
+			{
+				"repo": "Endava/BEEQ",
+				"summary": "BEEQ Design System monorepo holding source code for web components, framework wrappers, Tailwind plugin and docs, with agent skills for building them.",
+				"confidence": "high",
+				"stars": 158,
+				"files": 8,
+				"url": "https://github.com/Endava/BEEQ"
+			}
+		],
+		"P3": [
+			{
+				"repo": "mattgierhart/PRD-driven-context-engineering",
+				"summary": "A GitHub template repository providing a PRD-driven context engineering methodology with Claude Code skills for building AI-powered products.",
+				"confidence": "high",
+				"stars": 207,
+				"files": 97,
+				"url": "https://github.com/mattgierhart/PRD-driven-context-engineering"
+			},
+			{
+				"repo": "jujunjun110/product-starter",
+				"summary": "A TypeScript starter kit for building Next.js products via Claude Code, shipping DDD-layered development skills and guardrails.",
+				"confidence": "high",
+				"stars": 17,
+				"files": 5,
+				"url": "https://github.com/jujunjun110/product-starter"
+			},
+			{
+				"repo": "dangindev/antigravity-awesome-workspace-skill",
+				"summary": "A workspace template bundling AI agent personas, a large skill library, and scaffolding that is copied via npx to create new projects.",
+				"confidence": "high",
+				"stars": 9,
+				"files": 1392,
+				"url": "https://github.com/dangindev/antigravity-awesome-workspace-skill"
+			},
+			{
+				"repo": "MitchellkellerLG/claude-workspace-template",
+				"summary": "Template kit for bootstrapping Claude Code projects with orchestrator skills, continuity ledgers, handoffs, and an MCP Python runtime.",
+				"confidence": "high",
+				"stars": 2,
+				"files": 5,
+				"url": "https://github.com/MitchellkellerLG/claude-workspace-template"
+			},
+			{
+				"repo": "lucidlabs-hq/lucidlabs-agent-kit",
+				"summary": "AI agent starter kit boilerplate with Next.js, Mastra, Convex and n8n, shipping .claude skills for initializing and building downstream projects.",
+				"confidence": "high",
+				"stars": 2,
+				"files": 33,
+				"url": "https://github.com/lucidlabs-hq/lucidlabs-agent-kit"
+			},
+			{
+				"repo": "kelleysd-apps/LogicLoom",
+				"summary": "Template framework (LogicLoom) for Claude Code multi-agent governance, cloned to start new projects; ships its own governance, workflow and creation skills.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 26,
+				"url": "https://github.com/kelleysd-apps/LogicLoom"
+			}
+		],
 		"U1": [
 			{
 				"repo": "remorses/opencode-config",
@@ -112,6 +212,90 @@
 				"stars": 1,
 				"files": 138,
 				"url": "https://github.com/Ryanswa28h/dotfiles"
+			}
+		],
+		"P4": [
+			{
+				"repo": "kyle-chalmers/dbt-agentic-development",
+				"summary": "Tutorial companion repo demonstrating dbt Agent Skills and dbt MCP Server setup with jaffle_shop demo project for Claude Code.",
+				"confidence": "high",
+				"stars": 9,
+				"files": 10,
+				"url": "https://github.com/kyle-chalmers/dbt-agentic-development"
+			},
+			{
+				"repo": "jeffersonfeliciano/mba-ia-refactor-projects-skill",
+				"summary": "Bootcamp challenge repo with legacy sample projects and a refactor-arch skill for auditing and refactoring backend code into MVC.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 3,
+				"url": "https://github.com/jeffersonfeliciano/mba-ia-refactor-projects-skill"
+			},
+			{
+				"repo": "rami-maalouf/fable-5-vs-gpt-5-6",
+				"summary": "Companion repo for a model comparison: specs and nine Expo app builds by Fable 5 and GPT-5.6, plus a shared starter template.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 223,
+				"url": "https://github.com/rami-maalouf/fable-5-vs-gpt-5-6"
+			},
+			{
+				"repo": "plurigrid/asi",
+				"summary": "Research-oriented monorepo of agent skills and math/music-topos experiments across many domains, with a README mapping skill hubs and connectivity.",
+				"confidence": "medium",
+				"stars": 30,
+				"files": 2845,
+				"url": "https://github.com/plurigrid/asi"
+			},
+			{
+				"repo": "hongyangAndroid/blog_ai",
+				"summary": "Personal blog repository storing example files for AI-related articles, with Trae agent skills for prompts, images and presentations.",
+				"confidence": "medium",
+				"stars": 19,
+				"files": 6,
+				"url": "https://github.com/hongyangAndroid/blog_ai"
+			},
+			{
+				"repo": "ShoumikSaha/agent-skill-security",
+				"summary": "Research implementation for SKILL.md semantic supply-chain attacks, with a benign skill corpus and discovery, selection, and governance experiment code.",
+				"confidence": "medium",
+				"stars": 15,
+				"files": 833,
+				"url": "https://github.com/ShoumikSaha/agent-skill-security"
+			}
+		],
+		"X1": [
+			{
+				"repo": "NeuralBlitz/ncx",
+				"summary": "Production implementation repo of NeuralBlitz AI platform with a huge set of generated OpenCode skill files in .opencode folder, nested under buggy/ncx.",
+				"confidence": "low",
+				"stars": 6,
+				"files": 63128,
+				"url": "https://github.com/NeuralBlitz/ncx"
+			},
+			{
+				"repo": "avbravo/JettraWUI",
+				"summary": "Java repository named JettraWUI with a single guide skill file; no README or API metadata available, purpose unclear.",
+				"confidence": "low",
+				"stars": 0,
+				"files": 1,
+				"url": "https://github.com/avbravo/JettraWUI"
+			},
+			{
+				"repo": "miounet11/maoclaw",
+				"summary": "Rust project (maoclaw) with a large vendored test corpus of third-party agent skills from other owners' collections, used for extension conformance testing.",
+				"confidence": "medium",
+				"stars": 0,
+				"files": 2308,
+				"url": "https://github.com/miounet11/maoclaw"
+			},
+			{
+				"repo": "morikikaito/ASCENT-LP",
+				"summary": "Small HTML repository with no description or README, containing a single SKILL.md agent skill file.",
+				"confidence": "low",
+				"stars": 0,
+				"files": 1,
+				"url": "https://github.com/morikikaito/ASCENT-LP"
 			}
 		],
 		"C1": [
@@ -212,190 +396,6 @@
 				"stars": 498,
 				"files": 28460,
 				"url": "https://github.com/majiayu000/claude-skill-registry"
-			}
-		],
-		"P1": [
-			{
-				"repo": "PostHog/posthog",
-				"summary": "PostHog monorepo: an open-source all-in-one product analytics, session replay, feature flags and data platform, with internal agent skills for its developers.",
-				"confidence": "high",
-				"stars": 35560,
-				"files": 190,
-				"url": "https://github.com/PostHog/posthog"
-			},
-			{
-				"repo": "rolldown/rolldown",
-				"summary": "Rust-based JavaScript/TypeScript bundler with Rollup-compatible API; repo includes internal agent skills for REPL URLs and oxc upgrades.",
-				"confidence": "high",
-				"stars": 13950,
-				"files": 2,
-				"url": "https://github.com/rolldown/rolldown"
-			},
-			{
-				"repo": "robustmq/robustmq",
-				"summary": "RobustMQ is a Rust communication infrastructure project: a multi-protocol message broker and storage layer for AI-era messaging.",
-				"confidence": "high",
-				"stars": 1654,
-				"files": 9,
-				"url": "https://github.com/robustmq/robustmq"
-			},
-			{
-				"repo": "Dimillian/PokeSwift",
-				"summary": "Native macOS Swift/SwiftUI reimplementation of the Pokemon Red engine, using content extracted from the pret/pokered disassembly.",
-				"confidence": "high",
-				"stars": 351,
-				"files": 3,
-				"url": "https://github.com/Dimillian/PokeSwift"
-			},
-			{
-				"repo": "y5-snowies/nourish",
-				"summary": "Nourish is a Rust Linux Wayland compositor and desktop operating system project with infinite canvas, developed in its own repository.",
-				"confidence": "high",
-				"stars": 219,
-				"files": 3,
-				"url": "https://github.com/y5-snowies/nourish"
-			},
-			{
-				"repo": "Endava/BEEQ",
-				"summary": "BEEQ Design System monorepo holding source code for web components, framework wrappers, Tailwind plugin and docs, with agent skills for building them.",
-				"confidence": "high",
-				"stars": 158,
-				"files": 8,
-				"url": "https://github.com/Endava/BEEQ"
-			}
-		],
-		"P4": [
-			{
-				"repo": "kyle-chalmers/dbt-agentic-development",
-				"summary": "Tutorial companion repo demonstrating dbt Agent Skills and dbt MCP Server setup with jaffle_shop demo project for Claude Code.",
-				"confidence": "high",
-				"stars": 9,
-				"files": 10,
-				"url": "https://github.com/kyle-chalmers/dbt-agentic-development"
-			},
-			{
-				"repo": "jeffersonfeliciano/mba-ia-refactor-projects-skill",
-				"summary": "Bootcamp challenge repo with legacy sample projects and a refactor-arch skill for auditing and refactoring backend code into MVC.",
-				"confidence": "high",
-				"stars": 0,
-				"files": 3,
-				"url": "https://github.com/jeffersonfeliciano/mba-ia-refactor-projects-skill"
-			},
-			{
-				"repo": "rami-maalouf/fable-5-vs-gpt-5-6",
-				"summary": "Companion repo for a model comparison: specs and nine Expo app builds by Fable 5 and GPT-5.6, plus a shared starter template.",
-				"confidence": "high",
-				"stars": 0,
-				"files": 223,
-				"url": "https://github.com/rami-maalouf/fable-5-vs-gpt-5-6"
-			},
-			{
-				"repo": "plurigrid/asi",
-				"summary": "Research-oriented monorepo of agent skills and math/music-topos experiments across many domains, with a README mapping skill hubs and connectivity.",
-				"confidence": "medium",
-				"stars": 30,
-				"files": 2845,
-				"url": "https://github.com/plurigrid/asi"
-			},
-			{
-				"repo": "hongyangAndroid/blog_ai",
-				"summary": "Personal blog repository storing example files for AI-related articles, with Trae agent skills for prompts, images and presentations.",
-				"confidence": "medium",
-				"stars": 19,
-				"files": 6,
-				"url": "https://github.com/hongyangAndroid/blog_ai"
-			},
-			{
-				"repo": "ShoumikSaha/agent-skill-security",
-				"summary": "Research implementation for SKILL.md semantic supply-chain attacks, with a benign skill corpus and discovery, selection, and governance experiment code.",
-				"confidence": "medium",
-				"stars": 15,
-				"files": 833,
-				"url": "https://github.com/ShoumikSaha/agent-skill-security"
-			}
-		],
-		"X1": [
-			{
-				"repo": "NeuralBlitz/ncx",
-				"summary": "Production implementation repo of NeuralBlitz AI platform with a huge set of generated OpenCode skill files in .opencode folder, nested under buggy/ncx.",
-				"confidence": "low",
-				"stars": 6,
-				"files": 63128,
-				"url": "https://github.com/NeuralBlitz/ncx"
-			},
-			{
-				"repo": "avbravo/JettraWUI",
-				"summary": "Java repository named JettraWUI with a single guide skill file; no README or API metadata available, purpose unclear.",
-				"confidence": "low",
-				"stars": 0,
-				"files": 1,
-				"url": "https://github.com/avbravo/JettraWUI"
-			},
-			{
-				"repo": "miounet11/maoclaw",
-				"summary": "Rust project (maoclaw) with a large vendored test corpus of third-party agent skills from other owners' collections, used for extension conformance testing.",
-				"confidence": "medium",
-				"stars": 0,
-				"files": 2308,
-				"url": "https://github.com/miounet11/maoclaw"
-			},
-			{
-				"repo": "morikikaito/ASCENT-LP",
-				"summary": "Small HTML repository with no description or README, containing a single SKILL.md agent skill file.",
-				"confidence": "low",
-				"stars": 0,
-				"files": 1,
-				"url": "https://github.com/morikikaito/ASCENT-LP"
-			}
-		],
-		"P3": [
-			{
-				"repo": "mattgierhart/PRD-driven-context-engineering",
-				"summary": "A GitHub template repository providing a PRD-driven context engineering methodology with Claude Code skills for building AI-powered products.",
-				"confidence": "high",
-				"stars": 207,
-				"files": 97,
-				"url": "https://github.com/mattgierhart/PRD-driven-context-engineering"
-			},
-			{
-				"repo": "jujunjun110/product-starter",
-				"summary": "A TypeScript starter kit for building Next.js products via Claude Code, shipping DDD-layered development skills and guardrails.",
-				"confidence": "high",
-				"stars": 17,
-				"files": 5,
-				"url": "https://github.com/jujunjun110/product-starter"
-			},
-			{
-				"repo": "dangindev/antigravity-awesome-workspace-skill",
-				"summary": "A workspace template bundling AI agent personas, a large skill library, and scaffolding that is copied via npx to create new projects.",
-				"confidence": "high",
-				"stars": 9,
-				"files": 1392,
-				"url": "https://github.com/dangindev/antigravity-awesome-workspace-skill"
-			},
-			{
-				"repo": "MitchellkellerLG/claude-workspace-template",
-				"summary": "Template kit for bootstrapping Claude Code projects with orchestrator skills, continuity ledgers, handoffs, and an MCP Python runtime.",
-				"confidence": "high",
-				"stars": 2,
-				"files": 5,
-				"url": "https://github.com/MitchellkellerLG/claude-workspace-template"
-			},
-			{
-				"repo": "lucidlabs-hq/lucidlabs-agent-kit",
-				"summary": "AI agent starter kit boilerplate with Next.js, Mastra, Convex and n8n, shipping .claude skills for initializing and building downstream projects.",
-				"confidence": "high",
-				"stars": 2,
-				"files": 33,
-				"url": "https://github.com/lucidlabs-hq/lucidlabs-agent-kit"
-			},
-			{
-				"repo": "kelleysd-apps/LogicLoom",
-				"summary": "Template framework (LogicLoom) for Claude Code multi-agent governance, cloned to start new projects; ships its own governance, workflow and creation skills.",
-				"confidence": "high",
-				"stars": 0,
-				"files": 26,
-				"url": "https://github.com/kelleysd-apps/LogicLoom"
 			}
 		]
 	}

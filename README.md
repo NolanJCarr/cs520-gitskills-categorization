@@ -31,6 +31,8 @@ npm run pipeline       # terminal 1: local pipeline server on 127.0.0.1:5174
 npm run dev            # terminal 2: open http://localhost:5173/control
 ```
 
+Long runs survive restarts. If the pipeline server stops (shutdown, sleep, crash), start it again with `npm run pipeline`: runs that were in progress resume on their own, download every batch that finished in the meantime (Anthropic keeps batch results for 29 days), and submit the rest. The server's output goes to the terminal; when started detached on Windows we redirect it to `data/pipeline*.log`.
+
 On the Control page: load the sample and metadata, fetch GitHub signals, start runs, create review sets, and export. Commit `src/lib/data/` to publish results. The same steps work from the command line (stop `npm run pipeline` first; only one process can open the database):
 
 ```sh

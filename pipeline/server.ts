@@ -10,7 +10,7 @@ import { fetchGithub } from './lib/github.ts';
 import { datasetStage, ingestFull, ingestMetadata, ingestSample } from './lib/ingest.ts';
 import { cancelJob, listJobs, startJob } from './lib/jobs.ts';
 import { createReviewSet, listReviewSets, nextReviewItem, saveReview, type ReviewInput } from './lib/review.ts';
-import { cancelRun, createRun, hasApiKey, resumeRuns, retryRun, runUsage, type RunOptions, type RunRow } from './lib/runs.ts';
+import { cancelRun, createRun, hasApiKey, mergeRuns, resumeRuns, retryRun, runUsage, startFallback, type RunOptions, type RunRow } from './lib/runs.ts';
 
 function ghUser(): string | null {
 	try {
@@ -83,6 +83,8 @@ const routes: [string, RegExp, Handler][] = [
 	['POST', /^\/api\/runs$/, async (body) => createRun(body as unknown as RunOptions)],
 	['POST', /^\/api\/runs\/([^/]+)\/cancel$/, async (_body, _url, match) => cancelRun(match[1]).then(() => cancelJob(`run:${match[1]}`))],
 	['POST', /^\/api\/runs\/([^/]+)\/retry$/, async (_body, _url, match) => retryRun(match[1])],
+	['POST', /^\/api\/runs\/merge$/, async (body) => mergeRuns(String(body.base), String(body.override))],
+	['POST', /^\/api\/runs\/([^/]+)\/fallback$/, async (body, _url, match) => startFallback(match[1], String(body.model ?? 'claude-sonnet-5-5'))],
 	['GET', /^\/api\/runs\/([^/]+)\/labels$/, (_body, url, match) => labels(match[1], url.searchParams)],
 	['POST', /^\/api\/jobs\/([^/]+)\/cancel$/, async (_body, _url, match) => cancelJob(decodeURIComponent(match[1]))],
 	['GET', /^\/api\/review-sets$/, () => listReviewSets()],

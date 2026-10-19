@@ -2,7 +2,7 @@
 	"runId": "context-20261018-040039",
 	"task": "context",
 	"taxonomyId": "context-v1",
-	"generatedAt": "2026-10-18T12:52:08.799Z",
+	"generatedAt": "2026-10-19T19:02:36.213Z",
 	"labeled": 100,
 	"errors": 0,
 	"codes": [
@@ -58,56 +58,6 @@
 		}
 	],
 	"examples": {
-		"P2": [
-			{
-				"repo": "oracle/skills",
-				"summary": "Curated collection of installable agent skills covering Oracle Database, OCI, GraalVM, APEX and Fusion, distributed as plugins.",
-				"confidence": "high",
-				"stars": 753,
-				"files": 14,
-				"url": "https://github.com/oracle/skills"
-			},
-			{
-				"repo": "human-avatar/skills-for-humanity",
-				"summary": "Catalog of 200+ Claude Code reasoning-method skills (s4h) packaged as an installable skill collection for others to use.",
-				"confidence": "high",
-				"stars": 201,
-				"files": 208,
-				"url": "https://github.com/human-avatar/skills-for-humanity"
-			},
-			{
-				"repo": "onfire7777/universal-ai-skills-library",
-				"summary": "Router-first skill system distributing a 1,812-skill corpus plus a Go skill-router CLI and adapters for many AI agent clients.",
-				"confidence": "high",
-				"stars": 14,
-				"files": 1067,
-				"url": "https://github.com/onfire7777/universal-ai-skills-library"
-			},
-			{
-				"repo": "zhongjingyun/codex-plugins",
-				"summary": "Chinese-language Codex plugin marketplace aggregating OpenAI's official plugin collections, with 627 skill files across many vendor plugins.",
-				"confidence": "high",
-				"stars": 5,
-				"files": 627,
-				"url": "https://github.com/zhongjingyun/codex-plugins"
-			},
-			{
-				"repo": "JayRHa/AgentSkills",
-				"summary": "Community library of 64+ general-purpose Agent Skills (SKILL.md packages) for Claude, Codex, Gemini CLI and Cursor, installable via a script.",
-				"confidence": "high",
-				"stars": 3,
-				"files": 64,
-				"url": "https://github.com/JayRHa/AgentSkills"
-			},
-			{
-				"repo": "dimagi/dimagi-claude-workflows",
-				"summary": "Dimagi's Claude Code plugin marketplace bundling skills, agents and workflows for Jira, PRs, sprints, code review and CommCare/Connect development.",
-				"confidence": "high",
-				"stars": 3,
-				"files": 27,
-				"url": "https://github.com/dimagi/dimagi-claude-workflows"
-			}
-		],
 		"P1": [
 			{
 				"repo": "sleepyvani/tablemax",
@@ -192,48 +142,6 @@
 				"url": "https://github.com/zytedata/skills"
 			}
 		],
-		"P3": [
-			{
-				"repo": "BostonOrange/claude-code-framework",
-				"summary": "Template repository for a Claude Code AI development workflow framework with skills, CI/CD, memory patterns and a setup wizard that installs into target projects.",
-				"confidence": "high",
-				"stars": 1,
-				"files": 37,
-				"url": "https://github.com/BostonOrange/claude-code-framework"
-			},
-			{
-				"repo": "sdsc-ordes/open-pulse-webkit",
-				"summary": "GitHub template repo that ships Claude/agent skills and tooling so users can build an Open Pulse data dashboard with an AI coding agent.",
-				"confidence": "high",
-				"stars": 0,
-				"files": 22,
-				"url": "https://github.com/sdsc-ordes/open-pulse-webkit"
-			},
-			{
-				"repo": "chen3feng/ai-code-analysis",
-				"summary": "Reusable methodology and toolkit with a single SKILL.md, templates and scripts for AI-assisted deep-dive codebase analysis documentation.",
-				"confidence": "medium",
-				"stars": 5,
-				"files": 1,
-				"url": "https://github.com/chen3feng/ai-code-analysis"
-			},
-			{
-				"repo": "richardnpaul/everything-vscode-copilot",
-				"summary": "GitHub template repository bundling 137 generic agent skills (API, testing, architecture, workflows) copied from a Claude Code skill collection for Copilot use.",
-				"confidence": "medium",
-				"stars": 0,
-				"files": 137,
-				"url": "https://github.com/richardnpaul/everything-vscode-copilot"
-			},
-			{
-				"repo": "xoolix/sdd-flow",
-				"summary": "Spanish-language boilerplate for spec-driven development with Claude Code, shipping a CLI and skills that scaffold feature workflows into projects.",
-				"confidence": "medium",
-				"stars": 0,
-				"files": 11,
-				"url": "https://github.com/xoolix/sdd-flow"
-			}
-		],
 		"P4": [
 			{
 				"repo": "Rex-shark/JavaExample",
@@ -284,6 +192,48 @@
 				"url": "https://github.com/birdayz/bazel-vite-demo"
 			}
 		],
+		"P3": [
+			{
+				"repo": "BostonOrange/claude-code-framework",
+				"summary": "Template repository for a Claude Code AI development workflow framework with skills, CI/CD, memory patterns and a setup wizard that installs into target projects.",
+				"confidence": "high",
+				"stars": 1,
+				"files": 37,
+				"url": "https://github.com/BostonOrange/claude-code-framework"
+			},
+			{
+				"repo": "sdsc-ordes/open-pulse-webkit",
+				"summary": "GitHub template repo that ships Claude/agent skills and tooling so users can build an Open Pulse data dashboard with an AI coding agent.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 22,
+				"url": "https://github.com/sdsc-ordes/open-pulse-webkit"
+			},
+			{
+				"repo": "chen3feng/ai-code-analysis",
+				"summary": "Reusable methodology and toolkit with a single SKILL.md, templates and scripts for AI-assisted deep-dive codebase analysis documentation.",
+				"confidence": "medium",
+				"stars": 5,
+				"files": 1,
+				"url": "https://github.com/chen3feng/ai-code-analysis"
+			},
+			{
+				"repo": "richardnpaul/everything-vscode-copilot",
+				"summary": "GitHub template repository bundling 137 generic agent skills (API, testing, architecture, workflows) copied from a Claude Code skill collection for Copilot use.",
+				"confidence": "medium",
+				"stars": 0,
+				"files": 137,
+				"url": "https://github.com/richardnpaul/everything-vscode-copilot"
+			},
+			{
+				"repo": "xoolix/sdd-flow",
+				"summary": "Spanish-language boilerplate for spec-driven development with Claude Code, shipping a CLI and skills that scaffold feature workflows into projects.",
+				"confidence": "medium",
+				"stars": 0,
+				"files": 11,
+				"url": "https://github.com/xoolix/sdd-flow"
+			}
+		],
 		"U1": [
 			{
 				"repo": "gbencke/dotfiles",
@@ -332,6 +282,56 @@
 				"stars": 0,
 				"files": 71,
 				"url": "https://github.com/aslaii/dotfiles"
+			}
+		],
+		"P2": [
+			{
+				"repo": "oracle/skills",
+				"summary": "Curated collection of installable agent skills covering Oracle Database, OCI, GraalVM, APEX and Fusion, distributed as plugins.",
+				"confidence": "high",
+				"stars": 753,
+				"files": 14,
+				"url": "https://github.com/oracle/skills"
+			},
+			{
+				"repo": "human-avatar/skills-for-humanity",
+				"summary": "Catalog of 200+ Claude Code reasoning-method skills (s4h) packaged as an installable skill collection for others to use.",
+				"confidence": "high",
+				"stars": 201,
+				"files": 208,
+				"url": "https://github.com/human-avatar/skills-for-humanity"
+			},
+			{
+				"repo": "onfire7777/universal-ai-skills-library",
+				"summary": "Router-first skill system distributing a 1,812-skill corpus plus a Go skill-router CLI and adapters for many AI agent clients.",
+				"confidence": "high",
+				"stars": 14,
+				"files": 1067,
+				"url": "https://github.com/onfire7777/universal-ai-skills-library"
+			},
+			{
+				"repo": "zhongjingyun/codex-plugins",
+				"summary": "Chinese-language Codex plugin marketplace aggregating OpenAI's official plugin collections, with 627 skill files across many vendor plugins.",
+				"confidence": "high",
+				"stars": 5,
+				"files": 627,
+				"url": "https://github.com/zhongjingyun/codex-plugins"
+			},
+			{
+				"repo": "JayRHa/AgentSkills",
+				"summary": "Community library of 64+ general-purpose Agent Skills (SKILL.md packages) for Claude, Codex, Gemini CLI and Cursor, installable via a script.",
+				"confidence": "high",
+				"stars": 3,
+				"files": 64,
+				"url": "https://github.com/JayRHa/AgentSkills"
+			},
+			{
+				"repo": "dimagi/dimagi-claude-workflows",
+				"summary": "Dimagi's Claude Code plugin marketplace bundling skills, agents and workflows for Jira, PRs, sprints, code review and CommCare/Connect development.",
+				"confidence": "high",
+				"stars": 3,
+				"files": 27,
+				"url": "https://github.com/dimagi/dimagi-claude-workflows"
 			}
 		]
 	}

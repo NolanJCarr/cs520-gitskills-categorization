@@ -188,6 +188,8 @@ CREATE TABLE IF NOT EXISTS labels (
 	created_at VARCHAR,
 	PRIMARY KEY (run_id, item_id)
 );
+-- Model that produced the label when it differs from the run's (fallback retries); NULL means the run's model.
+ALTER TABLE labels ADD COLUMN IF NOT EXISTS model VARCHAR;
 
 CREATE TABLE IF NOT EXISTS review_sets (
 	id VARCHAR PRIMARY KEY,
