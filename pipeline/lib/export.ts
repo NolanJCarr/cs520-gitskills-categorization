@@ -98,6 +98,8 @@ async function exportPurpose(run: RunSummary): Promise<void> {
 	for (const name of ['content_quality', 'skill_form', 'specificity', 'invocation', 'target_agent', 'language', 'task_verb']) {
 		facets[name] = await counts(`SELECT ${field(name)} "key", count(*)::INTEGER n ${ok} GROUP BY 1 ORDER BY 2 DESC LIMIT 20`, id);
 	}
+	// Which model produced each label (fallback retries use a larger model).
+	facets.model = await counts(`SELECT coalesce(model, $2) "key", count(*)::INTEGER n ${ok} GROUP BY 1 ORDER BY 2 DESC`, [run.id, run.model]);
 	for (const name of ['tech_stack', 'tools_named']) {
 		facets[name] = await counts(
 			`SELECT lower(trim(v)) "key", count(*)::INTEGER n FROM (SELECT unnest(json_extract_string(label, '$.${name}[*]')) v ${ok}) GROUP BY 1 ORDER BY 2 DESC LIMIT 25`,

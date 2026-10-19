@@ -22,6 +22,7 @@
 
 	const facetTitles: Record<string, string> = {
 		content_quality: 'Content quality',
+		model: 'Model that labeled',
 		skill_form: 'Form of the text',
 		specificity: 'Specificity',
 		invocation: 'Invocation style',

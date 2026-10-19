@@ -74,7 +74,7 @@ export interface Usage {
 
 /** Cache writes cost 1.25x (5 min TTL, direct) or 2x (1 h TTL, batch); cache reads 0.1x. */
 export function costUsd(model: string, usage: Usage, batch: boolean): number {
-	const price = PRICES[model] ?? PRICES[DEFAULT_MODEL];
+	const price = PRICES[model] ?? Object.entries(PRICES).find(([id]) => model.startsWith(id))?.[1] ?? PRICES[DEFAULT_MODEL];
 	const write = batch ? 2 : 1.25;
 	const total =
 		usage.input_tokens * price.input +
@@ -196,6 +196,49 @@ export async function retryRun(id: string): Promise<RunRow> {
 	return updated;
 }
 
+/**
+ * Re-runs a finished run's failed items on another model, directly (they are few). Haiku's
+ * safety classifier declines some skills (security tooling, for example) and has no server-side
+ * fallback, so these go to a larger model. Successful labels replace the errors and record the
+ * model that produced them; items that fail again keep their original error.
+ */
+export function startFallback(runId: string, model: string) {
+	return startJob(`fallback:${runId}`, 'fallback', `Retry errors of ${runId} with ${model}`, async (ctx) => {
+		const row = await getRun(runId);
+		if (!row) throw new Error(`No run ${runId}`);
+		if (row.status === 'running') throw new Error('Wait for the run to finish first.');
+		const taxonomy = getTaxonomy(row.taxonomy_id);
+		const items = (await all<{ item_id: string }>(`SELECT item_id FROM labels WHERE run_id = $1 AND error IS NOT NULL`, [runId])).map((r) => r.item_id);
+		ctx.log(`${items.length} failed items to retry with ${model}`);
+		let next = 0;
+		let fixed = 0;
+		const worker = async () => {
+			while (true) {
+				const item = items[next++];
+				if (item === undefined || ctx.signal.aborted) return;
+				const message = (await buildMessages(row.task, [item])).get(item);
+				if (message) {
+					try {
+						const response = await anthropic().messages.create(requestParams({ ...row, model }, taxonomy, message, false), { signal: ctx.signal });
+						const parsed = parseMessage(response);
+						if (parsed.error) ctx.log(`${item}: ${parsed.error}`);
+						else {
+							await saveLabel(row.id, row.task, item, parsed, false);
+							fixed++;
+						}
+					} catch (error) {
+						if (ctx.signal.aborted) return;
+						ctx.log(`${item}: ${error instanceof Error ? error.message.slice(0, 200) : String(error)}`);
+					}
+				}
+				ctx.progress(Math.min(next, items.length), items.length, 'items');
+			}
+		};
+		await Promise.all(Array.from({ length: 4 }, worker));
+		ctx.log(`Fixed ${fixed} of ${items.length} with ${model}`);
+	});
+}
+
 export async function cancelRun(id: string): Promise<void> {
 	const row = await getRun(id);
 	if (!row) throw new Error(`No run ${id}`);
@@ -229,6 +272,8 @@ interface Parsed {
 	stopReason: string | null;
 	error: string | null;
 	usage: Usage;
+	/** Model that answered, recorded for fallback retries. */
+	model?: string;
 }
 
 function parseMessage(message: Anthropic.Message): Parsed {
@@ -238,13 +283,13 @@ function parseMessage(message: Anthropic.Message): Parsed {
 		cache_read_tokens: message.usage.cache_read_input_tokens ?? 0,
 		output_tokens: message.usage.output_tokens
 	};
-	if (message.stop_reason !== 'end_turn') return { label: null, stopReason: message.stop_reason, error: `stop_reason ${message.stop_reason}`, usage };
+	if (message.stop_reason !== 'end_turn') return { label: null, stopReason: message.stop_reason, error: `stop_reason ${message.stop_reason}`, usage, model: message.model };
 	const text = message.content.find((block) => block.type === 'text');
-	if (!text || text.type !== 'text') return { label: null, stopReason: message.stop_reason, error: 'no text block', usage };
+	if (!text || text.type !== 'text') return { label: null, stopReason: message.stop_reason, error: 'no text block', usage, model: message.model };
 	try {
-		return { label: JSON.parse(text.text) as Record<string, unknown>, stopReason: message.stop_reason, error: null, usage };
+		return { label: JSON.parse(text.text) as Record<string, unknown>, stopReason: message.stop_reason, error: null, usage, model: message.model };
 	} catch {
-		return { label: null, stopReason: message.stop_reason, error: 'invalid JSON', usage };
+		return { label: null, stopReason: message.stop_reason, error: 'invalid JSON', usage, model: message.model };
 	}
 }
 
@@ -282,6 +327,7 @@ async function saveLabels(runId: string, task: Taxonomy['task'], results: { item
 			appender.appendBoolean(batch);
 			text(parsed.error, appender);
 			text(createdAt, appender);
+			text(parsed.model ?? null, appender);
 			appender.endRow();
 		}
 		appender.closeSync();
@@ -463,11 +509,11 @@ async function runBatch(row: RunRow, ctx: JobContext): Promise<void> {
 
 /** Per-run token use and cost, from the stored usage of every label. */
 export async function runUsage(runId: string, model: string) {
-	const rows = await all<Usage & { batch: boolean }>(
-		`SELECT batch, sum(input_tokens)::DOUBLE input_tokens, sum(cache_write_tokens)::DOUBLE cache_write_tokens,
+	const rows = await all<Usage & { batch: boolean; model: string }>(
+		`SELECT batch, coalesce(model, $2) model, sum(input_tokens)::DOUBLE input_tokens, sum(cache_write_tokens)::DOUBLE cache_write_tokens,
 			sum(cache_read_tokens)::DOUBLE cache_read_tokens, sum(output_tokens)::DOUBLE output_tokens
-		FROM labels WHERE run_id = $1 GROUP BY batch`,
-		[runId]
+		FROM labels WHERE run_id = $1 GROUP BY ALL`,
+		[runId, model]
 	);
 	const total = { ...EMPTY_USAGE, cost_usd: 0 };
 	for (const row of rows) {
@@ -475,7 +521,7 @@ export async function runUsage(runId: string, model: string) {
 		total.cache_write_tokens += row.cache_write_tokens;
 		total.cache_read_tokens += row.cache_read_tokens;
 		total.output_tokens += row.output_tokens;
-		total.cost_usd += costUsd(model, row, row.batch);
+		total.cost_usd += costUsd(row.model, row, row.batch);
 	}
 	return total;
 }
