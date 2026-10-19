@@ -122,6 +122,13 @@ export const decisions: { date: string; topic: string; decision: string; why: st
 	},
 	{
 		date: '2026-10-19',
+		topic: 'purpose-v4 relabel and final labels',
+		decision: 'Relabel the 256,243 code-construction skills that the v3 run labeled with medium or low confidence using purpose-v4 ("medium is not purpose"), and merge the result into one final run (purpose-final-20261019-183131). All other skills keep their v3 label.',
+		why: 'In the human review, half of the top-level disagreements were technology-as-medium skills put in code construction. The relabel cost $71.04. 47,634 relabeled skills (19%) left code construction, which brings its share from 19.1% to 16.6%; across the whole corpus, 95.7% of skills keep their v3 code. Of the 8 reviewed skills in the relabel, v4 fixed 4 that the review had marked wrong or partly wrong (JSX slide deck → L3, motion graphics → L4, personal project folders → M5, a Salesforce pitfalls guide → B1), kept the 1 correct one, and left 3 unfixed (game art, an agent plan-execution loop, a mobile UI skill). 64 skills refused in the relabel keep their v3 label. A 15-item review of skills that left code construction checks the change.',
+		alternatives: 'Statistical correction of shares without relabeling; relabeling all A-coded skills, including high confidence (all 12 reviewed high-confidence labels were already correct).'
+	},
+	{
+		date: '2026-10-19',
 		topic: 'Human review results',
 		decision: 'Report label accuracy from the 50-item review, and treat the code construction share as an upper bound until it is corrected.',
 		why: 'The primary code was correct for 38 of 50 skills (76%, 95% Wilson interval 63–86%) and correct or partly right for 45 (90%, 79–96%). The blind top-level guess matched the model for 38 of 50 (76%). Confidence is informative: all 12 high-confidence labels were correct, against 24 of 35 medium (69%; 86% counting partly right). The errors are systematic: 6 of the 12 top-level disagreements are skills the model put in code construction (A) while the reviewer chose tool operation, non-software work, agent workflow or code quality. Examples are a slide deck written in JSX, motion graphics rendered with HTML, personal project folders and a game-art brief: the model reads technology mentions as building software. Corrected codes were taken from the reviewer\'s notes where the dropdown was left empty.',

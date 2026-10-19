@@ -2,7 +2,7 @@
 	"runId": "context-20261018-040039",
 	"task": "context",
 	"taxonomyId": "context-v1",
-	"generatedAt": "2026-10-19T14:56:02.061Z",
+	"generatedAt": "2026-10-19T18:35:47.075Z",
 	"labeled": 100,
 	"errors": 0,
 	"codes": [
@@ -58,90 +58,6 @@
 		}
 	],
 	"examples": {
-		"P1": [
-			{
-				"repo": "sleepyvani/tablemax",
-				"summary": "TableMax is a native Qt6 QML multi-database desktop client for managing SQL and NoSQL databases, with agent skills for building it.",
-				"confidence": "high",
-				"stars": 26,
-				"files": 8,
-				"url": "https://github.com/sleepyvani/tablemax"
-			},
-			{
-				"repo": "KengoTODA/inspequte",
-				"summary": "Rust CLI static analysis tool for JVM class and JAR files, designed for CI and coding agents; skills support its own rule development workflow.",
-				"confidence": "high",
-				"stars": 8,
-				"files": 5,
-				"url": "https://github.com/KengoTODA/inspequte"
-			},
-			{
-				"repo": "webstackdev/digest-engine",
-				"summary": "AI-powered newsletter curation app that ingests sources, scores relevance, and drafts editions; Django and Next.js codebase with agent skills for its own development.",
-				"confidence": "high",
-				"stars": 1,
-				"files": 11,
-				"url": "https://github.com/webstackdev/digest-engine"
-			},
-			{
-				"repo": "Angelo0218/blocktic-backend",
-				"summary": "NestJS backend for BlockTic, an AI-powered anti-scalper ticketing system with VRF lottery, face KYC and blockchain audit.",
-				"confidence": "high",
-				"stars": 0,
-				"files": 1,
-				"url": "https://github.com/Angelo0218/blocktic-backend"
-			},
-			{
-				"repo": "Posteriot/makalah-app",
-				"summary": "Indonesian academic paper creator web app (Makalah AI) built with Next.js and Convex; skills support its development.",
-				"confidence": "high",
-				"stars": 0,
-				"files": 50,
-				"url": "https://github.com/Posteriot/makalah-app"
-			},
-			{
-				"repo": "createtree2017/createtree-office",
-				"summary": "Internal company operations portal (createTree Office) with manuals, CRM, quotations and contracts, built with React, Express, and PostgreSQL.",
-				"confidence": "high",
-				"stars": 0,
-				"files": 7,
-				"url": "https://github.com/createtree2017/createtree-office"
-			}
-		],
-		"C1": [
-			{
-				"repo": "garrytan/gbrain",
-				"summary": "GBrain: a TypeScript memory system giving AI agents a personal, source-tracked brain, shipping its own skills for agents to use with the product.",
-				"confidence": "medium",
-				"stars": 26314,
-				"files": 37,
-				"url": "https://github.com/garrytan/gbrain"
-			},
-			{
-				"repo": "odylith/odylith",
-				"summary": "Odylith is a Python tool installed into projects that gives coding agents governed repo context, backlog, bug, and workflow skills for Codex and Claude Code.",
-				"confidence": "medium",
-				"stars": 30,
-				"files": 151,
-				"url": "https://github.com/odylith/odylith"
-			},
-			{
-				"repo": "weshopai/skills",
-				"summary": "Large collection of agent skills for WeShop AI image, video and fashion generation tools, installable by agents like Coworker and OpenClaw.",
-				"confidence": "medium",
-				"stars": 1,
-				"files": 223,
-				"url": "https://github.com/weshopai/skills"
-			},
-			{
-				"repo": "zytedata/skills",
-				"summary": "Zyte's official agent plugin of 14 skills that turn URLs into Scrapy spiders with web-poet page objects, for end users of Zyte tooling.",
-				"confidence": "medium",
-				"stars": 1,
-				"files": 14,
-				"url": "https://github.com/zytedata/skills"
-			}
-		],
 		"P3": [
 			{
 				"repo": "BostonOrange/claude-code-framework",
@@ -182,6 +98,40 @@
 				"stars": 0,
 				"files": 11,
 				"url": "https://github.com/xoolix/sdd-flow"
+			}
+		],
+		"C1": [
+			{
+				"repo": "garrytan/gbrain",
+				"summary": "GBrain: a TypeScript memory system giving AI agents a personal, source-tracked brain, shipping its own skills for agents to use with the product.",
+				"confidence": "medium",
+				"stars": 26314,
+				"files": 37,
+				"url": "https://github.com/garrytan/gbrain"
+			},
+			{
+				"repo": "odylith/odylith",
+				"summary": "Odylith is a Python tool installed into projects that gives coding agents governed repo context, backlog, bug, and workflow skills for Codex and Claude Code.",
+				"confidence": "medium",
+				"stars": 30,
+				"files": 151,
+				"url": "https://github.com/odylith/odylith"
+			},
+			{
+				"repo": "weshopai/skills",
+				"summary": "Large collection of agent skills for WeShop AI image, video and fashion generation tools, installable by agents like Coworker and OpenClaw.",
+				"confidence": "medium",
+				"stars": 1,
+				"files": 223,
+				"url": "https://github.com/weshopai/skills"
+			},
+			{
+				"repo": "zytedata/skills",
+				"summary": "Zyte's official agent plugin of 14 skills that turn URLs into Scrapy spiders with web-poet page objects, for end users of Zyte tooling.",
+				"confidence": "medium",
+				"stars": 1,
+				"files": 14,
+				"url": "https://github.com/zytedata/skills"
 			}
 		],
 		"P2": [
@@ -232,6 +182,56 @@
 				"stars": 3,
 				"files": 27,
 				"url": "https://github.com/dimagi/dimagi-claude-workflows"
+			}
+		],
+		"P1": [
+			{
+				"repo": "sleepyvani/tablemax",
+				"summary": "TableMax is a native Qt6 QML multi-database desktop client for managing SQL and NoSQL databases, with agent skills for building it.",
+				"confidence": "high",
+				"stars": 26,
+				"files": 8,
+				"url": "https://github.com/sleepyvani/tablemax"
+			},
+			{
+				"repo": "KengoTODA/inspequte",
+				"summary": "Rust CLI static analysis tool for JVM class and JAR files, designed for CI and coding agents; skills support its own rule development workflow.",
+				"confidence": "high",
+				"stars": 8,
+				"files": 5,
+				"url": "https://github.com/KengoTODA/inspequte"
+			},
+			{
+				"repo": "webstackdev/digest-engine",
+				"summary": "AI-powered newsletter curation app that ingests sources, scores relevance, and drafts editions; Django and Next.js codebase with agent skills for its own development.",
+				"confidence": "high",
+				"stars": 1,
+				"files": 11,
+				"url": "https://github.com/webstackdev/digest-engine"
+			},
+			{
+				"repo": "Angelo0218/blocktic-backend",
+				"summary": "NestJS backend for BlockTic, an AI-powered anti-scalper ticketing system with VRF lottery, face KYC and blockchain audit.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 1,
+				"url": "https://github.com/Angelo0218/blocktic-backend"
+			},
+			{
+				"repo": "Posteriot/makalah-app",
+				"summary": "Indonesian academic paper creator web app (Makalah AI) built with Next.js and Convex; skills support its development.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 50,
+				"url": "https://github.com/Posteriot/makalah-app"
+			},
+			{
+				"repo": "createtree2017/createtree-office",
+				"summary": "Internal company operations portal (createTree Office) with manuals, CRM, quotations and contracts, built with React, Express, and PostgreSQL.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 7,
+				"url": "https://github.com/createtree2017/createtree-office"
 			}
 		],
 		"P4": [

@@ -132,5 +132,15 @@
 				"n": 2
 			}
 		]
+	},
+	{
+		"setId": "review-purpose-20261019-150546-moved-1",
+		"runId": "purpose-20261019-150546",
+		"size": 15,
+		"reviewed": 0,
+		"reviewers": [],
+		"guessAgreement": 0,
+		"verdicts": [],
+		"confusion": []
 	}
 ]

@@ -2,7 +2,7 @@
 	"runId": "context-20261018-144151",
 	"task": "context",
 	"taxonomyId": "context-v1",
-	"generatedAt": "2026-10-19T14:49:59.029Z",
+	"generatedAt": "2026-10-19T18:34:14.977Z",
 	"labeled": 282184,
 	"errors": 16,
 	"codes": [
@@ -64,156 +64,6 @@
 		}
 	],
 	"examples": {
-		"C1": [
-			{
-				"repo": "browser-use/browser-use",
-				"summary": "Open-source Python browser agent library for AI agents to automate websites; ships skills for its own library and Cloud API.",
-				"confidence": "high",
-				"stars": 104906,
-				"files": 6,
-				"url": "https://github.com/browser-use/browser-use"
-			},
-			{
-				"repo": "mui/material-ui",
-				"summary": "Material UI is a React component library implementing Google's Material Design, shipping skills that teach agents how to use its own components and theming.",
-				"confidence": "high",
-				"stars": 98600,
-				"files": 4,
-				"url": "https://github.com/mui/material-ui"
-			},
-			{
-				"repo": "D4Vinci/Scrapling",
-				"summary": "Adaptive Python web scraping framework for single requests to full crawls, with stealth browsing, parsing and an MCP server; ships one agent skill.",
-				"confidence": "high",
-				"stars": 70421,
-				"files": 1,
-				"url": "https://github.com/D4Vinci/Scrapling"
-			},
-			{
-				"repo": "koala73/worldmonitor",
-				"summary": "Real-time global intelligence dashboard aggregating news and geopolitical, energy, and infrastructure data, shipping agent skills that let users query its API.",
-				"confidence": "high",
-				"stars": 61903,
-				"files": 20,
-				"url": "https://github.com/koala73/worldmonitor"
-			},
-			{
-				"repo": "upstash/context7",
-				"summary": "Context7 platform providing up-to-date library documentation via MCP server and CLI for AI coding agents; includes skills for its own tool.",
-				"confidence": "high",
-				"stars": 59161,
-				"files": 8,
-				"url": "https://github.com/upstash/context7"
-			},
-			{
-				"repo": "pixijs/pixijs",
-				"summary": "PixiJS is a fast 2D WebGL/WebGPU rendering library for the web; this repo ships 26 skills teaching agents to use PixiJS v8.",
-				"confidence": "high",
-				"stars": 47790,
-				"files": 26,
-				"url": "https://github.com/pixijs/pixijs"
-			}
-		],
-		"U1": [
-			{
-				"repo": "steipete/agent-scripts",
-				"summary": "Personal shared agent instructions, skills, and helper scripts for one developer's local workspaces and machines.",
-				"confidence": "high",
-				"stars": 6403,
-				"files": 49,
-				"url": "https://github.com/steipete/agent-scripts"
-			},
-			{
-				"repo": "paulirish/dotfiles",
-				"summary": "Paul Irish's personal dotfiles repository with fish, bash, git configs, plus a few agent skills under agents/skills.",
-				"confidence": "high",
-				"stars": 4351,
-				"files": 8,
-				"url": "https://github.com/paulirish/dotfiles"
-			},
-			{
-				"repo": "huangruiteng/CS-Notes",
-				"summary": "Personal self-study notes repository (CS-Notes) covering CS, AI, and general topics, with a Codex/Trae agent skill folder for managing notes.",
-				"confidence": "high",
-				"stars": 3951,
-				"files": 36,
-				"url": "https://github.com/huangruiteng/CS-Notes"
-			},
-			{
-				"repo": "omerxx/dotfiles",
-				"summary": "Personal dotfiles repository synced across the owner's local and remote machines, with one OpenCode ship skill.",
-				"confidence": "high",
-				"stars": 3465,
-				"files": 1,
-				"url": "https://github.com/omerxx/dotfiles"
-			},
-			{
-				"repo": "thananon/9arm-skills",
-				"summary": "Personal collection of Claude Code agent skills for engineering and productivity, organized into buckets and installable via npx skills.",
-				"confidence": "high",
-				"stars": 2998,
-				"files": 6,
-				"url": "https://github.com/thananon/9arm-skills"
-			},
-			{
-				"repo": "mitsuhiko/agent-stuff",
-				"summary": "Armin's personal Pi Coding Agent package of reusable skills, extensions, prompt commands and themes used across his projects.",
-				"confidence": "high",
-				"stars": 2744,
-				"files": 11,
-				"url": "https://github.com/mitsuhiko/agent-stuff"
-			}
-		],
-		"X1": [
-			{
-				"repo": "DiRaiks/curator",
-				"summary": "Desktop agentic IDE for Markdown knowledge vaults in Tauri, React and Rust; one example skill in a demo vault.",
-				"confidence": "high",
-				"stars": 3,
-				"files": 1,
-				"url": "https://github.com/DiRaiks/curator"
-			},
-			{
-				"repo": "YouTubeRobski87/mittpsyke",
-				"summary": "Swedish mental wellbeing SvelteKit web platform offering AI chat, diary, progress tracking and support lines; the one skill is vendored from a third-party CMB2 dependency.",
-				"confidence": "high",
-				"stars": 1,
-				"files": 1,
-				"url": "https://github.com/YouTubeRobski87/mittpsyke"
-			},
-			{
-				"repo": "toivuvan/Agrimind",
-				"summary": "AgriMind is a greenhouse monitoring and smart garden management system with NestJS backend, Flutter app, and FastAPI AI forecasting service.",
-				"confidence": "high",
-				"stars": 1,
-				"files": 1,
-				"url": "https://github.com/toivuvan/Agrimind"
-			},
-			{
-				"repo": "DamEmi64/LS_App",
-				"summary": "Modular backend-first web application (LS App) with React frontend; one generated API doc contains a skill file.",
-				"confidence": "high",
-				"stars": 0,
-				"files": 1,
-				"url": "https://github.com/DamEmi64/LS_App"
-			},
-			{
-				"repo": "DebugDroid-15/msme-financial-health-copilot",
-				"summary": "AI-powered financial health platform for MSMEs with dashboard, reports and scheme recommendations; skill file is a vendored fastapi dependency inside a venv.",
-				"confidence": "high",
-				"stars": 0,
-				"files": 1,
-				"url": "https://github.com/DebugDroid-15/msme-financial-health-copilot"
-			},
-			{
-				"repo": "Guvnoh/noris_stitches",
-				"summary": "A website for an African women's fashion brand built with React and TypeScript; contains one copied agent-skills meta-skill file.",
-				"confidence": "high",
-				"stars": 0,
-				"files": 1,
-				"url": "https://github.com/Guvnoh/noris_stitches"
-			}
-		],
 		"P3": [
 			{
 				"repo": "fastapi/full-stack-fastapi-template",
@@ -362,6 +212,156 @@
 				"stars": 37940,
 				"files": 141,
 				"url": "https://github.com/wshobson/agents"
+			}
+		],
+		"X1": [
+			{
+				"repo": "DiRaiks/curator",
+				"summary": "Desktop agentic IDE for Markdown knowledge vaults in Tauri, React and Rust; one example skill in a demo vault.",
+				"confidence": "high",
+				"stars": 3,
+				"files": 1,
+				"url": "https://github.com/DiRaiks/curator"
+			},
+			{
+				"repo": "YouTubeRobski87/mittpsyke",
+				"summary": "Swedish mental wellbeing SvelteKit web platform offering AI chat, diary, progress tracking and support lines; the one skill is vendored from a third-party CMB2 dependency.",
+				"confidence": "high",
+				"stars": 1,
+				"files": 1,
+				"url": "https://github.com/YouTubeRobski87/mittpsyke"
+			},
+			{
+				"repo": "toivuvan/Agrimind",
+				"summary": "AgriMind is a greenhouse monitoring and smart garden management system with NestJS backend, Flutter app, and FastAPI AI forecasting service.",
+				"confidence": "high",
+				"stars": 1,
+				"files": 1,
+				"url": "https://github.com/toivuvan/Agrimind"
+			},
+			{
+				"repo": "DamEmi64/LS_App",
+				"summary": "Modular backend-first web application (LS App) with React frontend; one generated API doc contains a skill file.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 1,
+				"url": "https://github.com/DamEmi64/LS_App"
+			},
+			{
+				"repo": "DebugDroid-15/msme-financial-health-copilot",
+				"summary": "AI-powered financial health platform for MSMEs with dashboard, reports and scheme recommendations; skill file is a vendored fastapi dependency inside a venv.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 1,
+				"url": "https://github.com/DebugDroid-15/msme-financial-health-copilot"
+			},
+			{
+				"repo": "Guvnoh/noris_stitches",
+				"summary": "A website for an African women's fashion brand built with React and TypeScript; contains one copied agent-skills meta-skill file.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 1,
+				"url": "https://github.com/Guvnoh/noris_stitches"
+			}
+		],
+		"C1": [
+			{
+				"repo": "browser-use/browser-use",
+				"summary": "Open-source Python browser agent library for AI agents to automate websites; ships skills for its own library and Cloud API.",
+				"confidence": "high",
+				"stars": 104906,
+				"files": 6,
+				"url": "https://github.com/browser-use/browser-use"
+			},
+			{
+				"repo": "mui/material-ui",
+				"summary": "Material UI is a React component library implementing Google's Material Design, shipping skills that teach agents how to use its own components and theming.",
+				"confidence": "high",
+				"stars": 98600,
+				"files": 4,
+				"url": "https://github.com/mui/material-ui"
+			},
+			{
+				"repo": "D4Vinci/Scrapling",
+				"summary": "Adaptive Python web scraping framework for single requests to full crawls, with stealth browsing, parsing and an MCP server; ships one agent skill.",
+				"confidence": "high",
+				"stars": 70421,
+				"files": 1,
+				"url": "https://github.com/D4Vinci/Scrapling"
+			},
+			{
+				"repo": "koala73/worldmonitor",
+				"summary": "Real-time global intelligence dashboard aggregating news and geopolitical, energy, and infrastructure data, shipping agent skills that let users query its API.",
+				"confidence": "high",
+				"stars": 61903,
+				"files": 20,
+				"url": "https://github.com/koala73/worldmonitor"
+			},
+			{
+				"repo": "upstash/context7",
+				"summary": "Context7 platform providing up-to-date library documentation via MCP server and CLI for AI coding agents; includes skills for its own tool.",
+				"confidence": "high",
+				"stars": 59161,
+				"files": 8,
+				"url": "https://github.com/upstash/context7"
+			},
+			{
+				"repo": "pixijs/pixijs",
+				"summary": "PixiJS is a fast 2D WebGL/WebGPU rendering library for the web; this repo ships 26 skills teaching agents to use PixiJS v8.",
+				"confidence": "high",
+				"stars": 47790,
+				"files": 26,
+				"url": "https://github.com/pixijs/pixijs"
+			}
+		],
+		"U1": [
+			{
+				"repo": "steipete/agent-scripts",
+				"summary": "Personal shared agent instructions, skills, and helper scripts for one developer's local workspaces and machines.",
+				"confidence": "high",
+				"stars": 6403,
+				"files": 49,
+				"url": "https://github.com/steipete/agent-scripts"
+			},
+			{
+				"repo": "paulirish/dotfiles",
+				"summary": "Paul Irish's personal dotfiles repository with fish, bash, git configs, plus a few agent skills under agents/skills.",
+				"confidence": "high",
+				"stars": 4351,
+				"files": 8,
+				"url": "https://github.com/paulirish/dotfiles"
+			},
+			{
+				"repo": "huangruiteng/CS-Notes",
+				"summary": "Personal self-study notes repository (CS-Notes) covering CS, AI, and general topics, with a Codex/Trae agent skill folder for managing notes.",
+				"confidence": "high",
+				"stars": 3951,
+				"files": 36,
+				"url": "https://github.com/huangruiteng/CS-Notes"
+			},
+			{
+				"repo": "omerxx/dotfiles",
+				"summary": "Personal dotfiles repository synced across the owner's local and remote machines, with one OpenCode ship skill.",
+				"confidence": "high",
+				"stars": 3465,
+				"files": 1,
+				"url": "https://github.com/omerxx/dotfiles"
+			},
+			{
+				"repo": "thananon/9arm-skills",
+				"summary": "Personal collection of Claude Code agent skills for engineering and productivity, organized into buckets and installable via npx skills.",
+				"confidence": "high",
+				"stars": 2998,
+				"files": 6,
+				"url": "https://github.com/thananon/9arm-skills"
+			},
+			{
+				"repo": "mitsuhiko/agent-stuff",
+				"summary": "Armin's personal Pi Coding Agent package of reusable skills, extensions, prompt commands and themes used across his projects.",
+				"confidence": "high",
+				"stars": 2744,
+				"files": 11,
+				"url": "https://github.com/mitsuhiko/agent-stuff"
 			}
 		],
 		"P1": [

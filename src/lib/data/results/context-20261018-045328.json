@@ -2,7 +2,7 @@
 	"runId": "context-20261018-045328",
 	"task": "context",
 	"taxonomyId": "context-v1",
-	"generatedAt": "2026-10-19T14:54:17.754Z",
+	"generatedAt": "2026-10-19T18:35:33.533Z",
 	"labeled": 643,
 	"errors": 0,
 	"codes": [
@@ -64,54 +64,54 @@
 		}
 	],
 	"examples": {
-		"P1": [
+		"C1": [
 			{
-				"repo": "PostHog/posthog",
-				"summary": "PostHog monorepo: an open-source all-in-one product analytics, session replay, feature flags and data platform, with internal agent skills for its developers.",
+				"repo": "readdle/spark-cli-skills",
+				"summary": "Official Spark Mail CLI skill set for AI agents, covering email, calendar, and meeting workflows, personas, and recipes.",
 				"confidence": "high",
-				"stars": 35560,
-				"files": 190,
-				"url": "https://github.com/PostHog/posthog"
+				"stars": 124,
+				"files": 33,
+				"url": "https://github.com/readdle/spark-cli-skills"
 			},
 			{
-				"repo": "rolldown/rolldown",
-				"summary": "Rust-based JavaScript/TypeScript bundler with Rollup-compatible API; repo includes internal agent skills for REPL URLs and oxc upgrades.",
+				"repo": "PostHog/ai-plugin",
+				"summary": "Official PostHog plugin giving Claude Code, Cursor, Gemini, Codex and other AI coding tools access to PostHog products via skills and MCP.",
 				"confidence": "high",
-				"stars": 13950,
-				"files": 2,
-				"url": "https://github.com/rolldown/rolldown"
+				"stars": 59,
+				"files": 109,
+				"url": "https://github.com/PostHog/ai-plugin"
 			},
 			{
-				"repo": "robustmq/robustmq",
-				"summary": "RobustMQ is a Rust communication infrastructure project: a multi-protocol message broker and storage layer for AI-era messaging.",
+				"repo": "togethercomputer/skills",
+				"summary": "Official collection of agent skills teaching coding agents how to use Together AI products, with scripts and references.",
 				"confidence": "high",
-				"stars": 1654,
-				"files": 9,
-				"url": "https://github.com/robustmq/robustmq"
+				"stars": 32,
+				"files": 14,
+				"url": "https://github.com/togethercomputer/skills"
 			},
 			{
-				"repo": "Dimillian/PokeSwift",
-				"summary": "Native macOS Swift/SwiftUI reimplementation of the Pokemon Red engine, using content extracted from the pret/pokered disassembly.",
+				"repo": "inngest/inngest-skills",
+				"summary": "Official Agent Skills repository from Inngest teaching AI coding agents how to build with Inngest's durable execution platform.",
 				"confidence": "high",
-				"stars": 351,
-				"files": 3,
-				"url": "https://github.com/Dimillian/PokeSwift"
+				"stars": 26,
+				"files": 13,
+				"url": "https://github.com/inngest/inngest-skills"
 			},
 			{
-				"repo": "y5-snowies/nourish",
-				"summary": "Nourish is a Rust Linux Wayland compositor and desktop operating system project with infinite canvas, developed in its own repository.",
+				"repo": "luxonis/skills",
+				"summary": "Beta agent skills from Luxonis for customers using coding agents with OAK cameras and DepthAI, covering setup, app building, and guidance.",
 				"confidence": "high",
-				"stars": 219,
-				"files": 3,
-				"url": "https://github.com/y5-snowies/nourish"
+				"stars": 10,
+				"files": 4,
+				"url": "https://github.com/luxonis/skills"
 			},
 			{
-				"repo": "Endava/BEEQ",
-				"summary": "BEEQ Design System monorepo holding source code for web components, framework wrappers, Tailwind plugin and docs, with agent skills for building them.",
+				"repo": "inngest/inngest-codex-plugin",
+				"summary": "Official Inngest plugin for Codex bundling coding skills for durable workflows, agents, and Cloud MCP operations for Inngest users.",
 				"confidence": "high",
-				"stars": 158,
-				"files": 8,
-				"url": "https://github.com/Endava/BEEQ"
+				"stars": 2,
+				"files": 13,
+				"url": "https://github.com/inngest/inngest-codex-plugin"
 			}
 		],
 		"P4": [
@@ -198,6 +198,56 @@
 				"url": "https://github.com/morikikaito/ASCENT-LP"
 			}
 		],
+		"P1": [
+			{
+				"repo": "PostHog/posthog",
+				"summary": "PostHog monorepo: an open-source all-in-one product analytics, session replay, feature flags and data platform, with internal agent skills for its developers.",
+				"confidence": "high",
+				"stars": 35560,
+				"files": 190,
+				"url": "https://github.com/PostHog/posthog"
+			},
+			{
+				"repo": "rolldown/rolldown",
+				"summary": "Rust-based JavaScript/TypeScript bundler with Rollup-compatible API; repo includes internal agent skills for REPL URLs and oxc upgrades.",
+				"confidence": "high",
+				"stars": 13950,
+				"files": 2,
+				"url": "https://github.com/rolldown/rolldown"
+			},
+			{
+				"repo": "robustmq/robustmq",
+				"summary": "RobustMQ is a Rust communication infrastructure project: a multi-protocol message broker and storage layer for AI-era messaging.",
+				"confidence": "high",
+				"stars": 1654,
+				"files": 9,
+				"url": "https://github.com/robustmq/robustmq"
+			},
+			{
+				"repo": "Dimillian/PokeSwift",
+				"summary": "Native macOS Swift/SwiftUI reimplementation of the Pokemon Red engine, using content extracted from the pret/pokered disassembly.",
+				"confidence": "high",
+				"stars": 351,
+				"files": 3,
+				"url": "https://github.com/Dimillian/PokeSwift"
+			},
+			{
+				"repo": "y5-snowies/nourish",
+				"summary": "Nourish is a Rust Linux Wayland compositor and desktop operating system project with infinite canvas, developed in its own repository.",
+				"confidence": "high",
+				"stars": 219,
+				"files": 3,
+				"url": "https://github.com/y5-snowies/nourish"
+			},
+			{
+				"repo": "Endava/BEEQ",
+				"summary": "BEEQ Design System monorepo holding source code for web components, framework wrappers, Tailwind plugin and docs, with agent skills for building them.",
+				"confidence": "high",
+				"stars": 158,
+				"files": 8,
+				"url": "https://github.com/Endava/BEEQ"
+			}
+		],
 		"P3": [
 			{
 				"repo": "mattgierhart/PRD-driven-context-engineering",
@@ -248,54 +298,54 @@
 				"url": "https://github.com/kelleysd-apps/LogicLoom"
 			}
 		],
-		"C1": [
+		"P2": [
 			{
-				"repo": "readdle/spark-cli-skills",
-				"summary": "Official Spark Mail CLI skill set for AI agents, covering email, calendar, and meeting workflows, personas, and recipes.",
+				"repo": "sickn33/agentic-awesome-skills",
+				"summary": "Installable library of 1,900+ agentic SKILL.md playbooks and plugins for Claude Code, Cursor, Codex and other agents, with installer CLI and collections.",
 				"confidence": "high",
-				"stars": 124,
-				"files": 33,
-				"url": "https://github.com/readdle/spark-cli-skills"
+				"stars": 43345,
+				"files": 4357,
+				"url": "https://github.com/sickn33/agentic-awesome-skills"
 			},
 			{
-				"repo": "PostHog/ai-plugin",
-				"summary": "Official PostHog plugin giving Claude Code, Cursor, Gemini, Codex and other AI coding tools access to PostHog products via skills and MCP.",
+				"repo": "mvanhorn/printing-press-library",
+				"summary": "Official catalog of 588 CLIs generated by the CLI Printing Press, each shipped with a pp-* SKILL.md for agents to install.",
 				"confidence": "high",
-				"stars": 59,
-				"files": 109,
-				"url": "https://github.com/PostHog/ai-plugin"
+				"stars": 1798,
+				"files": 647,
+				"url": "https://github.com/mvanhorn/printing-press-library"
 			},
 			{
-				"repo": "togethercomputer/skills",
-				"summary": "Official collection of agent skills teaching coding agents how to use Together AI products, with scripts and references.",
+				"repo": "Klotzkette/claude-fuer-deutsches-recht",
+				"summary": "Large experimental collection of German-law agent skills and legal prompts for law firms, legal departments and advisors, with test files.",
 				"confidence": "high",
-				"stars": 32,
-				"files": 14,
-				"url": "https://github.com/togethercomputer/skills"
+				"stars": 1332,
+				"files": 21955,
+				"url": "https://github.com/Klotzkette/claude-fuer-deutsches-recht"
 			},
 			{
-				"repo": "inngest/inngest-skills",
-				"summary": "Official Agent Skills repository from Inngest teaching AI coding agents how to build with Inngest's durable execution platform.",
+				"repo": "hashgraph-online/awesome-codex-plugins",
+				"summary": "Curated awesome-list and marketplace cataloging community Codex and ChatGPT plugins and skills, with scanner admission requirements for submissions.",
 				"confidence": "high",
-				"stars": 26,
-				"files": 13,
-				"url": "https://github.com/inngest/inngest-skills"
+				"stars": 652,
+				"files": 1517,
+				"url": "https://github.com/hashgraph-online/awesome-codex-plugins"
 			},
 			{
-				"repo": "luxonis/skills",
-				"summary": "Beta agent skills from Luxonis for customers using coding agents with OAK cameras and DepthAI, covering setup, app building, and guidance.",
+				"repo": "rshankras/claude-code-apple-skills",
+				"summary": "A large collection of Claude Code skills for Apple platform development covering code generation, design, and App Store optimization for indie developers.",
 				"confidence": "high",
-				"stars": 10,
-				"files": 4,
-				"url": "https://github.com/luxonis/skills"
+				"stars": 515,
+				"files": 168,
+				"url": "https://github.com/rshankras/claude-code-apple-skills"
 			},
 			{
-				"repo": "inngest/inngest-codex-plugin",
-				"summary": "Official Inngest plugin for Codex bundling coding skills for durable workflows, agents, and Cloud MCP operations for Inngest users.",
+				"repo": "majiayu000/claude-skill-registry",
+				"summary": "A searchable aggregate registry and mirror cataloging about 28,000 Claude Code SKILL.md files gathered from many GitHub repositories.",
 				"confidence": "high",
-				"stars": 2,
-				"files": 13,
-				"url": "https://github.com/inngest/inngest-codex-plugin"
+				"stars": 498,
+				"files": 28460,
+				"url": "https://github.com/majiayu000/claude-skill-registry"
 			}
 		],
 		"U1": [
@@ -346,56 +396,6 @@
 				"stars": 1,
 				"files": 138,
 				"url": "https://github.com/Ryanswa28h/dotfiles"
-			}
-		],
-		"P2": [
-			{
-				"repo": "sickn33/agentic-awesome-skills",
-				"summary": "Installable library of 1,900+ agentic SKILL.md playbooks and plugins for Claude Code, Cursor, Codex and other agents, with installer CLI and collections.",
-				"confidence": "high",
-				"stars": 43345,
-				"files": 4357,
-				"url": "https://github.com/sickn33/agentic-awesome-skills"
-			},
-			{
-				"repo": "mvanhorn/printing-press-library",
-				"summary": "Official catalog of 588 CLIs generated by the CLI Printing Press, each shipped with a pp-* SKILL.md for agents to install.",
-				"confidence": "high",
-				"stars": 1798,
-				"files": 647,
-				"url": "https://github.com/mvanhorn/printing-press-library"
-			},
-			{
-				"repo": "Klotzkette/claude-fuer-deutsches-recht",
-				"summary": "Large experimental collection of German-law agent skills and legal prompts for law firms, legal departments and advisors, with test files.",
-				"confidence": "high",
-				"stars": 1332,
-				"files": 21955,
-				"url": "https://github.com/Klotzkette/claude-fuer-deutsches-recht"
-			},
-			{
-				"repo": "hashgraph-online/awesome-codex-plugins",
-				"summary": "Curated awesome-list and marketplace cataloging community Codex and ChatGPT plugins and skills, with scanner admission requirements for submissions.",
-				"confidence": "high",
-				"stars": 652,
-				"files": 1517,
-				"url": "https://github.com/hashgraph-online/awesome-codex-plugins"
-			},
-			{
-				"repo": "rshankras/claude-code-apple-skills",
-				"summary": "A large collection of Claude Code skills for Apple platform development covering code generation, design, and App Store optimization for indie developers.",
-				"confidence": "high",
-				"stars": 515,
-				"files": 168,
-				"url": "https://github.com/rshankras/claude-code-apple-skills"
-			},
-			{
-				"repo": "majiayu000/claude-skill-registry",
-				"summary": "A searchable aggregate registry and mirror cataloging about 28,000 Claude Code SKILL.md files gathered from many GitHub repositories.",
-				"confidence": "high",
-				"stars": 498,
-				"files": 28460,
-				"url": "https://github.com/majiayu000/claude-skill-registry"
 			}
 		]
 	}
