@@ -2,7 +2,7 @@
 	"runId": "purpose-20261018-040920",
 	"task": "purpose",
 	"taxonomyId": "purpose-v2",
-	"generatedAt": "2026-10-19T18:35:44.573Z",
+	"generatedAt": "2026-10-19T19:02:20.381Z",
 	"labeled": 100,
 	"errors": 0,
 	"codes": [
@@ -25,16 +25,16 @@
 			"owners": 5
 		},
 		{
-			"code": "K5",
-			"n": 5,
-			"files": 7,
-			"owners": 1
-		},
-		{
 			"code": "J1",
 			"n": 5,
 			"files": 5,
 			"owners": 5
+		},
+		{
+			"code": "K5",
+			"n": 5,
+			"files": 7,
+			"owners": 1
 		},
 		{
 			"code": "M7",
@@ -61,19 +61,13 @@
 			"owners": 13
 		},
 		{
-			"code": "A1",
-			"n": 3,
-			"files": 10,
-			"owners": 6
-		},
-		{
 			"code": "Z2",
 			"n": 3,
 			"files": 3,
 			"owners": 3
 		},
 		{
-			"code": "J3",
+			"code": "B1",
 			"n": 3,
 			"files": 3,
 			"owners": 3
@@ -85,10 +79,16 @@
 			"owners": 4
 		},
 		{
-			"code": "B1",
+			"code": "J3",
 			"n": 3,
 			"files": 3,
 			"owners": 3
+		},
+		{
+			"code": "A1",
+			"n": 3,
+			"files": 10,
+			"owners": 6
 		},
 		{
 			"code": "E2",
@@ -97,13 +97,37 @@
 			"owners": 4
 		},
 		{
+			"code": "M3",
+			"n": 2,
+			"files": 7,
+			"owners": 3
+		},
+		{
+			"code": "B2",
+			"n": 2,
+			"files": 5,
+			"owners": 2
+		},
+		{
+			"code": "L1",
+			"n": 2,
+			"files": 2,
+			"owners": 2
+		},
+		{
 			"code": "L3",
 			"n": 2,
 			"files": 5,
 			"owners": 5
 		},
 		{
-			"code": "A3",
+			"code": "F4",
+			"n": 2,
+			"files": 2,
+			"owners": 2
+		},
+		{
+			"code": "C4",
 			"n": 2,
 			"files": 2,
 			"owners": 2
@@ -115,40 +139,34 @@
 			"owners": 3
 		},
 		{
-			"code": "C4",
-			"n": 2,
-			"files": 2,
-			"owners": 2
-		},
-		{
-			"code": "F4",
-			"n": 2,
-			"files": 2,
-			"owners": 2
-		},
-		{
-			"code": "B2",
-			"n": 2,
-			"files": 5,
-			"owners": 2
-		},
-		{
 			"code": "I2",
 			"n": 2,
 			"files": 2,
 			"owners": 2
 		},
 		{
-			"code": "L1",
+			"code": "A3",
 			"n": 2,
 			"files": 2,
 			"owners": 2
 		},
 		{
-			"code": "M3",
-			"n": 2,
-			"files": 7,
-			"owners": 3
+			"code": "L5",
+			"n": 1,
+			"files": 2,
+			"owners": 1
+		},
+		{
+			"code": "F3",
+			"n": 1,
+			"files": 1,
+			"owners": 1
+		},
+		{
+			"code": "K3",
+			"n": 1,
+			"files": 1,
+			"owners": 1
 		},
 		{
 			"code": "F1",
@@ -157,13 +175,25 @@
 			"owners": 1
 		},
 		{
+			"code": "G3",
+			"n": 1,
+			"files": 1,
+			"owners": 1
+		},
+		{
+			"code": "A6",
+			"n": 1,
+			"files": 3,
+			"owners": 3
+		},
+		{
 			"code": "C2",
 			"n": 1,
 			"files": 1,
 			"owners": 1
 		},
 		{
-			"code": "G3",
+			"code": "Z1",
 			"n": 1,
 			"files": 1,
 			"owners": 1
@@ -181,15 +211,15 @@
 			"owners": 1
 		},
 		{
-			"code": "K3",
+			"code": "M4",
 			"n": 1,
 			"files": 1,
 			"owners": 1
 		},
 		{
-			"code": "L5",
+			"code": "E1",
 			"n": 1,
-			"files": 2,
+			"files": 1,
 			"owners": 1
 		},
 		{
@@ -199,43 +229,13 @@
 			"owners": 2
 		},
 		{
-			"code": "E1",
-			"n": 1,
-			"files": 1,
-			"owners": 1
-		},
-		{
-			"code": "J4",
-			"n": 1,
-			"files": 1,
-			"owners": 1
-		},
-		{
 			"code": "F5",
 			"n": 1,
 			"files": 1,
 			"owners": 1
 		},
 		{
-			"code": "F3",
-			"n": 1,
-			"files": 1,
-			"owners": 1
-		},
-		{
-			"code": "M4",
-			"n": 1,
-			"files": 1,
-			"owners": 1
-		},
-		{
-			"code": "A6",
-			"n": 1,
-			"files": 3,
-			"owners": 3
-		},
-		{
-			"code": "Z1",
+			"code": "J4",
 			"n": 1,
 			"files": 1,
 			"owners": 1
@@ -338,11 +338,11 @@
 				"n": 40
 			},
 			{
-				"key": "opencode",
+				"key": "codex",
 				"n": 3
 			},
 			{
-				"key": "codex",
+				"key": "opencode",
 				"n": 3
 			},
 			{
@@ -372,19 +372,19 @@
 				"n": 2
 			},
 			{
-				"key": "tr",
-				"n": 1
-			},
-			{
-				"key": "ko",
-				"n": 1
-			},
-			{
 				"key": "vi",
 				"n": 1
 			},
 			{
 				"key": "ar",
+				"n": 1
+			},
+			{
+				"key": "tr",
+				"n": 1
+			},
+			{
+				"key": "ko",
 				"n": 1
 			}
 		],
@@ -406,11 +406,11 @@
 				"n": 8
 			},
 			{
-				"key": "plan",
+				"key": "configure",
 				"n": 7
 			},
 			{
-				"key": "configure",
+				"key": "plan",
 				"n": 7
 			},
 			{
@@ -418,11 +418,11 @@
 				"n": 6
 			},
 			{
-				"key": "optimize",
+				"key": "manage",
 				"n": 5
 			},
 			{
-				"key": "manage",
+				"key": "optimize",
 				"n": 5
 			},
 			{
@@ -434,7 +434,7 @@
 				"n": 4
 			},
 			{
-				"key": "query",
+				"key": "other",
 				"n": 3
 			},
 			{
@@ -442,11 +442,15 @@
 				"n": 3
 			},
 			{
-				"key": "other",
+				"key": "query",
 				"n": 3
 			},
 			{
 				"key": "deploy",
+				"n": 2
+			},
+			{
+				"key": "integrate",
 				"n": 2
 			},
 			{
@@ -455,10 +459,6 @@
 			},
 			{
 				"key": "research",
-				"n": 2
-			},
-			{
-				"key": "integrate",
 				"n": 2
 			},
 			{
@@ -494,11 +494,15 @@
 				"n": 4
 			},
 			{
-				"key": "yaml",
+				"key": "react",
 				"n": 3
 			},
 			{
 				"key": "next.js",
+				"n": 3
+			},
+			{
+				"key": "node",
 				"n": 3
 			},
 			{
@@ -510,15 +514,39 @@
 				"n": 3
 			},
 			{
-				"key": "node",
+				"key": "yaml",
 				"n": 3
 			},
 			{
-				"key": "react",
-				"n": 3
+				"key": "excel",
+				"n": 2
+			},
+			{
+				"key": "express",
+				"n": 2
+			},
+			{
+				"key": "jq",
+				"n": 2
+			},
+			{
+				"key": "vue",
+				"n": 2
+			},
+			{
+				"key": "json",
+				"n": 2
+			},
+			{
+				"key": "pnpm",
+				"n": 2
 			},
 			{
 				"key": "kubernetes",
+				"n": 2
+			},
+			{
+				"key": "prisma",
 				"n": 2
 			},
 			{
@@ -530,23 +558,7 @@
 				"n": 2
 			},
 			{
-				"key": "excel",
-				"n": 2
-			},
-			{
 				"key": "github",
-				"n": 2
-			},
-			{
-				"key": "pnpm",
-				"n": 2
-			},
-			{
-				"key": "json",
-				"n": 2
-			},
-			{
-				"key": "vue",
 				"n": 2
 			},
 			{
@@ -554,27 +566,15 @@
 				"n": 2
 			},
 			{
-				"key": "prisma",
-				"n": 2
-			},
-			{
-				"key": "jq",
-				"n": 2
-			},
-			{
-				"key": "express",
-				"n": 2
-			},
-			{
-				"key": "docx",
+				"key": "r",
 				"n": 1
 			},
 			{
-				"key": "docker",
+				"key": "opencost",
 				"n": 1
 			},
 			{
-				"key": "aws",
+				"key": "obsidian",
 				"n": 1
 			}
 		],
@@ -592,7 +592,7 @@
 				"n": 5
 			},
 			{
-				"key": "gh",
+				"key": "context7",
 				"n": 3
 			},
 			{
@@ -600,15 +600,31 @@
 				"n": 3
 			},
 			{
-				"key": "context7",
+				"key": "gh",
 				"n": 3
+			},
+			{
+				"key": "helm",
+				"n": 2
 			},
 			{
 				"key": "clawhub",
 				"n": 2
 			},
 			{
+				"key": "openai",
+				"n": 2
+			},
+			{
 				"key": "pandas",
+				"n": 2
+			},
+			{
+				"key": "askuserquestion",
+				"n": 2
+			},
+			{
+				"key": "playwright",
 				"n": 2
 			},
 			{
@@ -620,15 +636,7 @@
 				"n": 2
 			},
 			{
-				"key": "playwright",
-				"n": 2
-			},
-			{
-				"key": "openai",
-				"n": 2
-			},
-			{
-				"key": "askuserquestion",
+				"key": "openssl",
 				"n": 2
 			},
 			{
@@ -636,31 +644,7 @@
 				"n": 2
 			},
 			{
-				"key": "openssl",
-				"n": 2
-			},
-			{
-				"key": "helm",
-				"n": 2
-			},
-			{
-				"key": "alternativeto",
-				"n": 1
-			},
-			{
-				"key": "python",
-				"n": 1
-			},
-			{
-				"key": "next/script",
-				"n": 1
-			},
-			{
-				"key": "webdav",
-				"n": 1
-			},
-			{
-				"key": "tacigent-method-first",
+				"key": "nvidia-ctk",
 				"n": 1
 			},
 			{
@@ -668,15 +652,31 @@
 				"n": 1
 			},
 			{
-				"key": "tacigent-readiness-gates",
+				"key": "saashub",
 				"n": 1
 			},
 			{
-				"key": "gitnexus",
+				"key": "colcon",
 				"n": 1
 			},
 			{
-				"key": "linear",
+				"key": "jq",
+				"n": 1
+			},
+			{
+				"key": "audit_export.py",
+				"n": 1
+			},
+			{
+				"key": "uv",
+				"n": 1
+			},
+			{
+				"key": "bootstrap-update",
+				"n": 1
+			},
+			{
+				"key": "requirement-checker",
 				"n": 1
 			}
 		]
@@ -869,42 +869,7 @@
 		},
 		{
 			"primary": "J2",
-			"secondary": "C4",
-			"n": 1
-		},
-		{
-			"primary": "J3",
-			"secondary": "K5",
-			"n": 1
-		},
-		{
-			"primary": "F5",
-			"secondary": "L1",
-			"n": 1
-		},
-		{
-			"primary": "M3",
-			"secondary": "J2",
-			"n": 1
-		},
-		{
-			"primary": "H3",
-			"secondary": "E3",
-			"n": 1
-		},
-		{
-			"primary": "A1",
-			"secondary": "J2",
-			"n": 1
-		},
-		{
-			"primary": "H3",
-			"secondary": "A2",
-			"n": 1
-		},
-		{
-			"primary": "L5",
-			"secondary": "F4",
+			"secondary": "H3",
 			"n": 1
 		},
 		{
@@ -913,28 +878,8 @@
 			"n": 1
 		},
 		{
-			"primary": "A1",
-			"secondary": "A5",
-			"n": 1
-		},
-		{
-			"primary": "E2",
-			"secondary": "F1",
-			"n": 1
-		},
-		{
-			"primary": "J2",
-			"secondary": "H3",
-			"n": 1
-		},
-		{
-			"primary": "M4",
-			"secondary": "H3",
-			"n": 1
-		},
-		{
-			"primary": "A5",
-			"secondary": "I3",
+			"primary": "L5",
+			"secondary": "F4",
 			"n": 1
 		},
 		{
@@ -948,6 +893,21 @@
 			"n": 1
 		},
 		{
+			"primary": "H3",
+			"secondary": "A2",
+			"n": 1
+		},
+		{
+			"primary": "A5",
+			"secondary": "I3",
+			"n": 1
+		},
+		{
+			"primary": "A1",
+			"secondary": "A5",
+			"n": 1
+		},
+		{
 			"primary": "A6",
 			"secondary": "A5",
 			"n": 1
@@ -956,175 +916,73 @@
 			"primary": "A1",
 			"secondary": "A6",
 			"n": 1
+		},
+		{
+			"primary": "J3",
+			"secondary": "K5",
+			"n": 1
+		},
+		{
+			"primary": "M3",
+			"secondary": "J2",
+			"n": 1
+		},
+		{
+			"primary": "F5",
+			"secondary": "L1",
+			"n": 1
+		},
+		{
+			"primary": "E2",
+			"secondary": "F1",
+			"n": 1
+		},
+		{
+			"primary": "J2",
+			"secondary": "C4",
+			"n": 1
+		},
+		{
+			"primary": "M4",
+			"secondary": "H3",
+			"n": 1
+		},
+		{
+			"primary": "H3",
+			"secondary": "E3",
+			"n": 1
+		},
+		{
+			"primary": "A1",
+			"secondary": "J2",
+			"n": 1
 		}
 	],
 	"examples": {
-		"K1": [
+		"F4": [
 			{
-				"sha": "018396d626bc921e8673270d602579b59a5062d4",
-				"name": "add-legal-document",
-				"description": "Add a new Vietnamese legal document (Luật / Bộ luật / Nghị định / Quyết định / Thông tư / Công văn / Hiệp định / Pháp lệnh) to the legal KG, wiring it end-to-end through the offline pipeline (B1→B6) i",
-				"summary": "Guide the agent through a multi-phase pipeline to register a new Vietnamese legal document in YAML registries and load it into the Neo4j knowledge graph.",
-				"task": "integrate legal document into graph",
-				"confidence": "medium",
-				"repo": "Hoang-it/legal-graph-kb",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/Hoang-it/legal-graph-kb/blob/HEAD/.claude/skills/add-legal-document/SKILL.md"
-			}
-		],
-		"B1": [
-			{
-				"sha": "00bb29b683b3c05f7c621f7bd38b11795ce9469d",
-				"name": "audit-impl",
-				"description": "Audit a completed implementation against its originating plan(s). Returns GO (merge approved) or NO GO (generates remediation file for retry). Final gate before merge in any implementation pipeline.",
-				"summary": "Audit a completed implementation diff against its plan files and return GO or NO GO, writing a remediation file on NO GO.",
-				"task": "review implementation diff",
+				"sha": "008d4354102286ba12860900e29097337b8b1bcd",
+				"name": "cost-optimization",
+				"description": "Identify and reduce cloud infrastructure costs — right-sizing, reserved capacity, waste detection, tagging for cost attribution.",
+				"summary": "Identify and reduce cloud infrastructure costs via right-sizing, spot and reserved capacity, waste detection, cost tagging and budget alerts.",
+				"task": "optimize cloud infrastructure cost",
 				"confidence": "high",
-				"repo": "TalonT-Org/AutoSkillit",
+				"repo": "sawrus/agent-guides",
 				"owners": 1,
 				"secondary": null,
-				"url": "https://github.com/TalonT-Org/AutoSkillit/blob/HEAD/src/autoskillit/skills_extended/audit-impl/SKILL.md"
+				"url": "https://github.com/sawrus/agent-guides/blob/HEAD/areas/devops/infrastructure/skills/cost-optimization/SKILL.md"
 			},
 			{
-				"sha": "00e24fbe6ec2e697b2f509196e5596ddc886dd60",
-				"name": "github-copilot-pr-comments",
-				"description": "Fetch, triage, and track GitHub Copilot inline review comments on a pull request, including resolved / unresolved state and file-by-file grouping. Use when the user asks about \"copilot comments\", \"cop",
-				"summary": "Fetch and triage GitHub Copilot inline review comments on a pull request, grouping them by resolved, unresolved and outdated status with source excerpts.",
-				"task": "review copilot pr comments",
-				"confidence": "medium",
-				"repo": "AdaskoTheBeAsT/AdaskoTheBeAsT.Interop",
-				"owners": 1,
-				"secondary": "E2",
-				"url": "https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Interop/blob/HEAD/.factory/skills/github-copilot-pr-comments/SKILL.md"
-			},
-			{
-				"sha": "0165e296befa99d27f3ad7bea02d93521e48ba26",
-				"name": "pre-pr-judge",
-				"description": "Before opening a PR, vet the change against the original task by diffing against `origin/main` and flagging scope creep. Use in Codex or Gemini after deterministic pre-PR checks pass and before `gh pr",
-				"summary": "Vet the current change against the original task by diffing against origin/main and flagging scope creep before opening a PR, by delegating to shared instructions.",
-				"task": "review pull request diff",
-				"confidence": "medium",
-				"repo": "alexanderdfree/Fantasy_Football_ML_AWS",
-				"owners": 1,
-				"secondary": "E2",
-				"url": "https://github.com/alexanderdfree/Fantasy_Football_ML_AWS/blob/HEAD/.agents/skills/pre-pr-judge/SKILL.md"
-			}
-		],
-		"B2": [
-			{
-				"sha": "0099a5fdfd1b6474168668888c3a6d964dde22f0",
-				"name": "tech-debt-tracker",
-				"description": "Scan codebases for technical debt, score severity, track trends, and generate prioritized remediation plans. Use when users mention tech debt, code quality, refactoring priority, debt scoring, cleanup",
-				"summary": "Scan codebases for technical debt, score severity, track trends, and produce prioritized remediation plans and cleanup roadmaps.",
-				"task": "analyze technical debt",
-				"confidence": "medium",
-				"repo": "ibragimov-oasis/name-navigator",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/ibragimov-oasis/name-navigator/blob/HEAD/.claude/skills/skills-claude/claude-skills/engineering/tech-debt-tracker/SKILL.md"
-			},
-			{
-				"sha": "018801b50ae3d13a2696445550af98f4d1949177",
-				"name": "skill-gen-714",
-				"description": "Automated Agent Skill for API Payload Verification — Redis Pipeline Batcher. Ensures industry-best continuous operation.",
-				"summary": "Generic automated procedure to analyze code for Redis pipeline batcher configurations, propose refactoring, verify compilation and performance, and log status.",
-				"task": "review redis pipeline configuration",
-				"confidence": "low",
-				"repo": "abdulbasit742/anydesk",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/abdulbasit742/anydesk/blob/HEAD/.agents/skills/skill_gen_714/SKILL.md"
-			}
-		],
-		"I2": [
-			{
-				"sha": "001efd9efd8814190cbfd9651fd72bf3277ba2d2",
-				"name": "de",
-				"description": "Skill for the De area of qs-help-button. 43 symbols across 2 files.",
-				"summary": "Guides the agent when modifying German-locale help button code in the legacy qs-help-button variants, pointing to key symbols and execution flows for exploration.",
-				"task": "explain legacy code area",
-				"confidence": "high",
-				"repo": "ptarmiganlabs/help-button.qs",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/ptarmiganlabs/help-button.qs/blob/HEAD/.claude/skills/generated/de/SKILL.md"
-			},
-			{
-				"sha": "012ff9ff24240b2f1378f171be3a58858c75e8d6",
-				"name": "reflect",
-				"description": "Use after /evolve to capture learnings - especially tech stack lessons and what didn't work",
-				"summary": "Guide the developer through a structured retrospective on a project and save captured learnings, especially tech stack failures, to a reflect.md file.",
-				"task": "document project reflections",
-				"confidence": "medium",
-				"repo": "CinderZhang/driver-plugin",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/CinderZhang/driver-plugin/blob/HEAD/skills/reflect/SKILL.md"
-			}
-		],
-		"H3": [
-			{
-				"sha": "00bd09312c6925759b0cba8e350216cac5c59fca",
-				"name": "vertical-slice-planning",
-				"description": "Use when decomposing a feature into independently deliverable implementation units. Each slice should be shippable end-to-end and independently verifiable.",
-				"summary": "Decompose a feature into independently deliverable vertical slices with dependencies, sequencing, and acceptance criteria, using a fixed markdown output template.",
-				"task": "plan feature slices",
-				"confidence": "high",
-				"repo": "hrefel/skills",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/hrefel/skills/blob/HEAD/skills/feature-development/vertical-slice-planning/SKILL.md"
-			},
-			{
-				"sha": "012b25fb45d42e8476127f2c1ea9c551a764053c",
-				"name": "plan",
-				"description": "Fetches a Jira ticket, detects its type, and generates a type-aware implementation plan with Kanban/DAG vertical slices. Presents the plan for approval before writing it back to Jira as a comment. Pro",
-				"summary": "Fetch a Jira ticket, detect its type, generate a type-aware implementation plan with Kanban vertical slices, and post it to Jira after approval.",
-				"task": "generate implementation plan",
-				"confidence": "high",
-				"repo": "FranciscoJRSantos/personal-agents",
-				"owners": 1,
-				"secondary": "E3",
-				"url": "https://github.com/FranciscoJRSantos/personal-agents/blob/HEAD/skills/plan/SKILL.md"
-			},
-			{
-				"sha": "00bac1109e384eba09dfbd165ea8574c8c46c7c2",
+				"sha": "007f415feb047e702136261a592b0f22d0812461",
 				"name": null,
 				"description": null,
-				"summary": "Guide an agent through the full lifecycle of creating a new Volon plugin: ideation, requirements, spec, plan, tasks, and scaffold, producing artifacts.",
-				"task": "plan new plugin lifecycle",
+				"summary": "Guide Active Directory administration: design OUs, groups, GPO, replication, DNS, trusts and Kerberos security with opinionated, production-grade recommendations.",
+				"task": "guide active directory administration",
 				"confidence": "medium",
-				"repo": "diegosouzapw/awesome-omni-skill",
-				"owners": 1,
-				"secondary": "A2",
-				"url": "https://github.com/diegosouzapw/awesome-omni-skill/blob/HEAD/skills/tools/workflow-new-plugin/SKILL.md"
-			},
-			{
-				"sha": "010da45a7521ad2029c59ceeffe35002467425ac",
-				"name": "one-pager",
-				"description": "Draft a strategy one-pager — the bet, who it's for, why now, smallest wedge, success criteria, and what we won't do. For exploring a new product, initiative, or direction before writing a PRD. Use whe",
-				"summary": "Draft a one-page strategy document covering the bet, target users, why now, smallest wedge, kill criteria and deprioritizations before writing a PRD.",
-				"task": "write strategy one-pager",
-				"confidence": "medium",
-				"repo": "21428122/herogowista",
+				"repo": "euwebertdefreitas/ai-skills-for-claude-code",
 				"owners": 1,
 				"secondary": null,
-				"url": "https://github.com/21428122/herogowista/blob/HEAD/.claude/skills/one-pager/SKILL.md"
-			}
-		],
-		"L5": [
-			{
-				"sha": "00d385de54c8fadf33064ecb730c50854ace57e2",
-				"name": "comfyui",
-				"description": "ComfyUI node-based Stable Diffusion interface. GPU-accelerated image\ngeneration with custom node support and CivitAI model downloads.\nUse 'ujust comfyui' for configuration, lifecycle management, and\nm",
-				"summary": "Operate a containerized ComfyUI Stable Diffusion service via ujust commands: configure directories and port, manage lifecycle, download CivitAI models, and install custom nodes.",
-				"task": "manage comfyui service",
-				"confidence": "medium",
-				"repo": "majiayu000/claude-skill-registry-data",
-				"owners": 1,
-				"secondary": "F4",
-				"url": "https://github.com/majiayu000/claude-skill-registry-data/blob/HEAD/ai-ml/comfyui/SKILL.md"
+				"url": "https://github.com/euwebertdefreitas/ai-skills-for-claude-code/blob/HEAD/skills/especialista-em-active-directory/SKILL.md"
 			}
 		],
 		"C4": [
@@ -1213,292 +1071,6 @@
 				"owners": 1,
 				"secondary": null,
 				"url": "https://github.com/NeuralBlitz/Agent-Gateway/blob/HEAD/agent-gateway/skills/user/deterministic-civil-engineering-validation/SKILL.md"
-			}
-		],
-		"E2": [
-			{
-				"sha": "01150e9839d0fdfb2a5d2c8494f1e5bb6221c566",
-				"name": "pr",
-				"description": "Create or update a GitHub pull request with a diff-driven description. Use when user asks to create a PR, open a pull request, or mentions \"/pr\".",
-				"summary": "Create or update a GitHub pull request against origin/main using the full diff to write title and description, then push the branch.",
-				"task": "write pull request",
-				"confidence": "high",
-				"repo": "chcardoz/manimax",
-				"owners": 2,
-				"secondary": null,
-				"url": "https://github.com/chcardoz/manimax/blob/HEAD/.agents/skills/pr/SKILL.md"
-			},
-			{
-				"sha": "0050809db4602fb1e8b5c961bcaf5543e9a6fe73",
-				"name": "worktree",
-				"description": "Create isolated git worktree for parallel development in monorepos.",
-				"summary": "Create an isolated git worktree with a branch prefix and kebab-case slug for parallel feature development, then install dependencies based on lockfiles.",
-				"task": "configure git worktree",
-				"confidence": "high",
-				"repo": "mantrandev/mydotbot",
-				"owners": 1,
-				"secondary": "F1",
-				"url": "https://github.com/mantrandev/mydotbot/blob/HEAD/ai/web/worktree/SKILL.md"
-			},
-			{
-				"sha": "006bc2290cedf0d7d5743fbb65d00b3e16d1cbc9",
-				"name": "pr_create",
-				"description": "Prepares and submits a pull request for feature or bugfix work.",
-				"summary": "Guides the agent through preparing a feature or bugfix pull request: syncing git, updating the changelog, filling the PR template, getting user approval, then running gh pr create.",
-				"task": "write pull request",
-				"confidence": "high",
-				"repo": "vig-os/commit-action",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/vig-os/commit-action/blob/HEAD/.claude/skills/pr_create/SKILL.md"
-			}
-		],
-		"J1": [
-			{
-				"sha": "00ce511095445b22d3328f515164102e610dcd84",
-				"name": "alive:build-extensions",
-				"description": "Create new skills, rules, and hooks for your world. Checks plugin compatibility, writes to the human's space (not plugin cache), validates against the system, and suggests when repeated work should be",
-				"summary": "Guide the agent to create new custom skills, rules, or hooks in the user's world space, check compatibility, add symlinks, validate, and hand off marketplace packaging.",
-				"task": "build custom extensions",
-				"confidence": "high",
-				"repo": "alivecontext/alive",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/alivecontext/alive/blob/HEAD/plugins/alive/skills/build-extensions/SKILL.md"
-			},
-			{
-				"sha": "00ee3c93441872a3d49429abd93dac62ac858f19",
-				"name": "prompt-optimizer",
-				"description": "Analyze raw prompts, identify intent and gaps, match ECC components (skills/commands/agents/hooks), and output a ready-to-paste optimized prompt. Advisory role only — never executes the task itself. T",
-				"summary": "Analyze a draft prompt, diagnose gaps, map it to ECC components, and output an optimized ready-to-paste prompt without executing the task.",
-				"task": "optimize prompt",
-				"confidence": "high",
-				"repo": "RUSHYOP/imperium-cli",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/RUSHYOP/imperium-cli/blob/HEAD/content/skills/prompt-optimizer/SKILL.md"
-			},
-			{
-				"sha": "01a36dac402d9c6599f3370035116a3eeae38f2a",
-				"name": "skill-cleaner",
-				"description": "Audit agent skills — token cost, duplicates, outdated plugin versions, unused skills, and overly long descriptions. Use when trimming skill prompt budget, finding duplicate or unused skills, auditing ",
-				"summary": "Audit installed agent skills for token cost, duplicates, outdated plugin versions and unused skills, producing read-only removal suggestions via an analyzer script.",
-				"task": "review installed skills",
-				"confidence": "high",
-				"repo": "zereight/skill",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/zereight/skill/blob/HEAD/.agents/skills/skill-cleaner/SKILL.md"
-			},
-			{
-				"sha": "00167c76082345110f8c1ef4ef22a32296b23803",
-				"name": "llm-wiki-schema-evolve",
-				"description": "Refine the operating instructions and templates for an existing multi-domain LLM-maintained markdown wiki. Use when repeated issues show that `AGENTS.md`, page templates, domain taxonomy, trust rules,",
-				"summary": "Refine AGENTS.md, page templates, domain taxonomy and trust rules of an existing LLM-maintained markdown wiki so recurring quality issues are fixed persistently.",
-				"task": "optimize wiki schema",
-				"confidence": "medium",
-				"repo": "josperrod9/llm-knowledge-base",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/josperrod9/llm-knowledge-base/blob/HEAD/skills/llm-wiki-schema-evolve/SKILL.md"
-			},
-			{
-				"sha": "00c48ef338c689250a3fa431dd411ad754cbb119",
-				"name": "skill-iterate",
-				"description": "Evaluate, benchmark, and iteratively improve an existing Claude Code skill using Anthropic's skill-creator tooling. Use when a skill draft already exists and the user wants to measure trigger accuracy",
-				"summary": "Wrapper that directs Codex to read the shared skill-iterate source and follow it to evaluate, benchmark and improve an existing skill.",
-				"task": "guide skill iteration workflow",
-				"confidence": "medium",
-				"repo": "dokipen/claude-cadence",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/dokipen/claude-cadence/blob/HEAD/codex/skills/skill-iterate/SKILL.md"
-			}
-		],
-		"Z2": [
-			{
-				"sha": "001def3fda41bf543f7a024b6a1c4baca5c7889f",
-				"name": null,
-				"description": null,
-				"summary": "Test fixture skill with no YAML frontmatter; it gives the agent no substantive procedure to follow.",
-				"task": "other test fixture",
-				"confidence": "high",
-				"repo": "modbender/skill-library-mcp",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/modbender/skill-library-mcp/blob/HEAD/test/fixtures/no-frontmatter/SKILL.md"
-			},
-			{
-				"sha": "00b8baf3f28e0ec58a0c7bcb2eed6ff236bcb409",
-				"name": "arabic-pnpm",
-				"description": "Guide for Arabic Pnpm",
-				"summary": "Placeholder template for an Arabic pnpm guide skill; sections contain unfilled instructions and sample text, with no real pnpm content.",
-				"task": "other arabic pnpm guide",
-				"confidence": "high",
-				"repo": "salmandev/arabic-skills-library",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/salmandev/arabic-skills-library/blob/HEAD/skills/developer/arabic-pnpm/SKILL.md"
-			},
-			{
-				"sha": "019b22369a39a7d694ce2c55dd2fb145a485ae9f",
-				"name": "conatus",
-				"description": "The philosophical layer for AI agents.",
-				"summary": "Install the conatus philosophical layer for AI agents via a package manager command.",
-				"task": "configure agent philosophy layer",
-				"confidence": "medium",
-				"repo": "Demerzels-lab/elsamultiskillagent",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/Demerzels-lab/elsamultiskillagent/blob/HEAD/public/skills/00xmorty/conatus/SKILL.md"
-			}
-		],
-		"A4": [
-			{
-				"sha": "00ad61af4811335794c4e0d413409f3f96f2214f",
-				"name": "projecoes-read-models",
-				"description": "Use para criar projeções como 9BOX, dashboards e visões de leitura otimizadas para decisão.",
-				"summary": "Create read-side projections such as 9BOX tables and dashboards from events, deriving banded scores and quadrants and testing full reconstruction from simulated events.",
-				"task": "implement read model projection",
-				"confidence": "medium",
-				"repo": "VictorSmaniotto/ssdocs",
-				"owners": 2,
-				"secondary": null,
-				"url": "https://github.com/VictorSmaniotto/ssdocs/blob/HEAD/.agent/skills/projecoes-readmodels/SKILL.md"
-			},
-			{
-				"sha": "006d289cde24f16919482e198b1a25b4896bf8d7",
-				"name": "oc-dakboard",
-				"description": "Manage DAKboard screens, devices, and push custom display data.",
-				"summary": "Generic guidance for managing DAKboard screens and devices and pushing display data, with a generic Python ETL template, config, error handling and best practices.",
-				"task": "implement dakboard integration",
-				"confidence": "low",
-				"repo": "luokai0/ai-agent-skills-by-luo-kai",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/luokai0/ai-agent-skills-by-luo-kai/blob/HEAD/ai-agent-skills/17-emerging-tech%20(by%20Luo%20Kai)/oc-dakboard/SKILL.md"
-			}
-		],
-		"A6": [
-			{
-				"sha": "004ad8e6c41e8ef0f5de73a6a0ab186b214bc730",
-				"name": "pine-script",
-				"description": "Convert Python backtest strategies to TradingView Pine Script v6, or generate Pine Script from natural language descriptions.",
-				"summary": "Convert a Python backtest signal engine into a TradingView Pine Script v6 strategy, or generate Pine Script from a natural-language description, and save it as an artifact.",
-				"task": "convert python strategy to pine script",
-				"confidence": "high",
-				"repo": "JacobHsu/vibe-trading-agent",
-				"owners": 3,
-				"secondary": "A5",
-				"url": "https://github.com/JacobHsu/vibe-trading-agent/blob/HEAD/agent/src/skills/pine-script/SKILL.md"
-			}
-		],
-		"B4": [
-			{
-				"sha": "0126fc334bd63505eaa5b91e6937e877b710566c",
-				"name": "third-party-scripts",
-				"description": "Audit and optimize third-party scripts — analytics, tag managers, chat widgets, embeds — with the right loading strategy, performance budget, facades, and CSP/consent controls. Use when adding a scrip",
-				"summary": "Audit and optimize third-party scripts by assigning loading strategies, facades for heavy embeds, performance budgets, and CSP/SRI and consent controls.",
-				"task": "optimize third-party scripts",
-				"confidence": "medium",
-				"repo": "JayKim88/claude-ai-engineering",
-				"owners": 1,
-				"secondary": "G1",
-				"url": "https://github.com/JayKim88/claude-ai-engineering/blob/HEAD/plugins/frontend-toolkit/skills/third-party-scripts/SKILL.md"
-			}
-		],
-		"C2": [
-			{
-				"sha": "00a4ce67b2c8dbbdeaa77ed5cdd8320659ec9ff5",
-				"name": "test",
-				"description": "Build or improve a UI testing strategy covering visual regression, interaction testing, and accessibility assertions. Use when the user asks to add tests, set up testing, fix flaky tests, improve test",
-				"summary": "Build or improve a UI testing strategy covering visual regression, interaction and accessibility assertions by following a canonical SKILL.md.",
-				"task": "test ui testing strategy",
-				"confidence": "medium",
-				"repo": "aladicf/better-web-ui",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/aladicf/better-web-ui/blob/HEAD/.opencode/skills/test/SKILL.md"
-			}
-		],
-		"F3": [
-			{
-				"sha": "0183164c713c3579ae79c374c4f3c43f9e08e28f",
-				"name": "deploy",
-				"description": "Ship code to target environment. Use after code is merged to deploy to staging or production. Handles build, artifact creation, and deployment orchestration.",
-				"summary": "Ship code to staging or production: run pre-deployment checks, build artifacts, tag the release, deploy to the target platform, verify health, and roll back on failure.",
-				"task": "deploy application to environment",
-				"confidence": "high",
-				"repo": "diegosouzapw/awesome-omni-skill",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/diegosouzapw/awesome-omni-skill/blob/HEAD/skills/devops/deploy-sofer/SKILL.md"
-			}
-		],
-		"J3": [
-			{
-				"sha": "00c257284da895d0a1c5824d128c660f530b44b6",
-				"name": "dream-eval",
-				"description": "Agent-agnostic faithfulness evaluation for agent memory — scoring, deterministic gates, and metrics. Works with any memory backend (Postgres, LanceDB, knowledge graphs).",
-				"summary": "Evaluate agent memory faithfulness by scoring proposed items against labels, running secret-leak and hash determinism gates, and listing eval runs.",
-				"task": "review agent memory faithfulness",
-				"confidence": "medium",
-				"repo": "OnlineChefGroep/dreaming-sdk",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/OnlineChefGroep/dreaming-sdk/blob/HEAD/dream-eval/.claude-plugin/SKILL.md"
-			},
-			{
-				"sha": "015056d5ae368c6481274d9afda28c7b2a679684",
-				"name": "quantum-rl-dynamic-portfolio",
-				"description": "Quantum Reinforcement Learning (QRL) for dynamic portfolio optimization using Variational Quantum Circuits (VQC). Provides quantum analogues of Deep Deterministic Policy Gradient (DDPG) and Deep Q-Net",
-				"summary": "Guide the agent in designing and implementing quantum reinforcement learning (QDDPG/QDQN with variational quantum circuits) for dynamic portfolio optimization and benchmarking against classical baselines.",
-				"task": "implement quantum rl portfolio agent",
-				"confidence": "medium",
-				"repo": "hiyenwong/ai_collection",
-				"owners": 1,
-				"secondary": "K5",
-				"url": "https://github.com/hiyenwong/ai_collection/blob/HEAD/collection/skills/other/quantum-rl-dynamic-portfolio/SKILL.md"
-			},
-			{
-				"sha": "01aecb8276e8d689c7a20ab7ca7365e12eeb9f94",
-				"name": "medcore-ai-route-audit",
-				"description": "Add the canonical AI_<FEATURE>_INFERENCE audit row + (where applicable) sanitizeUserInput prompt-injection guard to a new or existing AI route under apps/api/src/routes/ai-*.ts. Use when adding a new ",
-				"summary": "Add an AI_<FEATURE>_INFERENCE audit row and prompt-injection sanitisation to AI routes so inference is observable without PHI leakage, with paired tests.",
-				"task": "implement ai inference audit",
-				"confidence": "medium",
-				"repo": "Globussoft-Technologies/medcore",
-				"owners": 1,
-				"secondary": "G1",
-				"url": "https://github.com/Globussoft-Technologies/medcore/blob/HEAD/.claude/skills/medcore-ai-route-audit/SKILL.md"
-			}
-		],
-		"K3": [
-			{
-				"sha": "01515b742fcfe132c3ba91e33bb9f1180d1ef74d",
-				"name": "geobase-worker-srai-embeddings",
-				"description": "Create and validate SRAI embeddings worker jobs (createSraiEmbeddings): pipeline payload, model registry, job polling. Triggers on SRAI, satellite imagery embeddings, remote sensing embeddings, create",
-				"summary": "Create and validate SRAI embedding worker jobs by checking capacity, model registry, payload and table collisions, then submit and poll the createSraiEmbeddings worker.",
-				"task": "implement srai embeddings job",
-				"confidence": "medium",
-				"repo": "decision-labs/geobase-skills",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/decision-labs/geobase-skills/blob/HEAD/skills/geobase-worker-srai-embeddings/SKILL.md"
-			}
-		],
-		"M4": [
-			{
-				"sha": "00bdd5c21e289da47d2fff6dcde33aede76b4f5c",
-				"name": "teach-from-plan",
-				"description": "Convert a project plan into a cohesive lesson plan that actually teaches. Produces tutorial-style modules with narrative walkthroughs, worked examples, and reasoning pauses — not reference docs or che",
-				"summary": "Convert a project plan into a tutorial-style lesson plan with narrative walkthroughs, exercises and checkpoints, calibrated by the learner's self-rated experience.",
-				"task": "generate lesson plan",
-				"confidence": "high",
-				"repo": "EquilOne/dotfiles",
-				"owners": 1,
-				"secondary": "H3",
-				"url": "https://github.com/EquilOne/dotfiles/blob/HEAD/dot_config/opencode/skills/teach-from-plan/SKILL.md"
 			}
 		],
 		"F1": [
@@ -1801,118 +1373,216 @@
 				"url": "https://github.com/apply-the/canon/blob/HEAD/.agents/skills/canon-inspect-artifacts/SKILL.md"
 			}
 		],
-		"F4": [
+		"H3": [
 			{
-				"sha": "008d4354102286ba12860900e29097337b8b1bcd",
-				"name": "cost-optimization",
-				"description": "Identify and reduce cloud infrastructure costs — right-sizing, reserved capacity, waste detection, tagging for cost attribution.",
-				"summary": "Identify and reduce cloud infrastructure costs via right-sizing, spot and reserved capacity, waste detection, cost tagging and budget alerts.",
-				"task": "optimize cloud infrastructure cost",
+				"sha": "00bd09312c6925759b0cba8e350216cac5c59fca",
+				"name": "vertical-slice-planning",
+				"description": "Use when decomposing a feature into independently deliverable implementation units. Each slice should be shippable end-to-end and independently verifiable.",
+				"summary": "Decompose a feature into independently deliverable vertical slices with dependencies, sequencing, and acceptance criteria, using a fixed markdown output template.",
+				"task": "plan feature slices",
 				"confidence": "high",
-				"repo": "sawrus/agent-guides",
+				"repo": "hrefel/skills",
 				"owners": 1,
 				"secondary": null,
-				"url": "https://github.com/sawrus/agent-guides/blob/HEAD/areas/devops/infrastructure/skills/cost-optimization/SKILL.md"
+				"url": "https://github.com/hrefel/skills/blob/HEAD/skills/feature-development/vertical-slice-planning/SKILL.md"
 			},
 			{
-				"sha": "007f415feb047e702136261a592b0f22d0812461",
+				"sha": "012b25fb45d42e8476127f2c1ea9c551a764053c",
+				"name": "plan",
+				"description": "Fetches a Jira ticket, detects its type, and generates a type-aware implementation plan with Kanban/DAG vertical slices. Presents the plan for approval before writing it back to Jira as a comment. Pro",
+				"summary": "Fetch a Jira ticket, detect its type, generate a type-aware implementation plan with Kanban vertical slices, and post it to Jira after approval.",
+				"task": "generate implementation plan",
+				"confidence": "high",
+				"repo": "FranciscoJRSantos/personal-agents",
+				"owners": 1,
+				"secondary": "E3",
+				"url": "https://github.com/FranciscoJRSantos/personal-agents/blob/HEAD/skills/plan/SKILL.md"
+			},
+			{
+				"sha": "00bac1109e384eba09dfbd165ea8574c8c46c7c2",
 				"name": null,
 				"description": null,
-				"summary": "Guide Active Directory administration: design OUs, groups, GPO, replication, DNS, trusts and Kerberos security with opinionated, production-grade recommendations.",
-				"task": "guide active directory administration",
+				"summary": "Guide an agent through the full lifecycle of creating a new Volon plugin: ideation, requirements, spec, plan, tasks, and scaffold, producing artifacts.",
+				"task": "plan new plugin lifecycle",
 				"confidence": "medium",
-				"repo": "euwebertdefreitas/ai-skills-for-claude-code",
+				"repo": "diegosouzapw/awesome-omni-skill",
+				"owners": 1,
+				"secondary": "A2",
+				"url": "https://github.com/diegosouzapw/awesome-omni-skill/blob/HEAD/skills/tools/workflow-new-plugin/SKILL.md"
+			},
+			{
+				"sha": "010da45a7521ad2029c59ceeffe35002467425ac",
+				"name": "one-pager",
+				"description": "Draft a strategy one-pager — the bet, who it's for, why now, smallest wedge, success criteria, and what we won't do. For exploring a new product, initiative, or direction before writing a PRD. Use whe",
+				"summary": "Draft a one-page strategy document covering the bet, target users, why now, smallest wedge, kill criteria and deprioritizations before writing a PRD.",
+				"task": "write strategy one-pager",
+				"confidence": "medium",
+				"repo": "21428122/herogowista",
 				"owners": 1,
 				"secondary": null,
-				"url": "https://github.com/euwebertdefreitas/ai-skills-for-claude-code/blob/HEAD/skills/especialista-em-active-directory/SKILL.md"
+				"url": "https://github.com/21428122/herogowista/blob/HEAD/.claude/skills/one-pager/SKILL.md"
 			}
 		],
-		"G3": [
+		"L5": [
 			{
-				"sha": "00eaed9a7b89dcb7ee5b73e90883ef5e4ef55dd5",
-				"name": "digitaler-zwilling-und-simulation",
-				"description": "Wenn es um Digitaler Zwilling und Simulation in robotik-recht geht: prüft Frist, Form, Zuständigkeit, Rechtsweg und Sofortmaßnahmen; liefert eine Fristen- und Risikoampel mit Sofortschritten.",
-				"summary": "Guides legal assessment of digital twins and simulation in robotics: role matrix, traffic-light risk rating, evidentiary value for conformity and liability, and next steps.",
-				"task": "analyze digital twin simulation",
+				"sha": "00d385de54c8fadf33064ecb730c50854ace57e2",
+				"name": "comfyui",
+				"description": "ComfyUI node-based Stable Diffusion interface. GPU-accelerated image\ngeneration with custom node support and CivitAI model downloads.\nUse 'ujust comfyui' for configuration, lifecycle management, and\nm",
+				"summary": "Operate a containerized ComfyUI Stable Diffusion service via ujust commands: configure directories and port, manage lifecycle, download CivitAI models, and install custom nodes.",
+				"task": "manage comfyui service",
 				"confidence": "medium",
-				"repo": "Klotzkette/claude-fuer-deutsches-recht",
+				"repo": "majiayu000/claude-skill-registry-data",
 				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/Klotzkette/claude-fuer-deutsches-recht/blob/HEAD/robotik-recht/skills/digitaler-zwilling-und-simulation/SKILL.md"
+				"secondary": "F4",
+				"url": "https://github.com/majiayu000/claude-skill-registry-data/blob/HEAD/ai-ml/comfyui/SKILL.md"
 			}
 		],
-		"M2": [
+		"A4": [
 			{
-				"sha": "00b6eb3515102a43b225361bc82501cb83eb83fe",
-				"name": "instagram-specialist",
-				"description": "Instagram-specific growth, content planning, Reels and Stories strategy, and Instagram Shopping setup. Use when asked to grow an Instagram account, plan a Reels content strategy, set up Instagram Shop",
-				"summary": "Guide Instagram account growth, Reels and Stories content strategy, Shopping setup, hashtag and influencer planning, and profile audits with platform-specific format specs.",
-				"task": "plan instagram strategy",
-				"confidence": "high",
-				"repo": "daryllundy/claude-skills-library",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/daryllundy/claude-skills-library/blob/HEAD/.claude/skills/instagram-specialist/SKILL.md"
-			},
-			{
-				"sha": "010b1344f85a55f8eb5decd1af8a79d3b3604217",
-				"name": "tacigent-stage-marketing",
-				"description": "Tacigent Stage 6: Marketing. build-aligned launch system을 수립한다. 완료 시 반드시 tacigent-stage-pitch를 invoke한다.",
-				"summary": "Establish a build-aligned go-to-market launch system for a product: ICP, message ladder, launch cells, channel matrix, experiments and success metrics, then hand off to the pitch stage.",
-				"task": "plan launch marketing strategy",
-				"confidence": "high",
-				"repo": "Me1e/ralphthon",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/Me1e/ralphthon/blob/HEAD/.agent/skills/tacigent-stage-marketing/SKILL.md"
-			},
-			{
-				"sha": "018938c7208c6fa1cf251fa39939822777a3bd96",
-				"name": "cold-email",
-				"description": "Write B2B cold emails and follow-up sequences that earn replies. Use when creating outbound prospecting emails, SDR outreach, personalized opening lines, subject lines, CTAs, and multi-touch follow-up",
-				"summary": "Write B2B cold outreach emails and multi-touch follow-up sequences with personalized openers, subject lines and single low-friction CTAs that earn replies.",
-				"task": "write cold email",
-				"confidence": "high",
-				"repo": "Number-Pii/organisation",
-				"owners": 1,
-				"secondary": null,
-				"url": "https://github.com/Number-Pii/organisation/blob/HEAD/Teams/skills/cold-email/SKILL.md"
-			},
-			{
-				"sha": "01180bae752985f65879632f95aa985ea1a42f33",
-				"name": "creative-seller-financing",
-				"description": "Structures non-traditional acquisition financing using seller participation (carryback notes, master leases, earnouts, JV contributions) and analyzes loan assumption vs. new financing decisions. Quant",
-				"summary": "Structure non-traditional acquisition financing with seller participation (carryback notes, master leases, earnouts, JV) and compare loan assumption against new financing, with tax and negotiation analysis.",
-				"task": "design seller financing structure",
+				"sha": "00ad61af4811335794c4e0d413409f3f96f2214f",
+				"name": "projecoes-read-models",
+				"description": "Use para criar projeções como 9BOX, dashboards e visões de leitura otimizadas para decisão.",
+				"summary": "Create read-side projections such as 9BOX tables and dashboards from events, deriving banded scores and quadrants and testing full reconstruction from simulated events.",
+				"task": "implement read model projection",
 				"confidence": "medium",
-				"repo": "chibus0368-pixel/om-analyzer",
+				"repo": "VictorSmaniotto/ssdocs",
 				"owners": 2,
 				"secondary": null,
-				"url": "https://github.com/chibus0368-pixel/om-analyzer/blob/HEAD/skills/creative-seller-financing/SKILL.md"
+				"url": "https://github.com/VictorSmaniotto/ssdocs/blob/HEAD/.agent/skills/projecoes-readmodels/SKILL.md"
 			},
 			{
-				"sha": "0069cb965f50c0238e6d9742af544f26471e5817",
-				"name": "strategic-canvas",
-				"description": "Blue Ocean strategic canvas — extract competing factors, build value curves, identify eliminate/reduce/raise/create moves",
-				"summary": "Guide an agent through Blue Ocean strategic canvas analysis: extract competing factors, score competitors, build value curves, and apply eliminate/reduce/raise/create moves with user validation.",
-				"task": "analyze strategic canvas",
-				"confidence": "medium",
-				"repo": "GeorgeQLe/agentic-skills",
+				"sha": "006d289cde24f16919482e198b1a25b4896bf8d7",
+				"name": "oc-dakboard",
+				"description": "Manage DAKboard screens, devices, and push custom display data.",
+				"summary": "Generic guidance for managing DAKboard screens and devices and pushing display data, with a generic Python ETL template, config, error handling and best practices.",
+				"task": "implement dakboard integration",
+				"confidence": "low",
+				"repo": "luokai0/ai-agent-skills-by-luo-kai",
 				"owners": 1,
 				"secondary": null,
-				"url": "https://github.com/GeorgeQLe/agentic-skills/blob/HEAD/packs/business-research/claude/positioning/frameworks/strategic-canvas/archive/v0.12/SKILL.md"
+				"url": "https://github.com/luokai0/ai-agent-skills-by-luo-kai/blob/HEAD/ai-agent-skills/17-emerging-tech%20(by%20Luo%20Kai)/oc-dakboard/SKILL.md"
+			}
+		],
+		"A6": [
+			{
+				"sha": "004ad8e6c41e8ef0f5de73a6a0ab186b214bc730",
+				"name": "pine-script",
+				"description": "Convert Python backtest strategies to TradingView Pine Script v6, or generate Pine Script from natural language descriptions.",
+				"summary": "Convert a Python backtest signal engine into a TradingView Pine Script v6 strategy, or generate Pine Script from a natural-language description, and save it as an artifact.",
+				"task": "convert python strategy to pine script",
+				"confidence": "high",
+				"repo": "JacobHsu/vibe-trading-agent",
+				"owners": 3,
+				"secondary": "A5",
+				"url": "https://github.com/JacobHsu/vibe-trading-agent/blob/HEAD/agent/src/skills/pine-script/SKILL.md"
+			}
+		],
+		"B4": [
+			{
+				"sha": "0126fc334bd63505eaa5b91e6937e877b710566c",
+				"name": "third-party-scripts",
+				"description": "Audit and optimize third-party scripts — analytics, tag managers, chat widgets, embeds — with the right loading strategy, performance budget, facades, and CSP/consent controls. Use when adding a scrip",
+				"summary": "Audit and optimize third-party scripts by assigning loading strategies, facades for heavy embeds, performance budgets, and CSP/SRI and consent controls.",
+				"task": "optimize third-party scripts",
+				"confidence": "medium",
+				"repo": "JayKim88/claude-ai-engineering",
+				"owners": 1,
+				"secondary": "G1",
+				"url": "https://github.com/JayKim88/claude-ai-engineering/blob/HEAD/plugins/frontend-toolkit/skills/third-party-scripts/SKILL.md"
+			}
+		],
+		"C2": [
+			{
+				"sha": "00a4ce67b2c8dbbdeaa77ed5cdd8320659ec9ff5",
+				"name": "test",
+				"description": "Build or improve a UI testing strategy covering visual regression, interaction testing, and accessibility assertions. Use when the user asks to add tests, set up testing, fix flaky tests, improve test",
+				"summary": "Build or improve a UI testing strategy covering visual regression, interaction and accessibility assertions by following a canonical SKILL.md.",
+				"task": "test ui testing strategy",
+				"confidence": "medium",
+				"repo": "aladicf/better-web-ui",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/aladicf/better-web-ui/blob/HEAD/.opencode/skills/test/SKILL.md"
+			}
+		],
+		"F3": [
+			{
+				"sha": "0183164c713c3579ae79c374c4f3c43f9e08e28f",
+				"name": "deploy",
+				"description": "Ship code to target environment. Use after code is merged to deploy to staging or production. Handles build, artifact creation, and deployment orchestration.",
+				"summary": "Ship code to staging or production: run pre-deployment checks, build artifacts, tag the release, deploy to the target platform, verify health, and roll back on failure.",
+				"task": "deploy application to environment",
+				"confidence": "high",
+				"repo": "diegosouzapw/awesome-omni-skill",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/diegosouzapw/awesome-omni-skill/blob/HEAD/skills/devops/deploy-sofer/SKILL.md"
+			}
+		],
+		"J3": [
+			{
+				"sha": "00c257284da895d0a1c5824d128c660f530b44b6",
+				"name": "dream-eval",
+				"description": "Agent-agnostic faithfulness evaluation for agent memory — scoring, deterministic gates, and metrics. Works with any memory backend (Postgres, LanceDB, knowledge graphs).",
+				"summary": "Evaluate agent memory faithfulness by scoring proposed items against labels, running secret-leak and hash determinism gates, and listing eval runs.",
+				"task": "review agent memory faithfulness",
+				"confidence": "medium",
+				"repo": "OnlineChefGroep/dreaming-sdk",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/OnlineChefGroep/dreaming-sdk/blob/HEAD/dream-eval/.claude-plugin/SKILL.md"
 			},
 			{
-				"sha": "0074a24148474227718c3208db9b352efb10cf2a",
-				"name": "directory-submissions",
-				"description": "Dizin başvuruları stratejisi. Product Hunt, G2, Capterra, AI dizinleri, startup dizinleri.",
-				"summary": "Guide submitting a SaaS product to directories like Product Hunt, G2, Capterra and AI directories, with timing, positioning per directory type, and submission tracking.",
-				"task": "plan directory submissions",
+				"sha": "015056d5ae368c6481274d9afda28c7b2a679684",
+				"name": "quantum-rl-dynamic-portfolio",
+				"description": "Quantum Reinforcement Learning (QRL) for dynamic portfolio optimization using Variational Quantum Circuits (VQC). Provides quantum analogues of Deep Deterministic Policy Gradient (DDPG) and Deep Q-Net",
+				"summary": "Guide the agent in designing and implementing quantum reinforcement learning (QDDPG/QDQN with variational quantum circuits) for dynamic portfolio optimization and benchmarking against classical baselines.",
+				"task": "implement quantum rl portfolio agent",
 				"confidence": "medium",
-				"repo": "kocakburhan/PersonalAutonomy",
+				"repo": "hiyenwong/ai_collection",
+				"owners": 1,
+				"secondary": "K5",
+				"url": "https://github.com/hiyenwong/ai_collection/blob/HEAD/collection/skills/other/quantum-rl-dynamic-portfolio/SKILL.md"
+			},
+			{
+				"sha": "01aecb8276e8d689c7a20ab7ca7365e12eeb9f94",
+				"name": "medcore-ai-route-audit",
+				"description": "Add the canonical AI_<FEATURE>_INFERENCE audit row + (where applicable) sanitizeUserInput prompt-injection guard to a new or existing AI route under apps/api/src/routes/ai-*.ts. Use when adding a new ",
+				"summary": "Add an AI_<FEATURE>_INFERENCE audit row and prompt-injection sanitisation to AI routes so inference is observable without PHI leakage, with paired tests.",
+				"task": "implement ai inference audit",
+				"confidence": "medium",
+				"repo": "Globussoft-Technologies/medcore",
+				"owners": 1,
+				"secondary": "G1",
+				"url": "https://github.com/Globussoft-Technologies/medcore/blob/HEAD/.claude/skills/medcore-ai-route-audit/SKILL.md"
+			}
+		],
+		"K3": [
+			{
+				"sha": "01515b742fcfe132c3ba91e33bb9f1180d1ef74d",
+				"name": "geobase-worker-srai-embeddings",
+				"description": "Create and validate SRAI embeddings worker jobs (createSraiEmbeddings): pipeline payload, model registry, job polling. Triggers on SRAI, satellite imagery embeddings, remote sensing embeddings, create",
+				"summary": "Create and validate SRAI embedding worker jobs by checking capacity, model registry, payload and table collisions, then submit and poll the createSraiEmbeddings worker.",
+				"task": "implement srai embeddings job",
+				"confidence": "medium",
+				"repo": "decision-labs/geobase-skills",
 				"owners": 1,
 				"secondary": null,
-				"url": "https://github.com/kocakburhan/PersonalAutonomy/blob/HEAD/marketing-agent/skills/directory-submissions/SKILL.md"
+				"url": "https://github.com/decision-labs/geobase-skills/blob/HEAD/skills/geobase-worker-srai-embeddings/SKILL.md"
+			}
+		],
+		"M4": [
+			{
+				"sha": "00bdd5c21e289da47d2fff6dcde33aede76b4f5c",
+				"name": "teach-from-plan",
+				"description": "Convert a project plan into a cohesive lesson plan that actually teaches. Produces tutorial-style modules with narrative walkthroughs, worked examples, and reasoning pauses — not reference docs or che",
+				"summary": "Convert a project plan into a tutorial-style lesson plan with narrative walkthroughs, exercises and checkpoints, calibrated by the learner's self-rated experience.",
+				"task": "generate lesson plan",
+				"confidence": "high",
+				"repo": "EquilOne/dotfiles",
+				"owners": 1,
+				"secondary": "H3",
+				"url": "https://github.com/EquilOne/dotfiles/blob/HEAD/dot_config/opencode/skills/teach-from-plan/SKILL.md"
 			}
 		],
 		"A1": [
@@ -2163,6 +1833,336 @@
 				"owners": 1,
 				"secondary": null,
 				"url": "https://github.com/ujjwalsittu/master-claude/blob/HEAD/plugins/master-claude/skills/indian-finance/SKILL.md"
+			}
+		],
+		"E2": [
+			{
+				"sha": "01150e9839d0fdfb2a5d2c8494f1e5bb6221c566",
+				"name": "pr",
+				"description": "Create or update a GitHub pull request with a diff-driven description. Use when user asks to create a PR, open a pull request, or mentions \"/pr\".",
+				"summary": "Create or update a GitHub pull request against origin/main using the full diff to write title and description, then push the branch.",
+				"task": "write pull request",
+				"confidence": "high",
+				"repo": "chcardoz/manimax",
+				"owners": 2,
+				"secondary": null,
+				"url": "https://github.com/chcardoz/manimax/blob/HEAD/.agents/skills/pr/SKILL.md"
+			},
+			{
+				"sha": "0050809db4602fb1e8b5c961bcaf5543e9a6fe73",
+				"name": "worktree",
+				"description": "Create isolated git worktree for parallel development in monorepos.",
+				"summary": "Create an isolated git worktree with a branch prefix and kebab-case slug for parallel feature development, then install dependencies based on lockfiles.",
+				"task": "configure git worktree",
+				"confidence": "high",
+				"repo": "mantrandev/mydotbot",
+				"owners": 1,
+				"secondary": "F1",
+				"url": "https://github.com/mantrandev/mydotbot/blob/HEAD/ai/web/worktree/SKILL.md"
+			},
+			{
+				"sha": "006bc2290cedf0d7d5743fbb65d00b3e16d1cbc9",
+				"name": "pr_create",
+				"description": "Prepares and submits a pull request for feature or bugfix work.",
+				"summary": "Guides the agent through preparing a feature or bugfix pull request: syncing git, updating the changelog, filling the PR template, getting user approval, then running gh pr create.",
+				"task": "write pull request",
+				"confidence": "high",
+				"repo": "vig-os/commit-action",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/vig-os/commit-action/blob/HEAD/.claude/skills/pr_create/SKILL.md"
+			}
+		],
+		"J1": [
+			{
+				"sha": "00ce511095445b22d3328f515164102e610dcd84",
+				"name": "alive:build-extensions",
+				"description": "Create new skills, rules, and hooks for your world. Checks plugin compatibility, writes to the human's space (not plugin cache), validates against the system, and suggests when repeated work should be",
+				"summary": "Guide the agent to create new custom skills, rules, or hooks in the user's world space, check compatibility, add symlinks, validate, and hand off marketplace packaging.",
+				"task": "build custom extensions",
+				"confidence": "high",
+				"repo": "alivecontext/alive",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/alivecontext/alive/blob/HEAD/plugins/alive/skills/build-extensions/SKILL.md"
+			},
+			{
+				"sha": "00ee3c93441872a3d49429abd93dac62ac858f19",
+				"name": "prompt-optimizer",
+				"description": "Analyze raw prompts, identify intent and gaps, match ECC components (skills/commands/agents/hooks), and output a ready-to-paste optimized prompt. Advisory role only — never executes the task itself. T",
+				"summary": "Analyze a draft prompt, diagnose gaps, map it to ECC components, and output an optimized ready-to-paste prompt without executing the task.",
+				"task": "optimize prompt",
+				"confidence": "high",
+				"repo": "RUSHYOP/imperium-cli",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/RUSHYOP/imperium-cli/blob/HEAD/content/skills/prompt-optimizer/SKILL.md"
+			},
+			{
+				"sha": "01a36dac402d9c6599f3370035116a3eeae38f2a",
+				"name": "skill-cleaner",
+				"description": "Audit agent skills — token cost, duplicates, outdated plugin versions, unused skills, and overly long descriptions. Use when trimming skill prompt budget, finding duplicate or unused skills, auditing ",
+				"summary": "Audit installed agent skills for token cost, duplicates, outdated plugin versions and unused skills, producing read-only removal suggestions via an analyzer script.",
+				"task": "review installed skills",
+				"confidence": "high",
+				"repo": "zereight/skill",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/zereight/skill/blob/HEAD/.agents/skills/skill-cleaner/SKILL.md"
+			},
+			{
+				"sha": "00167c76082345110f8c1ef4ef22a32296b23803",
+				"name": "llm-wiki-schema-evolve",
+				"description": "Refine the operating instructions and templates for an existing multi-domain LLM-maintained markdown wiki. Use when repeated issues show that `AGENTS.md`, page templates, domain taxonomy, trust rules,",
+				"summary": "Refine AGENTS.md, page templates, domain taxonomy and trust rules of an existing LLM-maintained markdown wiki so recurring quality issues are fixed persistently.",
+				"task": "optimize wiki schema",
+				"confidence": "medium",
+				"repo": "josperrod9/llm-knowledge-base",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/josperrod9/llm-knowledge-base/blob/HEAD/skills/llm-wiki-schema-evolve/SKILL.md"
+			},
+			{
+				"sha": "00c48ef338c689250a3fa431dd411ad754cbb119",
+				"name": "skill-iterate",
+				"description": "Evaluate, benchmark, and iteratively improve an existing Claude Code skill using Anthropic's skill-creator tooling. Use when a skill draft already exists and the user wants to measure trigger accuracy",
+				"summary": "Wrapper that directs Codex to read the shared skill-iterate source and follow it to evaluate, benchmark and improve an existing skill.",
+				"task": "guide skill iteration workflow",
+				"confidence": "medium",
+				"repo": "dokipen/claude-cadence",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/dokipen/claude-cadence/blob/HEAD/codex/skills/skill-iterate/SKILL.md"
+			}
+		],
+		"Z2": [
+			{
+				"sha": "001def3fda41bf543f7a024b6a1c4baca5c7889f",
+				"name": null,
+				"description": null,
+				"summary": "Test fixture skill with no YAML frontmatter; it gives the agent no substantive procedure to follow.",
+				"task": "other test fixture",
+				"confidence": "high",
+				"repo": "modbender/skill-library-mcp",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/modbender/skill-library-mcp/blob/HEAD/test/fixtures/no-frontmatter/SKILL.md"
+			},
+			{
+				"sha": "00b8baf3f28e0ec58a0c7bcb2eed6ff236bcb409",
+				"name": "arabic-pnpm",
+				"description": "Guide for Arabic Pnpm",
+				"summary": "Placeholder template for an Arabic pnpm guide skill; sections contain unfilled instructions and sample text, with no real pnpm content.",
+				"task": "other arabic pnpm guide",
+				"confidence": "high",
+				"repo": "salmandev/arabic-skills-library",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/salmandev/arabic-skills-library/blob/HEAD/skills/developer/arabic-pnpm/SKILL.md"
+			},
+			{
+				"sha": "019b22369a39a7d694ce2c55dd2fb145a485ae9f",
+				"name": "conatus",
+				"description": "The philosophical layer for AI agents.",
+				"summary": "Install the conatus philosophical layer for AI agents via a package manager command.",
+				"task": "configure agent philosophy layer",
+				"confidence": "medium",
+				"repo": "Demerzels-lab/elsamultiskillagent",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/Demerzels-lab/elsamultiskillagent/blob/HEAD/public/skills/00xmorty/conatus/SKILL.md"
+			}
+		],
+		"K1": [
+			{
+				"sha": "018396d626bc921e8673270d602579b59a5062d4",
+				"name": "add-legal-document",
+				"description": "Add a new Vietnamese legal document (Luật / Bộ luật / Nghị định / Quyết định / Thông tư / Công văn / Hiệp định / Pháp lệnh) to the legal KG, wiring it end-to-end through the offline pipeline (B1→B6) i",
+				"summary": "Guide the agent through a multi-phase pipeline to register a new Vietnamese legal document in YAML registries and load it into the Neo4j knowledge graph.",
+				"task": "integrate legal document into graph",
+				"confidence": "medium",
+				"repo": "Hoang-it/legal-graph-kb",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/Hoang-it/legal-graph-kb/blob/HEAD/.claude/skills/add-legal-document/SKILL.md"
+			}
+		],
+		"G3": [
+			{
+				"sha": "00eaed9a7b89dcb7ee5b73e90883ef5e4ef55dd5",
+				"name": "digitaler-zwilling-und-simulation",
+				"description": "Wenn es um Digitaler Zwilling und Simulation in robotik-recht geht: prüft Frist, Form, Zuständigkeit, Rechtsweg und Sofortmaßnahmen; liefert eine Fristen- und Risikoampel mit Sofortschritten.",
+				"summary": "Guides legal assessment of digital twins and simulation in robotics: role matrix, traffic-light risk rating, evidentiary value for conformity and liability, and next steps.",
+				"task": "analyze digital twin simulation",
+				"confidence": "medium",
+				"repo": "Klotzkette/claude-fuer-deutsches-recht",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/Klotzkette/claude-fuer-deutsches-recht/blob/HEAD/robotik-recht/skills/digitaler-zwilling-und-simulation/SKILL.md"
+			}
+		],
+		"M2": [
+			{
+				"sha": "00b6eb3515102a43b225361bc82501cb83eb83fe",
+				"name": "instagram-specialist",
+				"description": "Instagram-specific growth, content planning, Reels and Stories strategy, and Instagram Shopping setup. Use when asked to grow an Instagram account, plan a Reels content strategy, set up Instagram Shop",
+				"summary": "Guide Instagram account growth, Reels and Stories content strategy, Shopping setup, hashtag and influencer planning, and profile audits with platform-specific format specs.",
+				"task": "plan instagram strategy",
+				"confidence": "high",
+				"repo": "daryllundy/claude-skills-library",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/daryllundy/claude-skills-library/blob/HEAD/.claude/skills/instagram-specialist/SKILL.md"
+			},
+			{
+				"sha": "010b1344f85a55f8eb5decd1af8a79d3b3604217",
+				"name": "tacigent-stage-marketing",
+				"description": "Tacigent Stage 6: Marketing. build-aligned launch system을 수립한다. 완료 시 반드시 tacigent-stage-pitch를 invoke한다.",
+				"summary": "Establish a build-aligned go-to-market launch system for a product: ICP, message ladder, launch cells, channel matrix, experiments and success metrics, then hand off to the pitch stage.",
+				"task": "plan launch marketing strategy",
+				"confidence": "high",
+				"repo": "Me1e/ralphthon",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/Me1e/ralphthon/blob/HEAD/.agent/skills/tacigent-stage-marketing/SKILL.md"
+			},
+			{
+				"sha": "018938c7208c6fa1cf251fa39939822777a3bd96",
+				"name": "cold-email",
+				"description": "Write B2B cold emails and follow-up sequences that earn replies. Use when creating outbound prospecting emails, SDR outreach, personalized opening lines, subject lines, CTAs, and multi-touch follow-up",
+				"summary": "Write B2B cold outreach emails and multi-touch follow-up sequences with personalized openers, subject lines and single low-friction CTAs that earn replies.",
+				"task": "write cold email",
+				"confidence": "high",
+				"repo": "Number-Pii/organisation",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/Number-Pii/organisation/blob/HEAD/Teams/skills/cold-email/SKILL.md"
+			},
+			{
+				"sha": "01180bae752985f65879632f95aa985ea1a42f33",
+				"name": "creative-seller-financing",
+				"description": "Structures non-traditional acquisition financing using seller participation (carryback notes, master leases, earnouts, JV contributions) and analyzes loan assumption vs. new financing decisions. Quant",
+				"summary": "Structure non-traditional acquisition financing with seller participation (carryback notes, master leases, earnouts, JV) and compare loan assumption against new financing, with tax and negotiation analysis.",
+				"task": "design seller financing structure",
+				"confidence": "medium",
+				"repo": "chibus0368-pixel/om-analyzer",
+				"owners": 2,
+				"secondary": null,
+				"url": "https://github.com/chibus0368-pixel/om-analyzer/blob/HEAD/skills/creative-seller-financing/SKILL.md"
+			},
+			{
+				"sha": "0069cb965f50c0238e6d9742af544f26471e5817",
+				"name": "strategic-canvas",
+				"description": "Blue Ocean strategic canvas — extract competing factors, build value curves, identify eliminate/reduce/raise/create moves",
+				"summary": "Guide an agent through Blue Ocean strategic canvas analysis: extract competing factors, score competitors, build value curves, and apply eliminate/reduce/raise/create moves with user validation.",
+				"task": "analyze strategic canvas",
+				"confidence": "medium",
+				"repo": "GeorgeQLe/agentic-skills",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/GeorgeQLe/agentic-skills/blob/HEAD/packs/business-research/claude/positioning/frameworks/strategic-canvas/archive/v0.12/SKILL.md"
+			},
+			{
+				"sha": "0074a24148474227718c3208db9b352efb10cf2a",
+				"name": "directory-submissions",
+				"description": "Dizin başvuruları stratejisi. Product Hunt, G2, Capterra, AI dizinleri, startup dizinleri.",
+				"summary": "Guide submitting a SaaS product to directories like Product Hunt, G2, Capterra and AI directories, with timing, positioning per directory type, and submission tracking.",
+				"task": "plan directory submissions",
+				"confidence": "medium",
+				"repo": "kocakburhan/PersonalAutonomy",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/kocakburhan/PersonalAutonomy/blob/HEAD/marketing-agent/skills/directory-submissions/SKILL.md"
+			}
+		],
+		"B1": [
+			{
+				"sha": "00bb29b683b3c05f7c621f7bd38b11795ce9469d",
+				"name": "audit-impl",
+				"description": "Audit a completed implementation against its originating plan(s). Returns GO (merge approved) or NO GO (generates remediation file for retry). Final gate before merge in any implementation pipeline.",
+				"summary": "Audit a completed implementation diff against its plan files and return GO or NO GO, writing a remediation file on NO GO.",
+				"task": "review implementation diff",
+				"confidence": "high",
+				"repo": "TalonT-Org/AutoSkillit",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/TalonT-Org/AutoSkillit/blob/HEAD/src/autoskillit/skills_extended/audit-impl/SKILL.md"
+			},
+			{
+				"sha": "00e24fbe6ec2e697b2f509196e5596ddc886dd60",
+				"name": "github-copilot-pr-comments",
+				"description": "Fetch, triage, and track GitHub Copilot inline review comments on a pull request, including resolved / unresolved state and file-by-file grouping. Use when the user asks about \"copilot comments\", \"cop",
+				"summary": "Fetch and triage GitHub Copilot inline review comments on a pull request, grouping them by resolved, unresolved and outdated status with source excerpts.",
+				"task": "review copilot pr comments",
+				"confidence": "medium",
+				"repo": "AdaskoTheBeAsT/AdaskoTheBeAsT.Interop",
+				"owners": 1,
+				"secondary": "E2",
+				"url": "https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Interop/blob/HEAD/.factory/skills/github-copilot-pr-comments/SKILL.md"
+			},
+			{
+				"sha": "0165e296befa99d27f3ad7bea02d93521e48ba26",
+				"name": "pre-pr-judge",
+				"description": "Before opening a PR, vet the change against the original task by diffing against `origin/main` and flagging scope creep. Use in Codex or Gemini after deterministic pre-PR checks pass and before `gh pr",
+				"summary": "Vet the current change against the original task by diffing against origin/main and flagging scope creep before opening a PR, by delegating to shared instructions.",
+				"task": "review pull request diff",
+				"confidence": "medium",
+				"repo": "alexanderdfree/Fantasy_Football_ML_AWS",
+				"owners": 1,
+				"secondary": "E2",
+				"url": "https://github.com/alexanderdfree/Fantasy_Football_ML_AWS/blob/HEAD/.agents/skills/pre-pr-judge/SKILL.md"
+			}
+		],
+		"B2": [
+			{
+				"sha": "0099a5fdfd1b6474168668888c3a6d964dde22f0",
+				"name": "tech-debt-tracker",
+				"description": "Scan codebases for technical debt, score severity, track trends, and generate prioritized remediation plans. Use when users mention tech debt, code quality, refactoring priority, debt scoring, cleanup",
+				"summary": "Scan codebases for technical debt, score severity, track trends, and produce prioritized remediation plans and cleanup roadmaps.",
+				"task": "analyze technical debt",
+				"confidence": "medium",
+				"repo": "ibragimov-oasis/name-navigator",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/ibragimov-oasis/name-navigator/blob/HEAD/.claude/skills/skills-claude/claude-skills/engineering/tech-debt-tracker/SKILL.md"
+			},
+			{
+				"sha": "018801b50ae3d13a2696445550af98f4d1949177",
+				"name": "skill-gen-714",
+				"description": "Automated Agent Skill for API Payload Verification — Redis Pipeline Batcher. Ensures industry-best continuous operation.",
+				"summary": "Generic automated procedure to analyze code for Redis pipeline batcher configurations, propose refactoring, verify compilation and performance, and log status.",
+				"task": "review redis pipeline configuration",
+				"confidence": "low",
+				"repo": "abdulbasit742/anydesk",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/abdulbasit742/anydesk/blob/HEAD/.agents/skills/skill_gen_714/SKILL.md"
+			}
+		],
+		"I2": [
+			{
+				"sha": "001efd9efd8814190cbfd9651fd72bf3277ba2d2",
+				"name": "de",
+				"description": "Skill for the De area of qs-help-button. 43 symbols across 2 files.",
+				"summary": "Guides the agent when modifying German-locale help button code in the legacy qs-help-button variants, pointing to key symbols and execution flows for exploration.",
+				"task": "explain legacy code area",
+				"confidence": "high",
+				"repo": "ptarmiganlabs/help-button.qs",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/ptarmiganlabs/help-button.qs/blob/HEAD/.claude/skills/generated/de/SKILL.md"
+			},
+			{
+				"sha": "012ff9ff24240b2f1378f171be3a58858c75e8d6",
+				"name": "reflect",
+				"description": "Use after /evolve to capture learnings - especially tech stack lessons and what didn't work",
+				"summary": "Guide the developer through a structured retrospective on a project and save captured learnings, especially tech stack failures, to a reflect.md file.",
+				"task": "document project reflections",
+				"confidence": "medium",
+				"repo": "CinderZhang/driver-plugin",
+				"owners": 1,
+				"secondary": null,
+				"url": "https://github.com/CinderZhang/driver-plugin/blob/HEAD/skills/reflect/SKILL.md"
 			}
 		]
 	},
@@ -2485,12 +2485,12 @@
 			},
 			{
 				"from": "I3",
-				"to": "M4",
+				"to": "A5",
 				"n": 1
 			},
 			{
 				"from": "I3",
-				"to": "A5",
+				"to": "M4",
 				"n": 1
 			},
 			{

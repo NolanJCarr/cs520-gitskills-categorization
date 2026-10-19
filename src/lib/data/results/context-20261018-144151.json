@@ -2,7 +2,7 @@
 	"runId": "context-20261018-144151",
 	"task": "context",
 	"taxonomyId": "context-v1",
-	"generatedAt": "2026-10-19T18:34:14.977Z",
+	"generatedAt": "2026-10-19T18:58:15.935Z",
 	"labeled": 282184,
 	"errors": 16,
 	"codes": [
@@ -64,6 +64,56 @@
 		}
 	],
 	"examples": {
+		"U1": [
+			{
+				"repo": "steipete/agent-scripts",
+				"summary": "Personal shared agent instructions, skills, and helper scripts for one developer's local workspaces and machines.",
+				"confidence": "high",
+				"stars": 6403,
+				"files": 49,
+				"url": "https://github.com/steipete/agent-scripts"
+			},
+			{
+				"repo": "paulirish/dotfiles",
+				"summary": "Paul Irish's personal dotfiles repository with fish, bash, git configs, plus a few agent skills under agents/skills.",
+				"confidence": "high",
+				"stars": 4351,
+				"files": 8,
+				"url": "https://github.com/paulirish/dotfiles"
+			},
+			{
+				"repo": "huangruiteng/CS-Notes",
+				"summary": "Personal self-study notes repository (CS-Notes) covering CS, AI, and general topics, with a Codex/Trae agent skill folder for managing notes.",
+				"confidence": "high",
+				"stars": 3951,
+				"files": 36,
+				"url": "https://github.com/huangruiteng/CS-Notes"
+			},
+			{
+				"repo": "omerxx/dotfiles",
+				"summary": "Personal dotfiles repository synced across the owner's local and remote machines, with one OpenCode ship skill.",
+				"confidence": "high",
+				"stars": 3465,
+				"files": 1,
+				"url": "https://github.com/omerxx/dotfiles"
+			},
+			{
+				"repo": "thananon/9arm-skills",
+				"summary": "Personal collection of Claude Code agent skills for engineering and productivity, organized into buckets and installable via npx skills.",
+				"confidence": "high",
+				"stars": 2998,
+				"files": 6,
+				"url": "https://github.com/thananon/9arm-skills"
+			},
+			{
+				"repo": "mitsuhiko/agent-stuff",
+				"summary": "Armin's personal Pi Coding Agent package of reusable skills, extensions, prompt commands and themes used across his projects.",
+				"confidence": "high",
+				"stars": 2744,
+				"files": 11,
+				"url": "https://github.com/mitsuhiko/agent-stuff"
+			}
+		],
 		"P3": [
 			{
 				"repo": "fastapi/full-stack-fastapi-template",
@@ -114,104 +164,54 @@
 				"url": "https://github.com/brocoders/nestjs-boilerplate"
 			}
 		],
-		"P4": [
+		"P1": [
 			{
-				"repo": "microsoft/ai-agents-for-beginners",
-				"summary": "Microsoft's 18-lesson open course teaching beginners to build AI agents, with code samples, translations, and agent skills for developing the course.",
+				"repo": "react/react",
+				"summary": "The React JavaScript library for building web and native user interfaces, with internal compiler work and Claude skills for contributors.",
 				"confidence": "high",
-				"stars": 69434,
-				"files": 215,
-				"url": "https://github.com/microsoft/ai-agents-for-beginners"
-			},
-			{
-				"repo": "leonardomso/33-js-concepts",
-				"summary": "Educational repository of 33 JavaScript concept explanations; its agent skills support writing, fact-checking, testing and SEO for the concept documentation.",
-				"confidence": "high",
-				"stars": 66495,
-				"files": 11,
-				"url": "https://github.com/leonardomso/33-js-concepts"
-			},
-			{
-				"repo": "datawhalechina/hello-agents",
-				"summary": "Datawhale's Chinese tutorial 'Hello-Agents' teaching agent principles and practice, with community co-creation project folders containing financial agent skills.",
-				"confidence": "high",
-				"stars": 66431,
-				"files": 6,
-				"url": "https://github.com/datawhalechina/hello-agents"
-			},
-			{
-				"repo": "luongnv89/claude-howto",
-				"summary": "A visual, example-driven tutorial and guide teaching Claude Code features, with lessons, templates, and bundled example skills.",
-				"confidence": "high",
-				"stars": 39880,
-				"files": 27,
-				"url": "https://github.com/luongnv89/claude-howto"
-			},
-			{
-				"repo": "patchy631/ai-engineering-hub",
-				"summary": "Large collection of AI engineering tutorials and projects on LLMs, RAG and agents, with some bundled skill files for agents.",
-				"confidence": "high",
-				"stars": 36516,
-				"files": 10,
-				"url": "https://github.com/patchy631/ai-engineering-hub"
-			},
-			{
-				"repo": "walkinglabs/learn-harness-engineering",
-				"summary": "A project-based beginner course teaching how to build harnesses that make AI coding agents reliable, with one harness-creator skill.",
-				"confidence": "high",
-				"stars": 10561,
-				"files": 1,
-				"url": "https://github.com/walkinglabs/learn-harness-engineering"
-			}
-		],
-		"P2": [
-			{
-				"repo": "affaan-m/ECC",
-				"summary": "Agent harness performance optimization system bundling many skills, instincts, memory and security configs for Claude Code, Codex, Cursor and other coding agents.",
-				"confidence": "high",
-				"stars": 230097,
-				"files": 194,
-				"url": "https://github.com/affaan-m/ECC"
-			},
-			{
-				"repo": "addyosmani/agent-skills",
-				"summary": "Curated collection of production-grade engineering skills and slash-command workflows packaged for AI coding agents to install and use.",
-				"confidence": "high",
-				"stars": 79566,
+				"stars": 246506,
 				"files": 7,
-				"url": "https://github.com/addyosmani/agent-skills"
+				"url": "https://github.com/react/react"
 			},
 			{
-				"repo": "ComposioHQ/awesome-claude-skills",
-				"summary": "Curated awesome list distributing 1000+ Claude Skills and plugins, mostly Composio Rube MCP automation skills, for use across coding agents.",
+				"repo": "n8n-io/n8n",
+				"summary": "Fair-code workflow automation platform with AI capabilities; its skills guide developers contributing to and working inside the n8n codebase.",
 				"confidence": "high",
-				"stars": 67807,
-				"files": 262,
-				"url": "https://github.com/ComposioHQ/awesome-claude-skills"
+				"stars": 196579,
+				"files": 28,
+				"url": "https://github.com/n8n-io/n8n"
 			},
 			{
-				"repo": "sickn33/agentic-awesome-skills",
-				"summary": "Installable library of 1,900+ agentic SKILL.md skills and plugins for Claude Code, Cursor, Codex and other agents, with installer CLI and collections.",
+				"repo": "microsoft/vscode",
+				"summary": "Microsoft's Visual Studio Code open-source editor repository, with internal agent skills for developing and debugging VS Code itself.",
 				"confidence": "high",
-				"stars": 43345,
-				"files": 4357,
-				"url": "https://github.com/sickn33/agentic-awesome-skills"
+				"stars": 187621,
+				"files": 19,
+				"url": "https://github.com/microsoft/vscode"
 			},
 			{
-				"repo": "coreyhaines31/marketingskills",
-				"summary": "Collection of marketing agent skills (CRO, copywriting, SEO, ads, analytics) distributed for Claude Code, Codex, Cursor and other agents.",
+				"repo": "flutter/flutter",
+				"summary": "Flutter SDK monorepo for building cross-platform apps; includes framework, engine tooling, and internal skills for contributors maintaining the Flutter repo.",
 				"confidence": "high",
-				"stars": 39712,
-				"files": 16,
-				"url": "https://github.com/coreyhaines31/marketingskills"
+				"stars": 177909,
+				"files": 11,
+				"url": "https://github.com/flutter/flutter"
 			},
 			{
-				"repo": "wshobson/agents",
-				"summary": "Multi-harness plugin marketplace distributing 94 plugins with agents, skills, and commands for Claude Code, Codex, Cursor, Copilot and others.",
+				"repo": "langflow-ai/langflow",
+				"summary": "Langflow is an open-source platform for visually building, deploying and serving AI agents and workflows, with a Python backend and React frontend.",
 				"confidence": "high",
-				"stars": 37940,
-				"files": 141,
-				"url": "https://github.com/wshobson/agents"
+				"stars": 151918,
+				"files": 6,
+				"url": "https://github.com/langflow-ai/langflow"
+			},
+			{
+				"repo": "langgenius/dify",
+				"summary": "Production-ready open-source platform for building agentic LLM workflows, with its own frontend, backend, and e2e tests.",
+				"confidence": "high",
+				"stars": 148958,
+				"files": 5,
+				"url": "https://github.com/langgenius/dify"
 			}
 		],
 		"X1": [
@@ -264,6 +264,56 @@
 				"url": "https://github.com/Guvnoh/noris_stitches"
 			}
 		],
+		"P4": [
+			{
+				"repo": "microsoft/ai-agents-for-beginners",
+				"summary": "Microsoft's 18-lesson open course teaching beginners to build AI agents, with code samples, translations, and agent skills for developing the course.",
+				"confidence": "high",
+				"stars": 69434,
+				"files": 215,
+				"url": "https://github.com/microsoft/ai-agents-for-beginners"
+			},
+			{
+				"repo": "leonardomso/33-js-concepts",
+				"summary": "Educational repository of 33 JavaScript concept explanations; its agent skills support writing, fact-checking, testing and SEO for the concept documentation.",
+				"confidence": "high",
+				"stars": 66495,
+				"files": 11,
+				"url": "https://github.com/leonardomso/33-js-concepts"
+			},
+			{
+				"repo": "datawhalechina/hello-agents",
+				"summary": "Datawhale's Chinese tutorial 'Hello-Agents' teaching agent principles and practice, with community co-creation project folders containing financial agent skills.",
+				"confidence": "high",
+				"stars": 66431,
+				"files": 6,
+				"url": "https://github.com/datawhalechina/hello-agents"
+			},
+			{
+				"repo": "luongnv89/claude-howto",
+				"summary": "A visual, example-driven tutorial and guide teaching Claude Code features, with lessons, templates, and bundled example skills.",
+				"confidence": "high",
+				"stars": 39880,
+				"files": 27,
+				"url": "https://github.com/luongnv89/claude-howto"
+			},
+			{
+				"repo": "patchy631/ai-engineering-hub",
+				"summary": "Large collection of AI engineering tutorials and projects on LLMs, RAG and agents, with some bundled skill files for agents.",
+				"confidence": "high",
+				"stars": 36516,
+				"files": 10,
+				"url": "https://github.com/patchy631/ai-engineering-hub"
+			},
+			{
+				"repo": "walkinglabs/learn-harness-engineering",
+				"summary": "A project-based beginner course teaching how to build harnesses that make AI coding agents reliable, with one harness-creator skill.",
+				"confidence": "high",
+				"stars": 10561,
+				"files": 1,
+				"url": "https://github.com/walkinglabs/learn-harness-engineering"
+			}
+		],
 		"C1": [
 			{
 				"repo": "browser-use/browser-use",
@@ -314,104 +364,54 @@
 				"url": "https://github.com/pixijs/pixijs"
 			}
 		],
-		"U1": [
+		"P2": [
 			{
-				"repo": "steipete/agent-scripts",
-				"summary": "Personal shared agent instructions, skills, and helper scripts for one developer's local workspaces and machines.",
+				"repo": "affaan-m/ECC",
+				"summary": "Agent harness performance optimization system bundling many skills, instincts, memory and security configs for Claude Code, Codex, Cursor and other coding agents.",
 				"confidence": "high",
-				"stars": 6403,
-				"files": 49,
-				"url": "https://github.com/steipete/agent-scripts"
+				"stars": 230097,
+				"files": 194,
+				"url": "https://github.com/affaan-m/ECC"
 			},
 			{
-				"repo": "paulirish/dotfiles",
-				"summary": "Paul Irish's personal dotfiles repository with fish, bash, git configs, plus a few agent skills under agents/skills.",
+				"repo": "addyosmani/agent-skills",
+				"summary": "Curated collection of production-grade engineering skills and slash-command workflows packaged for AI coding agents to install and use.",
 				"confidence": "high",
-				"stars": 4351,
-				"files": 8,
-				"url": "https://github.com/paulirish/dotfiles"
-			},
-			{
-				"repo": "huangruiteng/CS-Notes",
-				"summary": "Personal self-study notes repository (CS-Notes) covering CS, AI, and general topics, with a Codex/Trae agent skill folder for managing notes.",
-				"confidence": "high",
-				"stars": 3951,
-				"files": 36,
-				"url": "https://github.com/huangruiteng/CS-Notes"
-			},
-			{
-				"repo": "omerxx/dotfiles",
-				"summary": "Personal dotfiles repository synced across the owner's local and remote machines, with one OpenCode ship skill.",
-				"confidence": "high",
-				"stars": 3465,
-				"files": 1,
-				"url": "https://github.com/omerxx/dotfiles"
-			},
-			{
-				"repo": "thananon/9arm-skills",
-				"summary": "Personal collection of Claude Code agent skills for engineering and productivity, organized into buckets and installable via npx skills.",
-				"confidence": "high",
-				"stars": 2998,
-				"files": 6,
-				"url": "https://github.com/thananon/9arm-skills"
-			},
-			{
-				"repo": "mitsuhiko/agent-stuff",
-				"summary": "Armin's personal Pi Coding Agent package of reusable skills, extensions, prompt commands and themes used across his projects.",
-				"confidence": "high",
-				"stars": 2744,
-				"files": 11,
-				"url": "https://github.com/mitsuhiko/agent-stuff"
-			}
-		],
-		"P1": [
-			{
-				"repo": "react/react",
-				"summary": "The React JavaScript library for building web and native user interfaces, with internal compiler work and Claude skills for contributors.",
-				"confidence": "high",
-				"stars": 246506,
+				"stars": 79566,
 				"files": 7,
-				"url": "https://github.com/react/react"
+				"url": "https://github.com/addyosmani/agent-skills"
 			},
 			{
-				"repo": "n8n-io/n8n",
-				"summary": "Fair-code workflow automation platform with AI capabilities; its skills guide developers contributing to and working inside the n8n codebase.",
+				"repo": "ComposioHQ/awesome-claude-skills",
+				"summary": "Curated awesome list distributing 1000+ Claude Skills and plugins, mostly Composio Rube MCP automation skills, for use across coding agents.",
 				"confidence": "high",
-				"stars": 196579,
-				"files": 28,
-				"url": "https://github.com/n8n-io/n8n"
+				"stars": 67807,
+				"files": 262,
+				"url": "https://github.com/ComposioHQ/awesome-claude-skills"
 			},
 			{
-				"repo": "microsoft/vscode",
-				"summary": "Microsoft's Visual Studio Code open-source editor repository, with internal agent skills for developing and debugging VS Code itself.",
+				"repo": "sickn33/agentic-awesome-skills",
+				"summary": "Installable library of 1,900+ agentic SKILL.md skills and plugins for Claude Code, Cursor, Codex and other agents, with installer CLI and collections.",
 				"confidence": "high",
-				"stars": 187621,
-				"files": 19,
-				"url": "https://github.com/microsoft/vscode"
+				"stars": 43345,
+				"files": 4357,
+				"url": "https://github.com/sickn33/agentic-awesome-skills"
 			},
 			{
-				"repo": "flutter/flutter",
-				"summary": "Flutter SDK monorepo for building cross-platform apps; includes framework, engine tooling, and internal skills for contributors maintaining the Flutter repo.",
+				"repo": "coreyhaines31/marketingskills",
+				"summary": "Collection of marketing agent skills (CRO, copywriting, SEO, ads, analytics) distributed for Claude Code, Codex, Cursor and other agents.",
 				"confidence": "high",
-				"stars": 177909,
-				"files": 11,
-				"url": "https://github.com/flutter/flutter"
+				"stars": 39712,
+				"files": 16,
+				"url": "https://github.com/coreyhaines31/marketingskills"
 			},
 			{
-				"repo": "langflow-ai/langflow",
-				"summary": "Langflow is an open-source platform for visually building, deploying and serving AI agents and workflows, with a Python backend and React frontend.",
+				"repo": "wshobson/agents",
+				"summary": "Multi-harness plugin marketplace distributing 94 plugins with agents, skills, and commands for Claude Code, Codex, Cursor, Copilot and others.",
 				"confidence": "high",
-				"stars": 151918,
-				"files": 6,
-				"url": "https://github.com/langflow-ai/langflow"
-			},
-			{
-				"repo": "langgenius/dify",
-				"summary": "Production-ready open-source platform for building agentic LLM workflows, with its own frontend, backend, and e2e tests.",
-				"confidence": "high",
-				"stars": 148958,
-				"files": 5,
-				"url": "https://github.com/langgenius/dify"
+				"stars": 37940,
+				"files": 141,
+				"url": "https://github.com/wshobson/agents"
 			}
 		]
 	}

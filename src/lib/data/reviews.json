@@ -137,10 +137,89 @@
 		"setId": "review-purpose-20261019-150546-moved-1",
 		"runId": "purpose-20261019-150546",
 		"size": 15,
-		"reviewed": 0,
-		"reviewers": [],
-		"guessAgreement": 0,
-		"verdicts": [],
-		"confusion": []
+		"reviewed": 15,
+		"reviewers": [
+			{
+				"key": "Oleg",
+				"n": 15
+			}
+		],
+		"guessAgreement": 0.6,
+		"verdicts": [
+			{
+				"key": "correct",
+				"n": 8
+			},
+			{
+				"key": "partial",
+				"n": 4
+			},
+			{
+				"key": "wrong",
+				"n": 3
+			}
+		],
+		"confusion": [
+			{
+				"guess": "A",
+				"model": "F",
+				"n": 1
+			},
+			{
+				"guess": "A",
+				"model": "Z",
+				"n": 1
+			},
+			{
+				"guess": "B",
+				"model": "B",
+				"n": 1
+			},
+			{
+				"guess": "H",
+				"model": "H",
+				"n": 1
+			},
+			{
+				"guess": "K",
+				"model": "F",
+				"n": 1
+			},
+			{
+				"guess": "K",
+				"model": "K",
+				"n": 1
+			},
+			{
+				"guess": "L",
+				"model": "L",
+				"n": 2
+			},
+			{
+				"guess": "M",
+				"model": "F",
+				"n": 1
+			},
+			{
+				"guess": "M",
+				"model": "L",
+				"n": 1
+			},
+			{
+				"guess": "M",
+				"model": "M",
+				"n": 1
+			},
+			{
+				"guess": "Z",
+				"model": "M",
+				"n": 1
+			},
+			{
+				"guess": "Z",
+				"model": "Z",
+				"n": 3
+			}
+		]
 	}
 ]
