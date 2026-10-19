@@ -168,7 +168,7 @@
 							<Card.Description>Which top-level group fits best? Pick before revealing.</Card.Description>
 						</Card.Header>
 						<Card.Content class="flex flex-col gap-3">
-							<ToggleGroup.Root type="single" variant="outline" class="flex-wrap" value={guess} disabled={revealed} onValueChange={(v) => (guess = v)}>
+							<ToggleGroup.Root type="single" variant="outline" spacing={1} class="flex-wrap" value={guess} disabled={revealed} onValueChange={(v) => (guess = v)}>
 								{#each taxonomy.groups as group (group.code)}
 									<ToggleGroup.Item value={group.code} title={group.description}>{group.code}. {group.name}</ToggleGroup.Item>
 								{/each}
