@@ -8,11 +8,6 @@ declare global {
 		// interface PageState {}
 		// interface Platform {}
 	}
-
-	interface Window {
-		/** Set by the inline script in src/app.html. */
-		__theme: { apply(preference: string): void };
-	}
 }
 
 export {};

@@ -7,6 +7,7 @@
 	import * as Sheet from '#lib/components/ui/sheet/index.js';
 	import { buttonVariants } from '#lib/components/ui/button/index.js';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
+	import { ModeWatcher } from 'mode-watcher';
 	import { project } from '#lib/project.ts';
 	import MenuIcon from '@lucide/svelte/icons/menu';
 	import type { LayoutProps } from './$types';
@@ -32,6 +33,9 @@
 		return href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(href);
 	}
 </script>
+
+<!-- Follows the system theme until the visitor picks one; colors match --background in layout.css. -->
+<ModeWatcher themeColors={{ light: '#ffffff', dark: '#0f0f0f' }} />
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
@@ -82,9 +86,6 @@
 								{#each localLinks as link (link.href)}{@render navLink(link, true)}{/each}
 							{/if}
 						</nav>
-						<div class="mt-auto border-t p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-							<ThemeToggle variant="segmented" />
-						</div>
 					</Sheet.Content>
 				</Sheet.Root>
 			</div>
