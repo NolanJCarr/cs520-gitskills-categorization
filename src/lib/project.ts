@@ -40,10 +40,11 @@ export const milestones: { date: string; title: string; detail: string; status: 
 	{ date: '2026-09-24', title: 'Team and project chosen', detail: 'MSR 2027 Mining Challenge, GitSkills dataset.', status: 'done' },
 	{ date: '2026-10-13', title: 'Project plan submitted', detail: 'One-page plan with research questions, experiments and risks.', status: 'done' },
 	{ date: '2026-10-17', title: 'Research and pipeline design', detail: 'Related work, dataset deep dive, method and architecture decisions (see the decision log).', status: 'done' },
-	{ date: '2026-10-18', title: 'Pilot pipeline', detail: 'Sample and full metadata loaded, GitHub signals fetched for the 11.8k sample repositories, pilots 1 and 2 (100 skills each, purpose-v1 then v2) with their repository contexts.', status: 'active' },
-	{ date: 'Oct–Nov', title: 'Taxonomy iteration', detail: 'Revise the codebook from pilot runs until "Other" is under 5% and categories are stable.', status: 'next' },
-	{ date: '2026-11-05', title: 'Mid-point check-in', detail: 'Pilot results for RQ1 and the RQ2 method.', status: 'next' },
-	{ date: 'November', title: 'Human review and full run', detail: '~100 reviewed labels, then all 1.88M unique skills and 282k repositories.', status: 'later' },
+	{ date: '2026-10-18', title: 'Pilot pipeline', detail: 'Sample, full metadata and full text loaded; GitHub signals for 281.6k repositories; four pilots (100 to 500 skills) with their repository contexts.', status: 'done' },
+	{ date: '2026-10-18', title: 'Taxonomy iteration', detail: 'purpose-v1 → v2 → v3 over four pilots; v3 frozen for the full run (Other under 2%).', status: 'done' },
+	{ date: '2026-10-19', title: 'Full classification run', detail: 'purpose-v3 on all 1,877,981 unique skills and context-v1 on all 282,200 repositories through the Batches API; 99.98% labeled for $519.', status: 'done' },
+	{ date: 'Oct–Nov', title: 'Human review', detail: '~100 random labels of the full run, blind top-level guess first, to measure accuracy.', status: 'next' },
+	{ date: '2026-11-05', title: 'Mid-point check-in', detail: 'RQ1 results from the full run and the RQ2 method.', status: 'next' },
 	{ date: 'Nov–Dec', title: 'RQ2 and RQ3 analysis', detail: 'Copy versus reinvention per purpose; consolidation case study.', status: 'later' },
 	{ date: '2026-12-15', title: 'Final report', detail: 'Course deadline. The MSR challenge deadline (4 pages, anonymized) is Dec 23.', status: 'later' }
 ];
@@ -118,6 +119,13 @@ export const decisions: { date: string; topic: string; decision: string; why: st
 		decision: 'purpose-v3: A5 is a pure library and platform reference code (the layer goes in tech_stack), new Z3 for mass-generated template families, sharper J2, G1/B1, C4/B1 and L1/A4 edges. Pilot 4 ran through the Batches API to test the path the full run uses.',
 		why: 'On 500 fresh skills, compared with v2 on another 500: A5 fell from 11% to 7%, and A5 conflicts with A4, A1 and A3 dropped from 53 to 31 mentions. Z3 caught 17 template-family skills (3.4%), Z1 fell from 7 to 5, and B1 high confidence rose from 18% to 56%. Remaining edges: Z2/Z3, B1/G1, B1/C4 and J1/J2. Confidence stayed at 28% high, 66% medium and 5% low. The batch run cost $0.00026 per skill, and 1 of 500 requests was refused by the safety classifier.',
 		alternatives: 'Freeze v2; more codes for the remaining edges.'
+	},
+	{
+		date: '2026-10-19',
+		topic: 'Full classification run',
+		decision: 'Ran purpose-v3 on all 1,877,981 unique skills and context-v1 on all 282,200 repositories through the Message Batches API, then retried safety refusals on Sonnet 5.5 and Opus 5.5.',
+		why: 'Labeled 1,877,622 skills (99.98%; Haiku labeled all but 343, which went to Sonnet (309) and Opus (34)) and 282,184 repositories, for $519 in total ($485.84 purpose, $33.23 context). 359 skills and 16 repositories were refused by all three models, mostly security and GPU-kernel tooling. On the 499 skills it shares with pilot 4, the full run gives the same code 81% of the time, in line with the 85% run-to-run noise floor. Headline: code construction 19% of unique skills, non-software work 12%, agent engineering 10%, tool operation 10%; 15% generic boilerplate and 2.8% template families. Operational projects are 57.5% of repositories but hold only 29% of skill files, while catalogs are 11% of repositories and hold 43%. The first attempt crashed after 25 minutes because row-by-row result writes let the download connection drop; bulk ingestion fixed it. Raising requests in flight from 100k to 200k did not help, since batches then took 45–55 minutes instead of 20.',
+		alternatives: 'Direct API calls (twice the price); a stratified sample of about 200k skills.'
 	},
 	{
 		date: '2026-10-18',

@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-10-18T12:51:47.791Z",
+	"generatedAt": "2026-10-19T03:53:44.982Z",
 	"stage": "full",
 	"revision": "mvaccargiu/gitskills@ebab17454a7c236f8f26b183567f1a126f42e3f8",
 	"counts": {
@@ -145,10 +145,10 @@
 		"p99": 41113
 	},
 	"github": {
-		"ok": 224447,
-		"notFound": 14251,
+		"ok": 265056,
+		"notFound": 16544,
 		"errors": 0,
-		"withReadme": 202854,
-		"templates": 2512
+		"withReadme": 239645,
+		"templates": 2955
 	}
 }

@@ -2,7 +2,7 @@
 	"runId": "context-20261018-041010",
 	"task": "context",
 	"taxonomyId": "context-v1",
-	"generatedAt": "2026-10-18T12:52:04.278Z",
+	"generatedAt": "2026-10-19T03:55:22.689Z",
 	"labeled": 115,
 	"errors": 0,
 	"codes": [
@@ -25,15 +25,15 @@
 			"owners": 14
 		},
 		{
-			"code": "C1",
-			"n": 4,
-			"files": 85,
-			"owners": 4
-		},
-		{
 			"code": "P4",
 			"n": 4,
 			"files": 63147,
+			"owners": 4
+		},
+		{
+			"code": "C1",
+			"n": 4,
+			"files": 85,
 			"owners": 4
 		},
 		{
@@ -96,6 +96,24 @@
 				"stars": 0,
 				"files": 13,
 				"url": "https://github.com/decision-labs/geobase-skills"
+			}
+		],
+		"P3": [
+			{
+				"repo": "davidrrowley/DFMDemoV2",
+				"summary": "A baseline spec-driven multi-agent engineering template with spec-kit assets, agent catalogue, skills, and Carbon-aligned UX structure for new projects.",
+				"confidence": "high",
+				"stars": 0,
+				"files": 16,
+				"url": "https://github.com/davidrrowley/DFMDemoV2"
+			},
+			{
+				"repo": "davidrrowley/CortexYouV3",
+				"summary": "Personal project-template repo for spec-driven multi-agent engineering, bundling many Azure SDK skills, spec-kit assets, and agent governance under .agents.",
+				"confidence": "medium",
+				"stars": 0,
+				"files": 169,
+				"url": "https://github.com/davidrrowley/CortexYouV3"
 			}
 		],
 		"P4": [
@@ -190,24 +208,6 @@
 				"stars": 0,
 				"files": 11,
 				"url": "https://github.com/sputnikus/opencodedots"
-			}
-		],
-		"P3": [
-			{
-				"repo": "davidrrowley/DFMDemoV2",
-				"summary": "A baseline spec-driven multi-agent engineering template with spec-kit assets, agent catalogue, skills, and Carbon-aligned UX structure for new projects.",
-				"confidence": "high",
-				"stars": 0,
-				"files": 16,
-				"url": "https://github.com/davidrrowley/DFMDemoV2"
-			},
-			{
-				"repo": "davidrrowley/CortexYouV3",
-				"summary": "Personal project-template repo for spec-driven multi-agent engineering, bundling many Azure SDK skills, spec-kit assets, and agent governance under .agents.",
-				"confidence": "medium",
-				"stars": 0,
-				"files": 169,
-				"url": "https://github.com/davidrrowley/CortexYouV3"
 			}
 		],
 		"P2": [
