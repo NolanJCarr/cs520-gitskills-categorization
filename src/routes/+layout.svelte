@@ -34,8 +34,8 @@
 	}
 </script>
 
-<!-- Follows the system theme until the visitor picks one; colors match --background in layout.css. -->
-<ModeWatcher themeColors={{ light: '#ffffff', dark: '#0f0f0f' }} />
+<!-- Follows the system theme until the visitor picks one. -->
+<ModeWatcher />
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
