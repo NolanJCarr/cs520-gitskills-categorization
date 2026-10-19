@@ -33,6 +33,7 @@ The app runs on Cloudflare Workers, configured in `wrangler.jsonc` and deployed 
 - `npm install` (including the one the shadcn-svelte CLI runs) deletes the generated `node_modules/$app` folder. Run `npx svelte-kit sync` afterwards, or type checks fail with "File '$app/tsconfig' not found".
 - The shadcn-svelte CLI cannot resolve `"extends": "$app/tsconfig"`. To add components, temporarily point `extends` in `tsconfig.json` at `./node_modules/$app/tsconfig.json`, run the CLI, then restore it.
 - `$app/environment` and `$env/*` are deprecated in SvelteKit 3; use `$app/env`.
+- Every `data-closed:animate-out` needs `data-closed:fill-mode-forwards` next to it, or the element flashes fully visible for a frame after its exit animation (bits-ui defers the unmount through `tick()`, which waits a frame under Svelte async mode; see huntabyte/bits-ui#2167). Components added with the shadcn-svelte CLI come without it, so add it by hand.
 
 ## Skills
 
