@@ -38,6 +38,9 @@
 			orientation?: "horizontal" | "vertical";
 		} = $props();
 
+	// Segmented groups always leave a small gap between segments inside their track.
+	const gap = $derived(variant === "segmented" ? 0.5 : spacing);
+
 	setToggleGroupCtx({
 		get variant() {
 			return variant;
@@ -46,7 +49,7 @@
 			return size;
 		},
 		get spacing() {
-			return spacing;
+			return gap;
 		},
 		get orientation() {
 			return orientation;
@@ -65,10 +68,10 @@ get along, so we shut typescript up by casting `value` to `never`.
 	data-slot="toggle-group"
 	data-variant={variant}
 	data-size={size}
-	data-spacing={spacing}
-	style={`--gap: ${spacing}`}
+	data-spacing={gap}
+	style={`--gap: ${gap}`}
 	class={cn(
-		"rounded-lg data-[size=sm]:rounded-[min(var(--radius-md),10px)] group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] data-vertical:flex-col data-vertical:items-stretch",
+		"rounded-lg data-[size=sm]:rounded-[min(var(--radius-md),10px)] data-[variant=segmented]:bg-muted data-[variant=segmented]:p-0.5 group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] data-vertical:flex-col data-vertical:items-stretch",
 		className
 	)}
 	{...restProps}

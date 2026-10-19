@@ -2,8 +2,47 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<meta name="text-scale" content="scale" />
+		<meta name="color-scheme" content="light dark" />
+		<!-- Keep in sync with --background in src/routes/layout.css. -->
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0f0f" />
+		<script nonce="%sveltekit.nonce%">
+			// Applies the saved theme (light, dark or system) before first paint, so the page never
+			// flashes the wrong theme. src/lib/theme.svelte.ts calls window.__theme.apply on change.
+			(function () {
+				var colors = { light: '#ffffff', dark: '#0f0f0f' };
+				var root = document.documentElement;
+				var mq = matchMedia('(prefers-color-scheme: dark)');
+				var pref = 'system';
+				function apply(next) {
+					pref = next === 'light' || next === 'dark' ? next : 'system';
+					var dark = pref === 'dark' || (pref === 'system' && mq.matches);
+					var style = document.createElement('style');
+					style.textContent = '*,*::before,*::after{transition:none!important}';
+					document.head.appendChild(style);
+					root.classList.toggle('dark', dark);
+					root.style.colorScheme = dark ? 'dark' : 'light';
+					document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+						var own = m.media.indexOf('dark') > -1 ? 'dark' : 'light';
+						m.content = colors[pref === 'system' ? own : dark ? 'dark' : 'light'];
+					});
+					getComputedStyle(root).opacity;
+					requestAnimationFrame(function () {
+						style.remove();
+					});
+				}
+				try {
+					pref = localStorage.getItem('theme') || 'system';
+				} catch (e) {}
+				apply(pref);
+				mq.addEventListener('change', function () {
+					if (pref === 'system') apply('system');
+				});
+				window.__theme = { apply: apply };
+			})();
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

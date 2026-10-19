@@ -15,6 +15,7 @@
 	import { getTaxonomy, leaves } from '#lib/taxonomy/index.ts';
 	import { getNextReview, liveStatus, submitReview } from '#lib/pipeline.remote.ts';
 	import { codeName } from '#lib/labels.ts';
+	import PageHeader from '#lib/components/PageHeader.svelte';
 	import CircleAlert from '@lucide/svelte/icons/circle-alert';
 	import Eye from '@lucide/svelte/icons/eye';
 
@@ -86,14 +87,11 @@
 	const codeItems = $derived(taxonomy ? leaves(taxonomy).map((leaf) => ({ value: leaf.code, label: `${leaf.code} ${leaf.name}` })) : []);
 </script>
 
-<div class="flex flex-col gap-6">
-	<section class="flex flex-col gap-2">
-		<h1 class="text-3xl font-semibold tracking-tight">Review</h1>
-		<p class="max-w-3xl text-muted-foreground">
-			Read what the model read, guess the top-level group first, then judge the model's label. The guess is recorded before you
-			see the answer, so agreement isn't inflated by anchoring. Create review sets on the Control page.
-		</p>
-	</section>
+<div class="flex flex-col gap-8">
+	<PageHeader
+		title="Review"
+		description="Read what the model read, guess the top-level group first, then judge the model's label. The guess is recorded before you see the answer, so agreement isn't inflated by anchoring."
+	/>
 
 	{#if current && !current.online}
 		<Alert.Root>
@@ -147,7 +145,7 @@
 				<span class="text-xs text-muted-foreground tabular-nums">{item.progress.done} / {item.progress.total} reviewed</span>
 			</div>
 
-			<div class="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
+			<div class="grid items-start gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-6">
 				<Card.Root>
 					<Card.Header>
 						<Card.Title>{item.name ?? item.itemId}</Card.Title>
@@ -157,11 +155,11 @@
 						</Card.Description>
 					</Card.Header>
 					<Card.Content>
-						<pre class="max-h-[70vh] overflow-auto rounded-md bg-muted p-3 text-xs whitespace-pre-wrap">{item.input}</pre>
+						<pre class="max-h-[50vh] overflow-auto rounded-xl border bg-muted/50 p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap lg:max-h-[70vh]">{item.input}</pre>
 					</Card.Content>
 				</Card.Root>
 
-				<div class="flex flex-col gap-4">
+				<div class="flex flex-col gap-4 lg:sticky lg:top-20">
 					<Card.Root>
 						<Card.Header>
 							<Card.Title>1. Your guess</Card.Title>
@@ -203,7 +201,7 @@
 								<Field.Group>
 									<Field.Field>
 										<Field.Label>Verdict on the primary code</Field.Label>
-										<ToggleGroup.Root type="single" variant="outline" value={verdict} onValueChange={(v) => (verdict = v as typeof verdict)}>
+										<ToggleGroup.Root type="single" variant="segmented" value={verdict} onValueChange={(v) => (verdict = v as typeof verdict)}>
 											<ToggleGroup.Item value="correct">Correct</ToggleGroup.Item>
 											<ToggleGroup.Item value="partial">Partly (another code fits better)</ToggleGroup.Item>
 											<ToggleGroup.Item value="wrong">Wrong</ToggleGroup.Item>

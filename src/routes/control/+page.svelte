@@ -7,6 +7,7 @@
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Progress } from '#lib/components/ui/progress/index.js';
+	import PageHeader from '#lib/components/PageHeader.svelte';
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
 	import { cancelJob, cancelRun, createReviewSet, liveStatus, retryRun, startExport, startGithub, startIngest } from '#lib/pipeline.remote.ts';
 	import LabelBrowser from './LabelBrowser.svelte';
@@ -41,14 +42,11 @@
 	};
 </script>
 
-<div class="flex flex-col gap-6">
-	<section class="flex flex-col gap-2">
-		<h1 class="text-3xl font-semibold tracking-tight">Control</h1>
-		<p class="max-w-3xl text-muted-foreground">
-			Runs the local pipeline: load data, fetch GitHub signals, classify, review and export. This page only works under
-			<code>npm run dev</code> with <code>npm run pipeline</code> running in a second terminal.
-		</p>
-	</section>
+<div class="flex flex-col gap-8">
+	<PageHeader
+		title="Control"
+		description="Runs the local pipeline: load data, fetch GitHub signals, classify, review and export. Works under npm run dev with npm run pipeline running in a second terminal."
+	/>
 
 	{#if message}
 		<Alert.Root variant="destructive">
@@ -79,7 +77,7 @@
 		<section class="flex flex-wrap gap-2">
 			<Badge variant={s.apiKey ? 'secondary' : 'destructive'}>{s.apiKey ? 'Anthropic API key set' : 'ANTHROPIC_API_KEY missing in .env'}</Badge>
 			<Badge variant={s.githubUser ? 'secondary' : 'destructive'}>{s.githubUser ? `GitHub: ${s.githubUser}` : 'gh not logged in'}</Badge>
-			<Badge variant="outline">{s.revision ?? 'no dataset revision'}</Badge>
+			<Badge variant="outline" class="max-w-full"><span class="truncate">{s.revision ?? 'no dataset revision'}</span></Badge>
 		</section>
 
 		<section class="grid gap-4 lg:grid-cols-3">
