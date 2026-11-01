@@ -37,3 +37,35 @@ export const headlineContext =
 
 /** The largest human review, used for the accuracy headline. */
 export const mainReview = [...reviews].sort((a, b) => b.reviewed - a.reviewed)[0];
+
+/** The codebook of the run a review judged, which can differ from the headline labels. */
+export const reviewedTaxonomy = (review: ReviewSummary) => runs.find((run) => run.id === review.runId)?.taxonomyId ?? review.runId;
+
+/** Cohen's kappa between the reviewer's blind guess and the model's top-level group, with an approximate 95% interval. */
+export function reviewKappa({ confusion }: ReviewSummary) {
+	const n = confusion.reduce((sum, cell) => sum + cell.n, 0);
+	const guesses = new Map<string, number>();
+	const models = new Map<string, number>();
+	let agree = 0;
+	for (const { guess, model, n: count } of confusion) {
+		if (guess === model) agree += count;
+		guesses.set(guess, (guesses.get(guess) ?? 0) + count);
+		models.set(model, (models.get(model) ?? 0) + count);
+	}
+	const observed = agree / n;
+	let expected = 0;
+	for (const [group, count] of guesses) expected += (count / n) * ((models.get(group) ?? 0) / n);
+	const kappa = (observed - expected) / (1 - expected);
+	const margin = 1.96 * Math.sqrt((observed * (1 - observed)) / n) / (1 - expected);
+	return { kappa, low: kappa - margin, high: Math.min(kappa + margin, 1) };
+}
+
+/** 95% Wilson interval of a proportion. */
+export function wilsonInterval(successes: number, n: number) {
+	const z = 1.96;
+	const p = successes / n;
+	const scale = 1 + (z * z) / n;
+	const center = (p + (z * z) / (2 * n)) / scale;
+	const margin = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / scale;
+	return { low: center - margin, high: center + margin };
+}

@@ -5,7 +5,7 @@
 	import BarList from '#lib/components/BarList.svelte';
 	import StatTile from '#lib/components/StatTile.svelte';
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
-	import { dataset, headlineContext, headlinePurpose, loadResults, mainReview, totalCostUsd } from '#lib/data/index.ts';
+	import { dataset, headlineContext, headlinePurpose, loadResults, mainReview, reviewedTaxonomy, totalCostUsd } from '#lib/data/index.ts';
 	import { groupBars, leafBars } from '#lib/labels.ts';
 	import { milestones, project, researchQuestions } from '#lib/project.ts';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
@@ -31,7 +31,7 @@
 		mainReview && {
 			label: 'Label accuracy',
 			value: `${Math.round((correct / mainReview.reviewed) * 100)}%`,
-			caption: `exact code, ${mainReview.reviewed} human-reviewed labels`
+			caption: `exact code, ${mainReview.reviewed} human-reviewed ${reviewedTaxonomy(mainReview)} labels`
 		},
 		{ label: 'API spend', value: `$${Math.round(totalCostUsd)}`, caption: 'all runs, mostly Claude Haiku 5.5 batches' }
 	].filter((stat) => !!stat);
@@ -93,7 +93,10 @@
 	{/if}
 
 	<section class="flex flex-col gap-5">
-		<h2 class="text-xl font-bold tracking-[-0.02em]">Research questions</h2>
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			<h2 class="text-xl font-bold tracking-[-0.02em]">Research questions</h2>
+			<Button href="/analysis" variant="ghost" size="sm">How we answer them <ArrowRight data-icon="inline-end" /></Button>
+		</div>
 		<ol class="divide-y rounded-2xl border bg-card">
 			{#each researchQuestions as rq (rq.id)}
 				<li class="grid gap-3 p-5 sm:grid-cols-[4rem_1fr_auto] sm:gap-6">

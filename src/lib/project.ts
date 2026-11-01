@@ -1,7 +1,18 @@
-// Hand-maintained project narrative: research questions, milestones and the decision log.
-// Update this file as the project moves; the Overview and Process pages render it.
+// Hand-maintained project narrative: research questions, their analysis plan, validation checks, milestones and the decision log.
+// Update this file as the project moves; the Overview, Analysis and Process pages render it.
 
 export type Status = 'done' | 'active' | 'next' | 'later';
+
+export interface AnalysisPlan {
+	count: string;
+	measure: string;
+	compare: string;
+	read: string;
+	trust: string;
+	soFar: string;
+	/** Working definitions that the analysis still has to confirm. */
+	definitions?: { term: string; meaning: string }[];
+}
 
 export const project = {
 	title: 'What do developers codify in agent skills?',
@@ -12,26 +23,97 @@ export const project = {
 		'Agent skills (SKILL.md files) package instructions that coding agents load on demand. Developers copy them between repositories by hand, since there is no package manager. We build a taxonomy of what skills are for and where they live, then measure which purposes spread by copying and which are written again from scratch, and whether the most reinvented ones could be one shared skill.'
 };
 
-export const researchQuestions: { id: string; title: string; question: string; method: string; status: Status }[] = [
+export const researchQuestions: { id: string; title: string; question: string; method: string; status: Status; analysis: AnalysisPlan }[] = [
 	{
 		id: 'RQ1',
 		title: 'What do developers codify?',
 		question: 'What purposes do skills serve, and in which repository contexts (operational projects, catalogs, templates, demos, personal setups) do they appear?',
 		method: 'Two-level purpose taxonomy and a repository-context taxonomy, applied to every unique skill with Claude Haiku 5.5 and checked by human review.',
-		status: 'active'
+		status: 'active',
+		analysis: {
+			count: 'Each purpose three ways: unique skill contents, skill files (every copy) and distinct owners. Each repository once for its context.',
+			measure: "The share of each purpose under all three counts, and the share of each purpose's files in each kind of repository.",
+			compare: 'Operational projects against catalogs, and unique contents against files, which shows how much copying changes the ranking.',
+			read: 'If purposes differ between projects and catalogs, catalogs show what people collect rather than what projects use. A purpose that ranks higher by files than by unique contents owes part of its rank to copying.',
+			trust: 'Human review of the purpose labels and repeat model runs so far. Repository labels have no human check yet, so the context comparisons are provisional.',
+			soFar: 'Catalogs are 11% of repositories but hold 43% of skill files; operational projects are 58% and hold 29%. Code construction is the largest purpose: 16.6% of unique skills and 20.7% of files. Non-software work is 8% of files in operational projects and 14% in catalogs.'
+		}
 	},
 	{
 		id: 'RQ2',
 		title: 'Reuse or reinvention?',
 		question: 'For each purpose, how much spreads by verbatim copying versus being written again from scratch by unrelated repositories?',
 		method: 'Exact copies by content hash, near copies by text similarity, reinventions as same-task skills with low similarity across unrelated owners.',
-		status: 'next'
+		status: 'next',
+		analysis: {
+			count: 'Skills grouped by purpose code and by task. Only pairs from unrelated owners count as spread between developers.',
+			measure: 'For each purpose: the share of skills with an exact copy, a near copy or an independent rewrite, and the number of unrelated owners per task.',
+			compare: 'Purposes against each other, with and without catalogs, since catalogs hold 43% of skill files and could dominate the copy counts.',
+			read: 'A purpose with many copies and few rewrites already spreads by hand. A purpose with many independent rewrites is one people keep rebuilding, which makes it a candidate for RQ3.',
+			trust: 'Two people judge a sample of skill pairs as same task or not. Those judgments set the similarity thresholds and estimate how often the matching is wrong.',
+			soFar: 'Not run yet. The labels and task summaries it needs exist; the similarity and task-matching code does not.',
+			definitions: [
+				{ term: 'Exact copy', meaning: 'Byte-identical content (the same file hash).' },
+				{ term: 'Near copy', meaning: 'A different hash with text similarity above a threshold we still have to set.' },
+				{ term: 'Same task', meaning: 'Task summaries with high semantic similarity, above a threshold we still have to set.' },
+				{ term: 'Reinvention', meaning: 'The same task with text similarity below the near-copy threshold, from unrelated owners.' },
+				{ term: 'Unrelated owners', meaning: 'Different GitHub owners, with neither repository flagged as a fork in the dataset.' }
+			]
+		}
 	},
 	{
 		id: 'RQ3',
 		title: 'Can it be generalized?',
 		question: 'For the most reinvented purposes, what is shared core versus project-specific binding, and how many variants could one consolidated skill cover?',
 		method: 'Case study of the 3 to 5 most reinvented tasks from RQ2: compare variants section by section.',
+		status: 'later',
+		analysis: {
+			count: 'Sections of sampled variants from the 3 to 5 most reinvented tasks in RQ2.',
+			measure: 'Each section coded as shared core or project-specific binding, then the share of variants whose core one consolidated skill could cover.',
+			compare: 'The selected tasks against each other, to see which consolidate well and which do not.',
+			read: 'High coverage with small bindings supports one shared skill with project settings. Low coverage means the variants only look alike from a distance, so separate skills may be reasonable.',
+			trust: 'Two people code the same sections independently, and we report their agreement.',
+			soFar: 'Not started; it depends on the RQ2 ranking.'
+		}
+	}
+];
+
+/** Checks on the model's output that are planned but have no result yet; the Analysis page shows the measured ones from the exported data. */
+export const validationChecks: { title: string; gap: string; plan: string; status: Status }[] = [
+	{
+		title: 'Human vs human on purpose labels',
+		gap: 'One person did every review so far, so we cannot say how much two people agree when coding the same skills.',
+		plan: "A second teammate makes blind guesses on the same 50 skills, and we report Cohen's κ between the two. A later review set records the exact code blind, because the current guess covers only the top-level group.",
+		status: 'next'
+	},
+	{
+		title: 'Human check of repository labels',
+		gap: 'No repository label has been reviewed by a person, and 79% of them are medium or low confidence, although RQ1 and the Overview rely on them.',
+		plan: 'Review about 50 random repositories with the same blind review tool.',
+		status: 'next'
+	},
+	{
+		title: 'BLEU and semantic similarity on task summaries',
+		gap: 'The model writes a one-line summary of each skill, and RQ2 is planned to match tasks on those summaries, but nothing has measured them yet. BLEU compares text with reference text, so it applies to these summaries and not to category labels.',
+		plan: 'First compare the summaries from the two runs on the same 499 skills, which measures consistency only. Then two people write reference summaries for a sample before seeing the model\'s, and we score the model against them with BLEU and embedding similarity. The human-vs-human score shows how high the model could reasonably score.',
+		status: 'next'
+	},
+	{
+		title: 'Review of the final labels',
+		gap: 'The accuracy figures come from the purpose-v3 labels. The final labels also include the purpose-v4 relabel, which changed the code of 4.3% of skills.',
+		plan: 'A new random review of the final labels, large enough to narrow the interval.',
+		status: 'later'
+	},
+	{
+		title: 'Same-task matching for RQ2',
+		gap: 'Calling two skills the same task depends on a similarity threshold that nobody has checked against human judgment.',
+		plan: 'Two people judge a sample of skill pairs near the threshold and across the similarity range, then we report precision and recall of the matching.',
+		status: 'later'
+	},
+	{
+		title: 'Facets',
+		gap: 'Form, specificity, target agent, side effects and the other facets on the Results page have no human check.',
+		plan: 'Add a facet to a review set before any finding relies on it.',
 		status: 'later'
 	}
 ];
@@ -50,6 +132,13 @@ export const milestones: { date: string; title: string; detail: string; status: 
 ];
 
 export const decisions: { date: string; topic: string; decision: string; why: string; alternatives: string }[] = [
+	{
+		date: '2026-11-01',
+		topic: 'Validation after TA feedback',
+		decision: 'Add human-vs-human agreement on a sample of each label type, BLEU and semantic similarity on the model-written task summaries, and an Analysis page that sets out the analysis for each research question and every check on the model.',
+		why: 'At the mid-point meeting the TA asked for inter-annotator agreement on all labels, BLEU and semantic scores, and a review of what the model produces instead of blind trust. People cannot label 1.88M skills, so we read "all labels" as every label type, checked on a sample; this reading still needs confirming with the TA. BLEU compares text with reference text, so it fits the summaries and not the category codes. The existing review gives human-vs-model agreement but no human-vs-human number, and repository labels have no human check. The site also explained how skills get labeled better than how the labels answer the questions, and the RQ2 definitions on the new page are working drafts.',
+		alternatives: 'A second full model run as the other annotator (about $486 at the purpose-v3 run\'s cost, and it measures consistency, not correctness); BLEU on the category labels; semantic similarity only.'
+	},
 	{
 		date: '2026-10-17',
 		topic: 'Research questions',
