@@ -89,7 +89,7 @@ export const validationChecks: { title: string; gap: string; plan: string; statu
 	{
 		title: 'Human check of repository labels',
 		gap: 'No repository label has been reviewed by a person, and 79% of them are medium or low confidence, although RQ1 and the Overview rely on them.',
-		plan: 'Review about 50 random repositories with the same blind review tool.',
+		plan: 'Review about 50 random repositories, with the blind guess recording the exact code. The review tool needs this change first, because its top-level guess puts operational projects and catalogs in the same group.',
 		status: 'next'
 	},
 	{
