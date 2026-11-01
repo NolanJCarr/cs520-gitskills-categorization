@@ -48,7 +48,7 @@
 <div class="flex flex-col gap-12 sm:gap-16">
 	<PageHeader
 		title="Process"
-		description="How the categorization works, every decision behind it, and how to run it. The codebooks and prompts are versioned in the repository, and every run records its model, settings, prompt hash and selected items."
+		description="How the categorization works, every decision behind it, and how to run it. The codebooks and prompts are versioned in the repository, and every run records its model, settings, prompt hash and selected items. The Analysis page covers how the labels answer the research questions."
 	/>
 
 	<section class="flex flex-col gap-6">

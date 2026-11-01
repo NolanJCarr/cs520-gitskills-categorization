@@ -2,7 +2,7 @@
 
 CS 520 (UMass Amherst, Fall 2026) final project for the [MSR 2027 Mining Challenge](https://2027.msrconf.org/track/msr-2027-mining-challenge), on the [GitSkills](https://huggingface.co/datasets/mvaccargiu/gitskills) dataset of 3.8M agent skill files (SKILL.md) from 282k GitHub repositories. Team: Nolan Carreiro, Walter Lloyd, Oleg Polin, Grigory Shvechkov.
 
-Live at **[cs520.nolantatum6.workers.dev](https://cs520.nolantatum6.workers.dev)**: research questions, progress, the full process and decision log, the taxonomy exactly as the model sees it, and results of every classification run.
+Live at **[cs520.nolantatum6.workers.dev](https://cs520.nolantatum6.workers.dev)**: research questions, progress, the analysis plan and validation checks, the full process and decision log, the taxonomy exactly as the model sees it, and results of every classification run.
 
 ## Research questions
 
@@ -17,7 +17,7 @@ The web app (this SvelteKit site) documents the project and shows results. The c
 1. `pipeline/` loads GitSkills into a local DuckDB file (`data/gitskills.duckdb`, never committed): the authors' 13k-skill uniform sample, then metadata of the full dataset, then full text.
 2. It fetches README excerpts, topics and template flags for repositories through the GitHub GraphQL API, using your `gh` login.
 3. It classifies each unique skill (purpose) and each repository (context) with Claude Haiku 5.5, using the versioned codebooks in `src/lib/taxonomy/`. Small runs call the API directly; large runs use the Message Batches API.
-4. Teammates review a random sample of labels (blind top-level guess first, then a verdict).
+4. A reviewer checks a random sample of labels (blind top-level guess first, then a verdict). One teammate has reviewed so far; the Analysis page lists the agreement checks still to do.
 5. It exports small JSON summaries to `src/lib/data/`, which are committed and rendered by the deployed site.
 
 ## Running the pipeline

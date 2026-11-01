@@ -16,6 +16,7 @@
 
 	const links = [
 		{ href: '/', label: 'Overview' },
+		{ href: '/analysis', label: 'Analysis' },
 		{ href: '/results', label: 'Results' },
 		{ href: '/runs', label: 'Runs' },
 		{ href: '/taxonomy', label: 'Taxonomy' },
@@ -61,7 +62,8 @@
 		<div class="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4 sm:px-6">
 			<a href="/" class="font-heading text-[15px] font-bold tracking-[-0.02em] text-foreground-emphasis">GitSkills categorization</a>
 
-			<nav class="hidden items-center gap-0.5 md:flex" aria-label="Main">
+			<!-- The local links need more room, so the dev header collapses one breakpoint earlier. -->
+			<nav class={['hidden items-center gap-0.5', dev ? 'lg:flex' : 'md:flex']} aria-label="Main">
 				{#each links as link (link.href)}{@render navLink(link, false)}{/each}
 				{#if dev}
 					<span class="mx-2 h-4 w-px bg-border" aria-hidden="true"></span>
@@ -72,7 +74,7 @@
 			<div class="ml-auto flex items-center gap-1">
 				<ThemeToggle />
 				<Sheet.Root bind:open={menuOpen}>
-					<Sheet.Trigger class={[buttonVariants({ variant: 'ghost', size: 'icon' }), 'md:hidden']} aria-label="Open menu">
+					<Sheet.Trigger class={[buttonVariants({ variant: 'ghost', size: 'icon' }), dev ? 'lg:hidden' : 'md:hidden']} aria-label="Open menu">
 						<MenuIcon />
 					</Sheet.Trigger>
 					<Sheet.Content side="left" class="w-[min(20rem,85vw)] gap-0">
