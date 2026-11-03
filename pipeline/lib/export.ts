@@ -19,6 +19,7 @@ import { all, getMeta, one } from './db.ts';
 import { datasetStage } from './ingest.ts';
 import type { JobContext } from './jobs.ts';
 import { guessesExactCode } from './review.ts';
+import { buildRq1 } from './rq1.ts';
 import { runUsage, type RunRow } from './runs.ts';
 
 // Writes the small JSON summaries that are committed and rendered by the web app.
@@ -251,8 +252,8 @@ async function reviewerAgreement(setId: string, guess: string, reviewers: string
 }
 
 export async function exportReviews(): Promise<void> {
-	const sets = await all<{ id: string; run_id: string; size: number; task: RunRow['task'] }>(
-		`SELECT s.id, s.run_id, s.size, r.task FROM review_sets s JOIN runs r ON r.id = s.run_id ORDER BY s.created_at`);
+	const sets = await all<{ id: string; run_id: string; size: number; task: RunRow['task']; sampling: ReviewSummary['sampling'] }>(
+		`SELECT s.id, s.run_id, s.size, r.task, coalesce(s.sampling, 'random') sampling FROM review_sets s JOIN runs r ON r.id = s.run_id ORDER BY s.created_at`);
 	const summaries: ReviewSummary[] = [];
 	for (const set of sets) {
 		const reviewers = await counts(`SELECT reviewer "key", count(*)::INTEGER n FROM reviews WHERE set_id = $1 GROUP BY 1 ORDER BY min(created_at), 1`, [set.id]);
@@ -266,15 +267,26 @@ export async function exportReviews(): Promise<void> {
 		const stats = await one<{ reviewed: number; agree: number }>(
 			`SELECT count(*)::INTEGER reviewed, count(*) FILTER (WHERE r.${guess} = ${model})::INTEGER agree ${joined}`, params);
 		summaries.push({
-			setId: set.id, runId: set.run_id, task: set.task, guessLevel: exact ? 'code' : 'group', size: set.size, reviewed: stats?.reviewed ?? 0,
+			setId: set.id, runId: set.run_id, task: set.task, sampling: set.sampling, guessLevel: exact ? 'code' : 'group', size: set.size, reviewed: stats?.reviewed ?? 0,
 			reviewers,
 			guessAgreement: stats?.reviewed ? stats.agree / stats.reviewed : 0,
 			verdicts: await counts(`SELECT verdict "key", count(*)::INTEGER n FROM reviews WHERE set_id = $1 AND reviewer = $2 GROUP BY 1 ORDER BY 2 DESC`, params),
+			verdictsByCode: await all(`SELECT l.primary_code code, r.verdict, count(*)::INTEGER n ${joined} GROUP BY 1, 2 ORDER BY 1, 2`, params),
 			confusion: await all(`SELECT r.${guess} guess, ${model} model, count(*)::INTEGER n ${joined} GROUP BY 1, 2 ORDER BY 1, 2`, params),
 			agreement: await reviewerAgreement(set.id, guess, reviewers.map((r) => r.key))
 		});
 	}
 	write('reviews.json', summaries);
+}
+
+/** The RQ1 analysis over the headline labels: the merged final purpose run if there is one, and the newest full context run. */
+export async function exportRq1(): Promise<void> {
+	const purpose = await one<{ id: string; taxonomy_id: string }>(`
+		SELECT id, taxonomy_id FROM runs WHERE task = 'purpose' AND status = 'done'
+		ORDER BY starts_with(scope, 'merge:') DESC, (scope = 'all') DESC, created_at DESC LIMIT 1`);
+	const context = await one<{ id: string; taxonomy_id: string }>(`
+		SELECT id, taxonomy_id FROM runs WHERE task = 'context' AND status = 'done' ORDER BY (scope = 'all') DESC, created_at DESC LIMIT 1`);
+	if (purpose && context) write('rq1.json', await buildRq1(purpose, context));
 }
 
 export async function exportAll(ctx: JobContext): Promise<void> {
@@ -286,5 +298,7 @@ export async function exportAll(ctx: JobContext): Promise<void> {
 		await (run.task === 'purpose' ? exportPurpose(run) : exportContext(run));
 	}
 	await exportReviews();
+	ctx.log('Exporting the RQ1 analysis');
+	await exportRq1();
 	ctx.log(`Wrote JSON summaries to ${EXPORT_DIR}`);
 }

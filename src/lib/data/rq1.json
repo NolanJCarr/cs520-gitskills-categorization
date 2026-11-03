@@ -1,0 +1,781 @@
+{
+	"generatedAt": "2026-11-03T21:41:01.199Z",
+	"purposeRunId": "purpose-final-20261019-183131",
+	"purposeTaxonomyId": "purpose-v4",
+	"contextRunId": "context-20261018-144151",
+	"contextTaxonomyId": "context-v1",
+	"totals": {
+		"files": 3795297,
+		"unique": 1877208,
+		"owners": 195826,
+		"repositories": 282178
+	},
+	"replicates": 2000,
+	"groups": [
+		{
+			"group": "A",
+			"unique": 310831,
+			"files": 786158,
+			"owners": 88640,
+			"filesLow": 0.1921,
+			"filesHigh": 0.2183
+		},
+		{
+			"group": "M",
+			"unique": 234552,
+			"files": 434798,
+			"owners": 46099,
+			"filesLow": 0.1034,
+			"filesHigh": 0.1281
+		},
+		{
+			"group": "L",
+			"unique": 199194,
+			"files": 424582,
+			"owners": 52893,
+			"filesLow": 0.1017,
+			"filesHigh": 0.1223
+		},
+		{
+			"group": "J",
+			"unique": 198392,
+			"files": 388474,
+			"owners": 63688,
+			"filesLow": 0.0953,
+			"filesHigh": 0.1077
+		},
+		{
+			"group": "F",
+			"unique": 129613,
+			"files": 252765,
+			"owners": 47113,
+			"filesLow": 0.0619,
+			"filesHigh": 0.0702
+		},
+		{
+			"group": "H",
+			"unique": 108611,
+			"files": 213205,
+			"owners": 40476,
+			"filesLow": 0.0524,
+			"filesHigh": 0.0592
+		},
+		{
+			"group": "Z",
+			"unique": 125141,
+			"files": 212163,
+			"owners": 19219,
+			"filesLow": 0.0366,
+			"filesHigh": 0.0895
+		},
+		{
+			"group": "B",
+			"unique": 107634,
+			"files": 208271,
+			"owners": 49695,
+			"filesLow": 0.051,
+			"filesHigh": 0.0578
+		},
+		{
+			"group": "K",
+			"unique": 106501,
+			"files": 201900,
+			"owners": 19740,
+			"filesLow": 0.0391,
+			"filesHigh": 0.0762
+		},
+		{
+			"group": "G",
+			"unique": 73036,
+			"files": 163511,
+			"owners": 18372,
+			"filesLow": 0.0385,
+			"filesHigh": 0.0479
+		},
+		{
+			"group": "I",
+			"unique": 92982,
+			"files": 155682,
+			"owners": 45890,
+			"filesLow": 0.0379,
+			"filesHigh": 0.0435
+		},
+		{
+			"group": "C",
+			"unique": 76298,
+			"files": 148695,
+			"owners": 39289,
+			"filesLow": 0.0366,
+			"filesHigh": 0.0415
+		},
+		{
+			"group": "E",
+			"unique": 72382,
+			"files": 123267,
+			"owners": 36362,
+			"filesLow": 0.0298,
+			"filesHigh": 0.0348
+		},
+		{
+			"group": "D",
+			"unique": 42041,
+			"files": 81826,
+			"owners": 23460,
+			"filesLow": 0.0206,
+			"filesHigh": 0.0225
+		}
+	],
+	"ranking": {
+		"groupsFiles": 0.9824,
+		"groupsOwners": 0.7143,
+		"codesFiles": 0.9741,
+		"codesOwners": 0.7264,
+		"moves": [
+			{
+				"code": "G2",
+				"uniqueRank": 50,
+				"filesRank": 40
+			},
+			{
+				"code": "E1",
+				"uniqueRank": 45,
+				"filesRank": 54
+			},
+			{
+				"code": "M7",
+				"uniqueRank": 20,
+				"filesRank": 29
+			},
+			{
+				"code": "I2",
+				"uniqueRank": 8,
+				"filesRank": 16
+			},
+			{
+				"code": "E4",
+				"uniqueRank": 44,
+				"filesRank": 51
+			},
+			{
+				"code": "L3",
+				"uniqueRank": 40,
+				"filesRank": 33
+			},
+			{
+				"code": "M5",
+				"uniqueRank": 31,
+				"filesRank": 38
+			},
+			{
+				"code": "B4",
+				"uniqueRank": 43,
+				"filesRank": 37
+			}
+		]
+	},
+	"associations": [
+		{
+			"scope": "all-contexts",
+			"unit": "files",
+			"chiSquare": 535751,
+			"df": 78,
+			"n": 3795297,
+			"v": 0.1534,
+			"low": 0.0713,
+			"high": 0.2196,
+			"pBelow001": true
+		},
+		{
+			"scope": "all-contexts",
+			"unit": "unique",
+			"chiSquare": 346622,
+			"df": 78,
+			"n": 2159629,
+			"v": 0.1636,
+			"low": null,
+			"high": null,
+			"pBelow001": true
+		},
+		{
+			"scope": "projects-vs-catalogs",
+			"unit": "files",
+			"chiSquare": 89991,
+			"df": 13,
+			"n": 2714450,
+			"v": 0.1821,
+			"low": 0.1424,
+			"high": 0.2339,
+			"pBelow001": true
+		},
+		{
+			"scope": "projects-vs-catalogs",
+			"unit": "unique",
+			"chiSquare": 67773,
+			"df": 13,
+			"n": 1524105,
+			"v": 0.2109,
+			"low": null,
+			"high": null,
+			"pBelow001": true
+		}
+	],
+	"comparison": [
+		{
+			"group": "B",
+			"project": 0.0695,
+			"catalog": 0.0452,
+			"low": 0.0191,
+			"high": 0.0294
+		},
+		{
+			"group": "I",
+			"project": 0.0555,
+			"catalog": 0.0312,
+			"low": 0.0192,
+			"high": 0.0297
+		},
+		{
+			"group": "E",
+			"project": 0.044,
+			"catalog": 0.022,
+			"low": 0.0174,
+			"high": 0.0263
+		},
+		{
+			"group": "J",
+			"project": 0.1123,
+			"catalog": 0.0906,
+			"low": 0.0137,
+			"high": 0.0303
+		},
+		{
+			"group": "H",
+			"project": 0.0687,
+			"catalog": 0.0487,
+			"low": 0.0155,
+			"high": 0.0248
+		},
+		{
+			"group": "C",
+			"project": 0.0519,
+			"catalog": 0.0321,
+			"low": 0.0153,
+			"high": 0.0242
+		},
+		{
+			"group": "A",
+			"project": 0.2198,
+			"catalog": 0.2053,
+			"low": -0.0025,
+			"high": 0.033
+		},
+		{
+			"group": "F",
+			"project": 0.0716,
+			"catalog": 0.0632,
+			"low": 0.0033,
+			"high": 0.0143
+		},
+		{
+			"group": "D",
+			"project": 0.0237,
+			"catalog": 0.0191,
+			"low": 0.0029,
+			"high": 0.0067
+		},
+		{
+			"group": "Z",
+			"project": 0.0424,
+			"catalog": 0.0571,
+			"low": -0.0442,
+			"high": 0.01
+		},
+		{
+			"group": "G",
+			"project": 0.0379,
+			"catalog": 0.0545,
+			"low": -0.0284,
+			"high": -0.0036
+		},
+		{
+			"group": "K",
+			"project": 0.0316,
+			"catalog": 0.062,
+			"low": -0.0534,
+			"high": -0.0147
+		},
+		{
+			"group": "L",
+			"project": 0.0894,
+			"catalog": 0.1247,
+			"low": -0.057,
+			"high": -0.0183
+		},
+		{
+			"group": "M",
+			"project": 0.0817,
+			"catalog": 0.1442,
+			"low": -0.0905,
+			"high": -0.0431
+		}
+	],
+	"scenarios": [
+		{
+			"key": "files",
+			"label": "All skill files",
+			"v": 0.1821,
+			"rows": [
+				{
+					"group": "A",
+					"project": 0.2198,
+					"catalog": 0.2053
+				},
+				{
+					"group": "M",
+					"project": 0.0817,
+					"catalog": 0.1442
+				},
+				{
+					"group": "L",
+					"project": 0.0894,
+					"catalog": 0.1247
+				},
+				{
+					"group": "J",
+					"project": 0.1123,
+					"catalog": 0.0906
+				},
+				{
+					"group": "F",
+					"project": 0.0716,
+					"catalog": 0.0632
+				},
+				{
+					"group": "H",
+					"project": 0.0687,
+					"catalog": 0.0487
+				},
+				{
+					"group": "Z",
+					"project": 0.0424,
+					"catalog": 0.0571
+				},
+				{
+					"group": "B",
+					"project": 0.0695,
+					"catalog": 0.0452
+				},
+				{
+					"group": "K",
+					"project": 0.0316,
+					"catalog": 0.062
+				},
+				{
+					"group": "G",
+					"project": 0.0379,
+					"catalog": 0.0545
+				},
+				{
+					"group": "I",
+					"project": 0.0555,
+					"catalog": 0.0312
+				},
+				{
+					"group": "C",
+					"project": 0.0519,
+					"catalog": 0.0321
+				},
+				{
+					"group": "E",
+					"project": 0.044,
+					"catalog": 0.022
+				},
+				{
+					"group": "D",
+					"project": 0.0237,
+					"catalog": 0.0191
+				}
+			]
+		},
+		{
+			"key": "no-residual",
+			"label": "Without the residual group",
+			"v": 0.1836,
+			"rows": [
+				{
+					"group": "A",
+					"project": 0.2295,
+					"catalog": 0.2177
+				},
+				{
+					"group": "M",
+					"project": 0.0853,
+					"catalog": 0.1529
+				},
+				{
+					"group": "L",
+					"project": 0.0934,
+					"catalog": 0.1323
+				},
+				{
+					"group": "J",
+					"project": 0.1173,
+					"catalog": 0.0961
+				},
+				{
+					"group": "F",
+					"project": 0.0748,
+					"catalog": 0.067
+				},
+				{
+					"group": "H",
+					"project": 0.0718,
+					"catalog": 0.0516
+				},
+				{
+					"group": "B",
+					"project": 0.0726,
+					"catalog": 0.0479
+				},
+				{
+					"group": "K",
+					"project": 0.033,
+					"catalog": 0.0658
+				},
+				{
+					"group": "G",
+					"project": 0.0396,
+					"catalog": 0.0578
+				},
+				{
+					"group": "I",
+					"project": 0.0579,
+					"catalog": 0.0331
+				},
+				{
+					"group": "C",
+					"project": 0.0542,
+					"catalog": 0.034
+				},
+				{
+					"group": "E",
+					"project": 0.046,
+					"catalog": 0.0234
+				},
+				{
+					"group": "D",
+					"project": 0.0248,
+					"catalog": 0.0202
+				}
+			]
+		},
+		{
+			"key": "unique",
+			"label": "Unique contents, not files",
+			"v": 0.2109,
+			"rows": [
+				{
+					"group": "A",
+					"project": 0.187,
+					"catalog": 0.1633
+				},
+				{
+					"group": "M",
+					"project": 0.086,
+					"catalog": 0.1641
+				},
+				{
+					"group": "L",
+					"project": 0.088,
+					"catalog": 0.1155
+				},
+				{
+					"group": "J",
+					"project": 0.1138,
+					"catalog": 0.0898
+				},
+				{
+					"group": "F",
+					"project": 0.0754,
+					"catalog": 0.0621
+				},
+				{
+					"group": "H",
+					"project": 0.0635,
+					"catalog": 0.0529
+				},
+				{
+					"group": "Z",
+					"project": 0.0459,
+					"catalog": 0.0771
+				},
+				{
+					"group": "B",
+					"project": 0.0706,
+					"catalog": 0.0458
+				},
+				{
+					"group": "K",
+					"project": 0.0368,
+					"catalog": 0.0714
+				},
+				{
+					"group": "G",
+					"project": 0.0372,
+					"catalog": 0.0513
+				},
+				{
+					"group": "I",
+					"project": 0.0658,
+					"catalog": 0.0333
+				},
+				{
+					"group": "C",
+					"project": 0.0553,
+					"catalog": 0.0304
+				},
+				{
+					"group": "E",
+					"project": 0.05,
+					"catalog": 0.0231
+				},
+				{
+					"group": "D",
+					"project": 0.0248,
+					"catalog": 0.02
+				}
+			]
+		},
+		{
+			"key": "per-owner",
+			"label": "Each owner counts once",
+			"v": 0.1334,
+			"rows": [
+				{
+					"group": "A",
+					"project": 0.247,
+					"catalog": 0.1915
+				},
+				{
+					"group": "M",
+					"project": 0.0753,
+					"catalog": 0.1376
+				},
+				{
+					"group": "L",
+					"project": 0.1025,
+					"catalog": 0.096
+				},
+				{
+					"group": "J",
+					"project": 0.1092,
+					"catalog": 0.1475
+				},
+				{
+					"group": "F",
+					"project": 0.0738,
+					"catalog": 0.05
+				},
+				{
+					"group": "H",
+					"project": 0.0494,
+					"catalog": 0.0769
+				},
+				{
+					"group": "Z",
+					"project": 0.0225,
+					"catalog": 0.0231
+				},
+				{
+					"group": "B",
+					"project": 0.0693,
+					"catalog": 0.0726
+				},
+				{
+					"group": "K",
+					"project": 0.0304,
+					"catalog": 0.0274
+				},
+				{
+					"group": "G",
+					"project": 0.0175,
+					"catalog": 0.0313
+				},
+				{
+					"group": "I",
+					"project": 0.0733,
+					"catalog": 0.0548
+				},
+				{
+					"group": "C",
+					"project": 0.0548,
+					"catalog": 0.0346
+				},
+				{
+					"group": "E",
+					"project": 0.0542,
+					"catalog": 0.0398
+				},
+				{
+					"group": "D",
+					"project": 0.0207,
+					"catalog": 0.0171
+				}
+			]
+		},
+		{
+			"key": "high-confidence",
+			"label": "High-confidence labels only",
+			"v": 0.339,
+			"rows": [
+				{
+					"group": "A",
+					"project": 0.3268,
+					"catalog": 0.2701
+				},
+				{
+					"group": "M",
+					"project": 0.0048,
+					"catalog": 0.0968
+				},
+				{
+					"group": "L",
+					"project": 0.0148,
+					"catalog": 0.167
+				},
+				{
+					"group": "J",
+					"project": 0.0366,
+					"catalog": 0.0562
+				},
+				{
+					"group": "F",
+					"project": 0.07,
+					"catalog": 0.0462
+				},
+				{
+					"group": "H",
+					"project": 0.0399,
+					"catalog": 0.0346
+				},
+				{
+					"group": "Z",
+					"project": 0.0458,
+					"catalog": 0.0577
+				},
+				{
+					"group": "B",
+					"project": 0.1069,
+					"catalog": 0.0513
+				},
+				{
+					"group": "K",
+					"project": 0.0039,
+					"catalog": 0.0269
+				},
+				{
+					"group": "G",
+					"project": 0.0263,
+					"catalog": 0.0789
+				},
+				{
+					"group": "I",
+					"project": 0.0605,
+					"catalog": 0.0167
+				},
+				{
+					"group": "C",
+					"project": 0.0954,
+					"catalog": 0.0386
+				},
+				{
+					"group": "E",
+					"project": 0.128,
+					"catalog": 0.0376
+				},
+				{
+					"group": "D",
+					"project": 0.0404,
+					"catalog": 0.0214
+				}
+			]
+		},
+		{
+			"key": "without-largest",
+			"label": "Without the 10 largest repositories of each context",
+			"v": 0.2047,
+			"rows": [
+				{
+					"group": "A",
+					"project": 0.2229,
+					"catalog": 0.2062
+				},
+				{
+					"group": "M",
+					"project": 0.0802,
+					"catalog": 0.1417
+				},
+				{
+					"group": "L",
+					"project": 0.0889,
+					"catalog": 0.1312
+				},
+				{
+					"group": "J",
+					"project": 0.1149,
+					"catalog": 0.0922
+				},
+				{
+					"group": "F",
+					"project": 0.0718,
+					"catalog": 0.0627
+				},
+				{
+					"group": "H",
+					"project": 0.0706,
+					"catalog": 0.0506
+				},
+				{
+					"group": "Z",
+					"project": 0.0329,
+					"catalog": 0.051
+				},
+				{
+					"group": "B",
+					"project": 0.0717,
+					"catalog": 0.0449
+				},
+				{
+					"group": "K",
+					"project": 0.0314,
+					"catalog": 0.0599
+				},
+				{
+					"group": "G",
+					"project": 0.0334,
+					"catalog": 0.0602
+				},
+				{
+					"group": "I",
+					"project": 0.0574,
+					"catalog": 0.0283
+				},
+				{
+					"group": "C",
+					"project": 0.0538,
+					"catalog": 0.0322
+				},
+				{
+					"group": "E",
+					"project": 0.0456,
+					"catalog": 0.0205
+				},
+				{
+					"group": "D",
+					"project": 0.0245,
+					"catalog": 0.0186
+				}
+			]
+		}
+	]
+}

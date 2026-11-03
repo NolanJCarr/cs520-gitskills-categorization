@@ -1,5 +1,5 @@
 import { kappaInterval } from './agreement.ts';
-import type { DatasetSummary, ReviewSummary, RunResults, RunSummary } from './types.ts';
+import type { DatasetSummary, ReviewSummary, Rq1Results, RunResults, RunSummary } from './types.ts';
 
 export type * from './types.ts';
 
@@ -8,11 +8,13 @@ export type * from './types.ts';
 const datasetFile = import.meta.glob<DatasetSummary>('./dataset.json', { eager: true, import: 'default' });
 const runsFile = import.meta.glob<RunSummary[]>('./runs.json', { eager: true, import: 'default' });
 const reviewsFile = import.meta.glob<ReviewSummary[]>('./reviews.json', { eager: true, import: 'default' });
+const rq1File = import.meta.glob<Rq1Results>('./rq1.json', { eager: true, import: 'default' });
 const resultFiles = import.meta.glob<RunResults>('./results/*.json', { import: 'default' });
 
 export const dataset: DatasetSummary | null = datasetFile['./dataset.json'] ?? null;
 export const runs: RunSummary[] = runsFile['./runs.json'] ?? [];
 export const reviews: ReviewSummary[] = reviewsFile['./reviews.json'] ?? [];
+export const rq1: Rq1Results | null = rq1File['./rq1.json'] ?? null;
 
 /** Runs that have exported results, newest first. */
 export const runsWithResults = runs.filter((run) => `./results/${run.id}.json` in resultFiles);
@@ -36,13 +38,16 @@ export const headlinePurpose =
 export const headlineContext =
 	done.find((run) => run.task === 'context' && run.scope === 'all') ?? done.find((run) => run.task === 'context');
 
-const largestReview = (task: ReviewSummary['task']) => reviews.filter((review) => review.task === task).sort((a, b) => b.reviewed - a.reviewed)[0];
+const largestReview = (task: ReviewSummary['task']) => reviews.filter((review) => review.task === task && review.sampling === 'random').sort((a, b) => b.reviewed - a.reviewed)[0];
 
 /** The largest human review of purpose labels, used for the accuracy headline. */
 export const mainReview = largestReview('purpose');
 
-/** The largest human review of repository labels. */
+/** The largest random human review of repository labels. */
 export const contextReview = largestReview('context');
+
+/** The review of the repository labels that hold the most files, sampled by file count. */
+export const weightedReview = reviews.find((review) => review.sampling === 'file-weighted');
 
 /** The codebook of the run a review judged, which can differ from the headline labels. */
 export const reviewedTaxonomy = (review: ReviewSummary) => runs.find((run) => run.id === review.runId)?.taxonomyId ?? review.runId;

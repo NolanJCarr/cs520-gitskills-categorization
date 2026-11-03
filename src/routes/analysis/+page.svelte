@@ -4,7 +4,8 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import StatTile from '#lib/components/StatTile.svelte';
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
-	import { contextReview, headlinePurpose, loadResults, mainReview, reviewedTaxonomy, reviewKappa, reviews, runs, wilsonInterval } from '#lib/data/index.ts';
+	import { contextReview, headlinePurpose, loadResults, mainReview, reviewedTaxonomy, reviewKappa, reviews, runs, weightedReview, wilsonInterval } from '#lib/data/index.ts';
+	import { codeName } from '#lib/labels.ts';
 	import { researchQuestions, validationChecks } from '#lib/project.ts';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 
@@ -37,6 +38,13 @@
 	const contextKappa = contextReview ? reviewKappa(contextReview) : null;
 	const contextCorrect = contextVerdict('correct');
 	const contextAccuracy = contextReview ? wilsonInterval(contextCorrect, contextReview.reviewed) : null;
+
+	const weightedLabels = [...new Set(weightedReview?.verdictsByCode.map((v) => v.code))].map((code) => {
+		const cells = weightedReview?.verdictsByCode.filter((v) => v.code === code) ?? [];
+		const count = (verdict: string) => cells.find((v) => v.verdict === verdict)?.n ?? 0;
+		const n = cells.reduce((sum, v) => sum + v.n, 0);
+		return { code, n, correct: count('correct'), partial: count('partial'), interval: wilsonInterval(count('correct'), n) };
+	});
 </script>
 
 <div class="flex flex-col gap-12 sm:gap-16">
@@ -148,6 +156,24 @@
 					value={percent(contextCorrect / contextReview.reviewed)}
 					caption="95% interval {percent(contextAccuracy.low)}–{percent(contextAccuracy.high)}; {percent((contextCorrect + contextVerdict('partial')) / contextReview.reviewed)} exact or partly right. Judged after seeing the label."
 				/>
+			</div>
+		{/if}
+
+		{#if weightedReview && weightedLabels.length}
+			<div class="mt-3 flex max-w-3xl flex-col gap-1.5">
+				<h3 class="text-base font-semibold tracking-[-0.01em]">Labels that hold the most files</h3>
+				<p class="text-sm leading-relaxed text-muted-foreground">
+					A separate review picked repositories by skill file count, so large ones count more. It shows how far these labels can be trusted for file counts. It says nothing about repositories the model gave a different label, and these figures are not overall accuracy.
+				</p>
+			</div>
+			<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+				{#each weightedLabels as label (label.code)}
+					<StatTile
+						label="{label.code} {codeName(reviewedTaxonomy(weightedReview), label.code)}"
+						value={percent(label.correct / label.n)}
+						caption="Exact code correct on {label.correct} of {label.n}, approx. 95% interval {percent(label.interval.low)}–{percent(label.interval.high)}; {percent((label.correct + label.partial) / label.n)} exact or partly right. Judged after seeing the label."
+					/>
+				{/each}
 			</div>
 		{/if}
 

@@ -198,6 +198,8 @@ CREATE TABLE IF NOT EXISTS review_sets (
 	seed INTEGER,
 	created_at VARCHAR
 );
+-- How the items were picked; NULL means uniformly at random.
+ALTER TABLE review_sets ADD COLUMN IF NOT EXISTS sampling VARCHAR;
 
 CREATE TABLE IF NOT EXISTS review_items (
 	set_id VARCHAR,

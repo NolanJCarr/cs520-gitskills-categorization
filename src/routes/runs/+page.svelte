@@ -121,7 +121,7 @@
 					<li class="flex min-w-0 flex-col gap-4 rounded-2xl border bg-card p-5">
 						<div class="flex flex-col gap-0.5">
 							<span class="truncate font-medium text-foreground-emphasis">{review.setId}</span>
-							<span class="text-xs text-muted-foreground">{review.reviewed} of {review.size} reviewed by {review.reviewers.map((r) => r.key).join(', ')}</span>
+							<span class="text-xs text-muted-foreground">{review.reviewed} of {review.size} reviewed by {review.reviewers.map((r) => r.key).join(', ')}{review.sampling === 'file-weighted' ? ' · picked by file count' : ''}</span>
 						</div>
 						<dl class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid-cols-4">
 							<div><dt class="text-xs text-muted-foreground">Exact code</dt><dd class="font-heading text-lg font-bold text-foreground-emphasis tabular-nums">{Math.round((verdict(review, 'correct') / review.reviewed) * 100)}%</dd></div>

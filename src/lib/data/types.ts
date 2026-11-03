@@ -124,6 +124,53 @@ export interface ContextResults {
 
 export type RunResults = PurposeResults | ContextResults;
 
+export interface Rq1Association {
+	scope: 'all-contexts' | 'projects-vs-catalogs';
+	unit: 'files' | 'unique';
+	chiSquare: number;
+	df: number;
+	n: number;
+	/** Cramér's V, with a 95% interval from resampling owners where the unit allows it. */
+	v: number;
+	low: number | null;
+	high: number | null;
+	pBelow001: boolean;
+}
+
+/** The project and catalog purpose mix under one way of counting. */
+export interface Rq1Scenario {
+	key: string;
+	label: string;
+	v: number;
+	rows: { group: string; project: number; catalog: number }[];
+}
+
+/** RQ1 over the skill files that have both a purpose label and a repository label. */
+export interface Rq1Results {
+	generatedAt: string;
+	purposeRunId: string;
+	purposeTaxonomyId: string;
+	contextRunId: string;
+	contextTaxonomyId: string;
+	totals: { files: number; unique: number; owners: number; repositories: number };
+	/** Owner-resampling bootstrap replicates behind the intervals. */
+	replicates: number;
+	/** `owners` are distinct per group, so they don't sum across groups. `filesLow` and `filesHigh` bound the group's share of files. */
+	groups: { group: string; unique: number; files: number; owners: number; filesLow: number; filesHigh: number }[];
+	/** Spearman correlations of the ranking by unique contents with the rankings by files and by owners. */
+	ranking: {
+		groupsFiles: number;
+		groupsOwners: number;
+		codesFiles: number;
+		codesOwners: number;
+		moves: { code: string; uniqueRank: number; filesRank: number }[];
+	};
+	associations: Rq1Association[];
+	/** Share of files per purpose group, with `low` and `high` bounding project minus catalog. */
+	comparison: { group: string; project: number; catalog: number; low: number; high: number }[];
+	scenarios: Rq1Scenario[];
+}
+
 export interface ReviewerAgreement {
 	reviewers: [string, string];
 	/** Items both reviewers have reviewed. */
@@ -139,6 +186,8 @@ export interface ReviewSummary {
 	setId: string;
 	runId: string;
 	task: 'purpose' | 'context';
+	/** Uniformly at random, or with chance proportional to each repository's skill files. */
+	sampling: 'random' | 'file-weighted';
 	/** What the blind guess records: the top-level group or the exact code. */
 	guessLevel: 'group' | 'code';
 	size: number;
@@ -149,6 +198,8 @@ export interface ReviewSummary {
 	/** First reviewer's blind guess matched the model at `guessLevel`. */
 	guessAgreement: number;
 	verdicts: Count[];
+	/** First reviewer's verdicts, split by the model's exact code. */
+	verdictsByCode: { code: string; verdict: string; n: number }[];
 	/** Rows: first reviewer's guess, columns: model, both at `guessLevel`. */
 	confusion: { guess: string; model: string; n: number }[];
 	/** Between each pair of reviewers, at `guessLevel`. */

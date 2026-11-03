@@ -3,6 +3,7 @@
 		"setId": "review-purpose-20261018-125507-1",
 		"runId": "purpose-20261018-125507",
 		"task": "purpose",
+		"sampling": "random",
 		"guessLevel": "group",
 		"size": 50,
 		"reviewed": 50,
@@ -29,6 +30,188 @@
 			{
 				"key": "wrong",
 				"n": 5
+			}
+		],
+		"verdictsByCode": [
+			{
+				"code": "A1",
+				"verdict": "partial",
+				"n": 1
+			},
+			{
+				"code": "A1",
+				"verdict": "wrong",
+				"n": 2
+			},
+			{
+				"code": "A2",
+				"verdict": "wrong",
+				"n": 2
+			},
+			{
+				"code": "A3",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "A4",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "A5",
+				"verdict": "partial",
+				"n": 1
+			},
+			{
+				"code": "A5",
+				"verdict": "wrong",
+				"n": 1
+			},
+			{
+				"code": "B1",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "C2",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "C4",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "E2",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "E3",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "E4",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "F1",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "F1",
+				"verdict": "partial",
+				"n": 1
+			},
+			{
+				"code": "F3",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "F4",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "G1",
+				"verdict": "correct",
+				"n": 3
+			},
+			{
+				"code": "I2",
+				"verdict": "correct",
+				"n": 2
+			},
+			{
+				"code": "I2",
+				"verdict": "partial",
+				"n": 1
+			},
+			{
+				"code": "J1",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "J2",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "J4",
+				"verdict": "correct",
+				"n": 2
+			},
+			{
+				"code": "K1",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "K1",
+				"verdict": "partial",
+				"n": 1
+			},
+			{
+				"code": "K2",
+				"verdict": "correct",
+				"n": 2
+			},
+			{
+				"code": "K3",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "K4",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "L1",
+				"verdict": "correct",
+				"n": 4
+			},
+			{
+				"code": "L1",
+				"verdict": "partial",
+				"n": 1
+			},
+			{
+				"code": "L5",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "M1",
+				"verdict": "correct",
+				"n": 2
+			},
+			{
+				"code": "M2",
+				"verdict": "correct",
+				"n": 2
+			},
+			{
+				"code": "M2",
+				"verdict": "partial",
+				"n": 1
+			},
+			{
+				"code": "M5",
+				"verdict": "correct",
+				"n": 2
+			},
+			{
+				"code": "Z2",
+				"verdict": "correct",
+				"n": 2
 			}
 		],
 		"confusion": [
@@ -156,6 +339,7 @@
 		"setId": "review-purpose-20261019-150546-moved-1",
 		"runId": "purpose-20261019-150546",
 		"task": "purpose",
+		"sampling": "random",
 		"guessLevel": "group",
 		"size": 15,
 		"reviewed": 15,
@@ -178,6 +362,68 @@
 			{
 				"key": "wrong",
 				"n": 3
+			}
+		],
+		"verdictsByCode": [
+			{
+				"code": "B1",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "F1",
+				"verdict": "partial",
+				"n": 1
+			},
+			{
+				"code": "F3",
+				"verdict": "wrong",
+				"n": 2
+			},
+			{
+				"code": "H3",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "K1",
+				"verdict": "partial",
+				"n": 1
+			},
+			{
+				"code": "L3",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "L4",
+				"verdict": "correct",
+				"n": 2
+			},
+			{
+				"code": "M4",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "M6",
+				"verdict": "partial",
+				"n": 1
+			},
+			{
+				"code": "Z2",
+				"verdict": "partial",
+				"n": 1
+			},
+			{
+				"code": "Z3",
+				"verdict": "correct",
+				"n": 2
+			},
+			{
+				"code": "Z3",
+				"verdict": "wrong",
+				"n": 1
 			}
 		],
 		"confusion": [
@@ -248,6 +494,7 @@
 		"setId": "review-context-20261018-144151-1",
 		"runId": "context-20261018-144151",
 		"task": "context",
+		"sampling": "random",
 		"guessLevel": "code",
 		"size": 50,
 		"reviewed": 50,
@@ -266,6 +513,48 @@
 			{
 				"key": "partial",
 				"n": 11
+			}
+		],
+		"verdictsByCode": [
+			{
+				"code": "C1",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "P1",
+				"verdict": "correct",
+				"n": 30
+			},
+			{
+				"code": "P1",
+				"verdict": "partial",
+				"n": 7
+			},
+			{
+				"code": "P2",
+				"verdict": "correct",
+				"n": 3
+			},
+			{
+				"code": "P3",
+				"verdict": "correct",
+				"n": 2
+			},
+			{
+				"code": "P4",
+				"verdict": "correct",
+				"n": 2
+			},
+			{
+				"code": "U1",
+				"verdict": "correct",
+				"n": 1
+			},
+			{
+				"code": "U1",
+				"verdict": "partial",
+				"n": 4
 			}
 		],
 		"confusion": [
@@ -343,6 +632,101 @@
 				"guess": "X1",
 				"model": "U1",
 				"n": 1
+			}
+		],
+		"agreement": []
+	},
+	{
+		"setId": "review-context-20261018-144151-weighted-1",
+		"runId": "context-20261018-144151",
+		"task": "context",
+		"sampling": "file-weighted",
+		"guessLevel": "code",
+		"size": 40,
+		"reviewed": 40,
+		"reviewers": [
+			{
+				"key": "Greg",
+				"n": 40
+			}
+		],
+		"guessAgreement": 0.725,
+		"verdicts": [
+			{
+				"key": "correct",
+				"n": 30
+			},
+			{
+				"key": "partial",
+				"n": 8
+			},
+			{
+				"key": "wrong",
+				"n": 2
+			}
+		],
+		"verdictsByCode": [
+			{
+				"code": "P2",
+				"verdict": "correct",
+				"n": 17
+			},
+			{
+				"code": "P2",
+				"verdict": "partial",
+				"n": 2
+			},
+			{
+				"code": "P2",
+				"verdict": "wrong",
+				"n": 1
+			},
+			{
+				"code": "U1",
+				"verdict": "correct",
+				"n": 13
+			},
+			{
+				"code": "U1",
+				"verdict": "partial",
+				"n": 6
+			},
+			{
+				"code": "U1",
+				"verdict": "wrong",
+				"n": 1
+			}
+		],
+		"confusion": [
+			{
+				"guess": "P1",
+				"model": "P2",
+				"n": 3
+			},
+			{
+				"guess": "P1",
+				"model": "U1",
+				"n": 2
+			},
+			{
+				"guess": "P2",
+				"model": "P2",
+				"n": 17
+			},
+			{
+				"guess": "P2",
+				"model": "U1",
+				"n": 5
+			},
+			{
+				"guess": "P3",
+				"model": "U1",
+				"n": 1
+			},
+			{
+				"guess": "U1",
+				"model": "U1",
+				"n": 12
 			}
 		],
 		"agreement": []
