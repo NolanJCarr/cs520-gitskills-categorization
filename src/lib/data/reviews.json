@@ -2,11 +2,17 @@
 	{
 		"setId": "review-purpose-20261018-125507-1",
 		"runId": "purpose-20261018-125507",
+		"task": "purpose",
+		"guessLevel": "group",
 		"size": 50,
 		"reviewed": 50,
 		"reviewers": [
 			{
 				"key": "Oleg",
+				"n": 50
+			},
+			{
+				"key": "Nolan",
 				"n": 50
 			}
 		],
@@ -131,11 +137,26 @@
 				"model": "Z",
 				"n": 2
 			}
+		],
+		"agreement": [
+			{
+				"reviewers": [
+					"Oleg",
+					"Nolan"
+				],
+				"items": 50,
+				"agree": 35,
+				"kappa": 0.666,
+				"low": 0.524,
+				"high": 0.807
+			}
 		]
 	},
 	{
 		"setId": "review-purpose-20261019-150546-moved-1",
 		"runId": "purpose-20261019-150546",
+		"task": "purpose",
+		"guessLevel": "group",
 		"size": 15,
 		"reviewed": 15,
 		"reviewers": [
@@ -220,6 +241,110 @@
 				"model": "Z",
 				"n": 3
 			}
-		]
+		],
+		"agreement": []
+	},
+	{
+		"setId": "review-context-20261018-144151-1",
+		"runId": "context-20261018-144151",
+		"task": "context",
+		"guessLevel": "code",
+		"size": 50,
+		"reviewed": 50,
+		"reviewers": [
+			{
+				"key": "Walter",
+				"n": 50
+			}
+		],
+		"guessAgreement": 0.68,
+		"verdicts": [
+			{
+				"key": "correct",
+				"n": 39
+			},
+			{
+				"key": "partial",
+				"n": 11
+			}
+		],
+		"confusion": [
+			{
+				"guess": "C1",
+				"model": "C1",
+				"n": 1
+			},
+			{
+				"guess": "C1",
+				"model": "P1",
+				"n": 1
+			},
+			{
+				"guess": "C1",
+				"model": "U1",
+				"n": 1
+			},
+			{
+				"guess": "P1",
+				"model": "P1",
+				"n": 26
+			},
+			{
+				"guess": "P1",
+				"model": "U1",
+				"n": 1
+			},
+			{
+				"guess": "P2",
+				"model": "P1",
+				"n": 4
+			},
+			{
+				"guess": "P2",
+				"model": "P2",
+				"n": 3
+			},
+			{
+				"guess": "P2",
+				"model": "U1",
+				"n": 1
+			},
+			{
+				"guess": "P3",
+				"model": "P1",
+				"n": 1
+			},
+			{
+				"guess": "P3",
+				"model": "P3",
+				"n": 2
+			},
+			{
+				"guess": "P3",
+				"model": "P4",
+				"n": 1
+			},
+			{
+				"guess": "P4",
+				"model": "P1",
+				"n": 5
+			},
+			{
+				"guess": "P4",
+				"model": "P4",
+				"n": 1
+			},
+			{
+				"guess": "U1",
+				"model": "U1",
+				"n": 1
+			},
+			{
+				"guess": "X1",
+				"model": "U1",
+				"n": 1
+			}
+		],
+		"agreement": []
 	}
 ]

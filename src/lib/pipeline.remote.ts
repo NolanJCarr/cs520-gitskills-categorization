@@ -99,6 +99,7 @@ export const submitReview = command(
 		itemId: v.string(),
 		reviewer: v.pipe(v.string(), v.trim(), v.nonEmpty()),
 		guessGroup: v.string(),
+		guessCode: v.optional(v.string()),
 		verdict: v.picklist(['correct', 'partial', 'wrong']),
 		correctedCode: v.optional(v.string()),
 		note: v.optional(v.string())

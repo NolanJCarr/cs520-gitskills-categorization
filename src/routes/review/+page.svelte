@@ -19,7 +19,7 @@
 	import CircleAlert from '@lucide/svelte/icons/circle-alert';
 	import Eye from '@lucide/svelte/icons/eye';
 
-	// Blind-first review: guess the top-level group before the model's label is shown.
+	// Blind-first review: guess before the model's label is shown. Repositories get the exact code, skills the top-level group.
 
 	function storedName() {
 		try {
@@ -40,6 +40,12 @@
 
 	const item = $derived(setId && reviewer ? await getNextReview({ setId, reviewer }) : null);
 	const taxonomy = $derived(item ? getTaxonomy(item.taxonomyId) : null);
+	const exactGuess = $derived(item?.task === 'context');
+	const guessOptions = $derived.by(() => {
+		if (!taxonomy) return [];
+		if (exactGuess) return leaves(taxonomy).map((leaf) => ({ value: leaf.code, label: `${leaf.code} ${leaf.name}`, title: leaf.definition }));
+		return taxonomy.groups.map((group) => ({ value: group.code, label: `${group.code}. ${group.name}`, title: group.description }));
+	});
 
 	let guess = $state('');
 	let revealed = $state(false);
@@ -64,7 +70,7 @@
 		saving = true;
 		error = '';
 		try {
-			await submitReview({ setId, itemId: item.itemId, reviewer, guessGroup: guess, verdict, correctedCode: verdict === 'correct' ? undefined : corrected || undefined, note: note || undefined });
+			await submitReview({ setId, itemId: item.itemId, reviewer, guessGroup: guess.slice(0, 1), guessCode: exactGuess ? guess : undefined, verdict, correctedCode: verdict === 'correct' ? undefined : corrected || undefined, note: note || undefined });
 			guess = '';
 			revealed = false;
 			verdict = '';
@@ -90,7 +96,7 @@
 <div class="flex flex-col gap-8">
 	<PageHeader
 		title="Review"
-		description="Read what the model read, guess the top-level group first, then judge the model's label. The guess is recorded before you see the answer, so agreement isn't inflated by anchoring."
+		description="Read what the model read, make a blind guess first (the top-level group for skills, the exact code for repositories), then judge the model's label. The guess is recorded before you see the answer, so agreement isn't inflated by anchoring."
 	/>
 
 	{#if current && !current.online}
@@ -163,12 +169,12 @@
 					<Card.Root>
 						<Card.Header>
 							<Card.Title>1. Your guess</Card.Title>
-							<Card.Description>Which top-level group fits best? Pick before revealing.</Card.Description>
+							<Card.Description>Which {exactGuess ? 'code' : 'top-level group'} fits best? Pick before revealing.</Card.Description>
 						</Card.Header>
 						<Card.Content class="flex flex-col gap-3">
 							<ToggleGroup.Root type="single" variant="outline" spacing={1} class="flex-wrap" value={guess} disabled={revealed} onValueChange={(v) => (guess = v)}>
-								{#each taxonomy.groups as group (group.code)}
-									<ToggleGroup.Item value={group.code} title={group.description}>{group.code}. {group.name}</ToggleGroup.Item>
+								{#each guessOptions as option (option.value)}
+									<ToggleGroup.Item value={option.value} title={option.title}>{option.label}</ToggleGroup.Item>
 								{/each}
 							</ToggleGroup.Root>
 							{#if !revealed}
@@ -179,6 +185,7 @@
 
 					{#if revealed && label}
 						{@const primary = String(label.primary ?? label.context)}
+						{@const matches = (exactGuess ? primary : primary.slice(0, 1)) === guess}
 						<Card.Root>
 							<Card.Header>
 								<Card.Title>2. The model's label</Card.Title>
@@ -188,7 +195,7 @@
 								<div class="flex flex-wrap gap-1.5">
 									<Badge>{primary} {codeName(item.taxonomyId, primary)}</Badge>
 									{#if label.secondary && label.secondary !== 'none'}<Badge variant="outline">+ {String(label.secondary)} {codeName(item.taxonomyId, String(label.secondary))}</Badge>{/if}
-									<Badge variant={primary.slice(0, 1) === guess ? 'secondary' : 'destructive'}>{primary.slice(0, 1) === guess ? 'matches your guess' : 'differs from your guess'}</Badge>
+									<Badge variant={matches ? 'secondary' : 'destructive'}>{matches ? 'matches your guess' : 'differs from your guess'}</Badge>
 								</div>
 								<p class="text-muted-foreground">{String(label.justification ?? '')}</p>
 								<dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">

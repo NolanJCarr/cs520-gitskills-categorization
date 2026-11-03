@@ -4,7 +4,7 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import StatTile from '#lib/components/StatTile.svelte';
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
-	import { headlinePurpose, loadResults, mainReview, reviewedTaxonomy, reviewKappa, reviews, runs, wilsonInterval } from '#lib/data/index.ts';
+	import { contextReview, headlinePurpose, loadResults, mainReview, reviewedTaxonomy, reviewKappa, reviews, runs, wilsonInterval } from '#lib/data/index.ts';
 	import { researchQuestions, validationChecks } from '#lib/project.ts';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 
@@ -29,8 +29,14 @@
 	const kappa = mainReview ? reviewKappa(mainReview) : null;
 	const correct = verdict('correct');
 	const accuracy = mainReview ? wilsonInterval(correct, mainReview.reviewed) : null;
-	const moved = reviews.find((review) => review !== mainReview);
+	const moved = reviews.find((review) => review.task === 'purpose' && review !== mainReview);
 	const movedKappa = moved ? reviewKappa(moved) : null;
+	const humans = mainReview?.agreement[0];
+
+	const contextVerdict = (key: string) => contextReview?.verdicts.find((v) => v.key === key)?.n ?? 0;
+	const contextKappa = contextReview ? reviewKappa(contextReview) : null;
+	const contextCorrect = contextVerdict('correct');
+	const contextAccuracy = contextReview ? wilsonInterval(contextCorrect, contextReview.reviewed) : null;
 </script>
 
 <div class="flex flex-col gap-12 sm:gap-16">
@@ -89,6 +95,7 @@
 			</p>
 		</div>
 
+		<h3 class="text-base font-semibold tracking-[-0.01em]">Purpose labels</h3>
 		<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
 			{#if mainReview && kappa}
 				<StatTile
@@ -111,13 +118,37 @@
 					caption="{percent(repeat.sameCode / repeat.overlap)} same code on {repeat.overlap} skills with the same prompt. This is consistency, not correctness."
 				/>
 			{/if}
-			<StatTile label="Human vs human" value="Not yet" caption="Every review so far is by one person." />
+			{#if mainReview && humans}
+				<StatTile
+					label="Human vs human"
+					value="κ {humans.kappa.toFixed(2)}"
+					caption="Top-level group, approx. 95% interval {humans.low.toFixed(2)}–{humans.high.toFixed(2)}, which is wide at this size. Two reviewers' blind guesses on {humans.items} {reviewedTaxonomy(mainReview)} labels."
+				/>
+			{:else}
+				<StatTile label="Human vs human" value="Not yet" caption="Every review so far is by one person." />
+			{/if}
 		</div>
 
 		{#if moved && movedKappa}
 			<p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
 				A separate blind review of {moved.reviewed} skills that {reviewedTaxonomy(moved)} moved out of code construction matched the model's group on {percent(moved.guessAgreement)} of them (κ {movedKappa.kappa.toFixed(2)}, approx. 95% interval {movedKappa.low.toFixed(2)}–{movedKappa.high.toFixed(2)}). These are harder skills than average, and the sample is small.
 			</p>
+		{/if}
+
+		{#if contextReview && contextKappa && contextAccuracy}
+			<h3 class="mt-3 text-base font-semibold tracking-[-0.01em]">Repository labels</h3>
+			<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+				<StatTile
+					label="Human vs model"
+					value="κ {contextKappa.kappa.toFixed(2)}"
+					caption="Exact code, approx. 95% interval {contextKappa.low.toFixed(2)}–{contextKappa.high.toFixed(2)}, which is wide at this size. Blind guesses on {contextReview.reviewed} {reviewedTaxonomy(contextReview)} labels."
+				/>
+				<StatTile
+					label="Exact code accuracy"
+					value={percent(contextCorrect / contextReview.reviewed)}
+					caption="95% interval {percent(contextAccuracy.low)}–{percent(contextAccuracy.high)}; {percent((contextCorrect + contextVerdict('partial')) / contextReview.reviewed)} exact or partly right. Judged after seeing the label."
+				/>
+			</div>
 		{/if}
 
 		<h3 class="mt-3 text-base font-semibold tracking-[-0.01em]">Still to do</h3>

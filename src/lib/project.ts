@@ -35,7 +35,7 @@ export const researchQuestions: { id: string; title: string; question: string; m
 			measure: "The share of each purpose under all three counts, and the share of each purpose's files in each kind of repository.",
 			compare: 'Operational projects against catalogs, and unique contents against files, which shows how much copying changes the ranking.',
 			read: 'If purposes differ between projects and catalogs, catalogs show what people collect rather than what projects use. A purpose that ranks higher by files than by unique contents owes part of its rank to copying.',
-			trust: 'Human review of the purpose labels and repeat model runs so far. Repository labels have no human check yet, so the context comparisons are provisional.',
+			trust: 'Human review of the purpose labels by two people and repeat model runs so far. One person reviewed 50 repository labels (exact code κ 0.45), and only 3 of those were catalogs, so the context comparisons stay provisional.',
 			soFar: 'Catalogs are 11% of repositories but hold 43% of skill files; operational projects are 58% and hold 29%. Code construction is the largest purpose: 16.6% of unique skills and 20.7% of files. Non-software work is 8% of files in operational projects and 14% in catalogs.'
 		}
 	},
@@ -81,15 +81,9 @@ export const researchQuestions: { id: string; title: string; question: string; m
 /** Checks on the model's output that are planned but have no result yet; the Analysis page shows the measured ones from the exported data. */
 export const validationChecks: { title: string; gap: string; plan: string; status: Status }[] = [
 	{
-		title: 'Human vs human on purpose labels',
-		gap: 'One person did every review so far, so we cannot say how much two people agree when coding the same skills.',
-		plan: "A second teammate makes blind guesses on the same 50 skills, and we report Cohen's κ between the two. A later review set records the exact code blind, because the current guess covers only the top-level group.",
-		status: 'next'
-	},
-	{
-		title: 'Human check of repository labels',
-		gap: 'No repository label has been reviewed by a person, and 79% of them are medium or low confidence, although RQ1 and the Overview rely on them.',
-		plan: 'Review about 50 random repositories, with the blind guess recording the exact code. The review tool needs this change first, because its top-level guess puts operational projects and catalogs in the same group.',
+		title: 'Project and catalog repository labels',
+		gap: 'RQ1 compares operational projects with catalogs, but the model labeled only 3 of the 50 reviewed repositories as catalogs, so the review barely tests that comparison. The reviewer guessed catalog for 4 repositories the model called operational projects.',
+		plan: 'Review a further sample weighted toward catalogs and toward operational projects near the boundary, with the blind guess recording the exact code.',
 		status: 'next'
 	},
 	{
@@ -97,6 +91,12 @@ export const validationChecks: { title: string; gap: string; plan: string; statu
 		gap: 'The model writes a one-line summary of each skill, and RQ2 is planned to match tasks on those summaries, but nothing has measured them yet. BLEU compares text with reference text, so it applies to these summaries and not to category labels.',
 		plan: 'First compare the summaries from the two runs on the same 499 skills, which measures consistency only. Then two people write reference summaries for a sample before seeing the model\'s, and we score the model against them with BLEU and embedding similarity. The human-vs-human score shows how high the model could reasonably score.',
 		status: 'next'
+	},
+	{
+		title: 'Human vs human on exact purpose codes',
+		gap: 'Two reviewers have been compared only at the top-level group, because the existing review set does not record an exact code blind.',
+		plan: "A later review set records the exact code blind from two reviewers, and we report Cohen's κ between them.",
+		status: 'later'
 	},
 	{
 		title: 'Review of the final labels',
@@ -126,12 +126,35 @@ export const milestones: { date: string; title: string; detail: string; status: 
 	{ date: '2026-10-18', title: 'Taxonomy iteration', detail: 'purpose-v1 → v2 → v3 over four pilots; v3 frozen for the full run (Other under 2%).', status: 'done' },
 	{ date: '2026-10-19', title: 'Full classification run', detail: 'purpose-v3 on all 1,877,981 unique skills and context-v1 on all 282,200 repositories through the Batches API; 99.98% labeled for $519.', status: 'done' },
 	{ date: '2026-10-19', title: 'Human review', detail: '50 random labels of the full purpose run: 76% exact code, 90% exact or partly right, 76% blind top-level agreement.', status: 'done' },
+	{ date: '2026-11-03', title: 'Second purpose review', detail: 'A second person reviewed the same 50 skills: 70% blind top-level agreement between the two reviewers, Cohen\'s κ 0.67.', status: 'done' },
+	{ date: '2026-11-03', title: 'Repository label review', detail: '50 random context-v1 labels: 68% blind exact-code agreement (κ 0.45), 78% exact code, none judged wrong.', status: 'done' },
 	{ date: '2026-11-05', title: 'Mid-point check-in', detail: 'RQ1 results from the full run and the RQ2 method.', status: 'next' },
 	{ date: 'Nov–Dec', title: 'RQ2 and RQ3 analysis', detail: 'Copy versus reinvention per purpose; consolidation case study.', status: 'later' },
 	{ date: '2026-12-15', title: 'Final report', detail: 'Course deadline. The MSR challenge deadline (4 pages, anonymized) is Dec 23.', status: 'later' }
 ];
 
 export const decisions: { date: string; topic: string; decision: string; why: string; alternatives: string }[] = [
+	{
+		date: '2026-11-03',
+		topic: 'Repository review results',
+		decision: "Report repository label accuracy from a 50-item review by one person, and keep the project and catalog comparison provisional: blind exact-code agreement 34 of 50 (68%), Cohen's κ 0.45, approx. 95% interval 0.22–0.67.",
+		why: "Walter judged the model's exact code correct for 39 of 50 repositories (78%, 95% Wilson interval 65–87%) and partly right for the other 11, with none wrong. The blind guess matched the top-level group on 45 of 50 (κ 0.51), but most repositories are in group P, so that figure says little. Of the 37 repositories the model called operational projects, the guess agreed on 26, and was a demo or tutorial for 5 and a catalog for 4. Reviewer notes often describe a repository that does more than one thing, such as a working app that is also a course assignment, or a single packaged skill that has no exact category. All 3 repositories the model called catalogs were guessed as catalogs, but 3 is too few to measure, so the review cannot yet support the project and catalog comparison in RQ1.",
+		alternatives: 'A further sample weighted toward catalogs (planned); a second reviewer of the same 50; treating the 78% as settled.'
+	},
+	{
+		date: '2026-11-03',
+		topic: 'Human-vs-human results',
+		decision: "Report top-level agreement between two reviewers of the same 50 purpose-v3 skills: 35 of 50 (70%), Cohen's κ 0.67, approx. 95% interval 0.52–0.81. Accuracy headlines stay with the first reviewer.",
+		why: "The reviewers agreed with the model about as often as with each other: Oleg's blind guess matched its group on 38 of 50 (κ 0.73) and Nolan's on 33 of 50 (κ 0.62). The intervals overlap, so 50 items cannot rank these three figures. After seeing the label, Oleg judged 38 of 50 exact codes correct and Nolan 43, so the 76% accuracy depends partly on who judges it, and the two gave the same verdict on 42 skills. In 5 of the 15 disagreements the model chose code construction, and in 4 of those neither reviewer guessed that group, which fits the earlier finding that the model over-assigns it. The agreement covers top-level groups only.",
+		alternatives: 'Reporting the mean or pooled accuracy of both reviewers; a larger set before reporting anything.'
+	},
+	{
+		date: '2026-11-03',
+		topic: 'Second reviews',
+		decision: "Blind guesses on repository labels record the exact code, while purpose guesses stay at the top-level group. Each review's accuracy figures come from its first reviewer alone, and a second reviewer adds Cohen's κ between the two.",
+		why: 'RQ1 compares operational projects (P1) with catalogs (P2), and a top-level guess cannot tell them apart. The existing purpose set recorded only the group, so a second reviewer has to guess at that level to be comparable. Pooling two reviewers would count each item twice and make the intervals look narrower than they are.',
+		alternatives: 'Exact-code guesses on purpose labels too (needs a new set, so it cannot be compared with the existing 50 reviews); pooling both reviewers; a per-set setting for the guess level.'
+	},
 	{
 		date: '2026-11-01',
 		topic: 'Validation after TA feedback',

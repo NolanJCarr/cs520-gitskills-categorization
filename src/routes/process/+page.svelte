@@ -28,7 +28,7 @@
 		},
 		{
 			title: 'Run everything, then review',
-			body: "The frozen codebook runs on all unique contents and repositories through the Message Batches API; Haiku's safety refusals are retried on Sonnet 5.5 and Opus 5.5. A reviewer then checks random labels, guessing the top-level group before seeing the model's answer so the agreement isn't inflated by anchoring. Systematic errors found there are fixed by relabeling the affected subset and merging it into the final labels."
+			body: "The frozen codebook runs on all unique contents and repositories through the Message Batches API; Haiku's safety refusals are retried on Sonnet 5.5 and Opus 5.5. A reviewer then checks random labels, guessing before seeing the model's answer (the top-level group for skills, the exact code for repositories) so the agreement isn't inflated by anchoring. Systematic errors found there are fixed by relabeling the affected subset and merging it into the final labels."
 		},
 		{
 			title: 'Analyze reuse',

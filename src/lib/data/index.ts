@@ -1,3 +1,4 @@
+import { kappaInterval } from './agreement.ts';
 import type { DatasetSummary, ReviewSummary, RunResults, RunSummary } from './types.ts';
 
 export type * from './types.ts';
@@ -35,29 +36,20 @@ export const headlinePurpose =
 export const headlineContext =
 	done.find((run) => run.task === 'context' && run.scope === 'all') ?? done.find((run) => run.task === 'context');
 
-/** The largest human review, used for the accuracy headline. */
-export const mainReview = [...reviews].sort((a, b) => b.reviewed - a.reviewed)[0];
+const largestReview = (task: ReviewSummary['task']) => reviews.filter((review) => review.task === task).sort((a, b) => b.reviewed - a.reviewed)[0];
+
+/** The largest human review of purpose labels, used for the accuracy headline. */
+export const mainReview = largestReview('purpose');
+
+/** The largest human review of repository labels. */
+export const contextReview = largestReview('context');
 
 /** The codebook of the run a review judged, which can differ from the headline labels. */
 export const reviewedTaxonomy = (review: ReviewSummary) => runs.find((run) => run.id === review.runId)?.taxonomyId ?? review.runId;
 
-/** Cohen's kappa between the reviewer's blind guess and the model's top-level group, with an approximate 95% interval. */
+/** Cohen's kappa between the first reviewer's blind guess and the model, with an approximate 95% interval. */
 export function reviewKappa({ confusion }: ReviewSummary) {
-	const n = confusion.reduce((sum, cell) => sum + cell.n, 0);
-	const guesses = new Map<string, number>();
-	const models = new Map<string, number>();
-	let agree = 0;
-	for (const { guess, model, n: count } of confusion) {
-		if (guess === model) agree += count;
-		guesses.set(guess, (guesses.get(guess) ?? 0) + count);
-		models.set(model, (models.get(model) ?? 0) + count);
-	}
-	const observed = agree / n;
-	let expected = 0;
-	for (const [group, count] of guesses) expected += (count / n) * ((models.get(group) ?? 0) / n);
-	const kappa = (observed - expected) / (1 - expected);
-	const margin = 1.96 * Math.sqrt((observed * (1 - observed)) / n) / (1 - expected);
-	return { kappa, low: kappa - margin, high: Math.min(kappa + margin, 1) };
+	return kappaInterval(confusion.map(({ guess, model, n }) => ({ a: guess, b: model, n })));
 }
 
 /** 95% Wilson interval of a proportion. */

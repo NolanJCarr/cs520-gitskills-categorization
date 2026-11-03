@@ -7,15 +7,18 @@ import type {
 	DatasetSummary,
 	PurposeResults,
 	RepoExample,
+	ReviewerAgreement,
 	ReviewSummary,
 	RunComparison,
 	RunSummary,
 	SkillExample
 } from '../../src/lib/data/types.ts';
+import { kappaInterval } from '../../src/lib/data/agreement.ts';
 import { EXPORT_DIR, ensureDir } from './config.ts';
 import { all, getMeta, one } from './db.ts';
 import { datasetStage } from './ingest.ts';
 import type { JobContext } from './jobs.ts';
+import { guessesExactCode } from './review.ts';
 import { runUsage, type RunRow } from './runs.ts';
 
 // Writes the small JSON summaries that are committed and rendered by the web app.
@@ -158,21 +161,11 @@ async function exportPurpose(run: RunSummary): Promise<void> {
 	write(`results/${run.id}.json`, results);
 }
 
-/** Agreement corrected for chance: (observed - expected) / (1 - expected). */
+const round3 = (value: number) => Math.round(value * 1000) / 1000;
+
+/** Agreement corrected for chance. */
 function cohensKappa(pairs: [string, string][]): number {
-	const n = pairs.length;
-	if (n === 0) return 0;
-	const left = new Map<string, number>();
-	const right = new Map<string, number>();
-	let agree = 0;
-	for (const [a, b] of pairs) {
-		if (a === b) agree++;
-		left.set(a, (left.get(a) ?? 0) + 1);
-		right.set(b, (right.get(b) ?? 0) + 1);
-	}
-	let expected = 0;
-	for (const [code, count] of left) expected += (count / n) * ((right.get(code) ?? 0) / n);
-	return expected === 1 ? 1 : Math.round(((agree / n - expected) / (1 - expected)) * 1000) / 1000;
+	return round3(kappaInterval(pairs.map(([a, b]) => ({ a, b, n: 1 }))).kappa);
 }
 
 /** How a purpose run's labels differ from the latest earlier purpose run on the same skills. */
@@ -236,20 +229,49 @@ async function exportContext(run: RunSummary): Promise<void> {
 	write(`results/${run.id}.json`, results);
 }
 
-async function exportReviews(): Promise<void> {
-	const sets = await all<{ id: string; run_id: string; size: number }>(`SELECT id, run_id, size FROM review_sets ORDER BY created_at`);
+/** Cohen's kappa between the blind guesses of each pair of reviewers, on the items both have reviewed. */
+async function reviewerAgreement(setId: string, guess: string, reviewers: string[]): Promise<ReviewerAgreement[]> {
+	const pairs = reviewers.flatMap((first, i) => reviewers.slice(i + 1).map((second) => [first, second]));
+	const agreement: ReviewerAgreement[] = [];
+	for (const [first, second] of pairs) {
+		const cells = await all<{ a: string; b: string; n: number }>(`
+			SELECT x.${guess} a, y.${guess} b, count(*)::INTEGER n
+			FROM reviews x JOIN reviews y ON y.set_id = x.set_id AND y.item_id = x.item_id AND y.reviewer = $3
+			WHERE x.set_id = $1 AND x.reviewer = $2 GROUP BY 1, 2`, [setId, first, second]);
+		if (!cells.length) continue;
+		const { kappa, low, high } = kappaInterval(cells);
+		agreement.push({
+			reviewers: [first, second],
+			items: cells.reduce((sum, cell) => sum + cell.n, 0),
+			agree: cells.reduce((sum, cell) => sum + (cell.a === cell.b ? cell.n : 0), 0),
+			kappa: round3(kappa), low: round3(low), high: round3(high)
+		});
+	}
+	return agreement;
+}
+
+export async function exportReviews(): Promise<void> {
+	const sets = await all<{ id: string; run_id: string; size: number; task: RunRow['task'] }>(
+		`SELECT s.id, s.run_id, s.size, r.task FROM review_sets s JOIN runs r ON r.id = s.run_id ORDER BY s.created_at`);
 	const summaries: ReviewSummary[] = [];
 	for (const set of sets) {
-		const params = [set.id];
-		const joined = `FROM reviews r JOIN review_sets s ON s.id = r.set_id JOIN labels l ON l.run_id = s.run_id AND l.item_id = r.item_id WHERE r.set_id = $1`;
+		const reviewers = await counts(`SELECT reviewer "key", count(*)::INTEGER n FROM reviews WHERE set_id = $1 GROUP BY 1 ORDER BY min(created_at), 1`, [set.id]);
+		if (!reviewers.length) continue;
+		// The first reviewer's numbers stand for the set, so each item counts once and a second reviewer can't narrow the intervals.
+		const params = [set.id, reviewers[0].key];
+		const exact = guessesExactCode(set.task);
+		const guess = exact ? 'guess_code' : 'guess_group';
+		const model = exact ? 'l.primary_code' : 'left(l.primary_code, 1)';
+		const joined = `FROM reviews r JOIN review_sets s ON s.id = r.set_id JOIN labels l ON l.run_id = s.run_id AND l.item_id = r.item_id WHERE r.set_id = $1 AND r.reviewer = $2`;
 		const stats = await one<{ reviewed: number; agree: number }>(
-			`SELECT count(*)::INTEGER reviewed, count(*) FILTER (WHERE r.guess_group = left(l.primary_code, 1))::INTEGER agree ${joined}`, params);
+			`SELECT count(*)::INTEGER reviewed, count(*) FILTER (WHERE r.${guess} = ${model})::INTEGER agree ${joined}`, params);
 		summaries.push({
-			setId: set.id, runId: set.run_id, size: set.size, reviewed: stats?.reviewed ?? 0,
-			reviewers: await counts(`SELECT reviewer "key", count(*)::INTEGER n FROM reviews WHERE set_id = $1 GROUP BY 1 ORDER BY 2 DESC`, params),
+			setId: set.id, runId: set.run_id, task: set.task, guessLevel: exact ? 'code' : 'group', size: set.size, reviewed: stats?.reviewed ?? 0,
+			reviewers,
 			guessAgreement: stats?.reviewed ? stats.agree / stats.reviewed : 0,
-			verdicts: await counts(`SELECT verdict "key", count(*)::INTEGER n FROM reviews WHERE set_id = $1 GROUP BY 1 ORDER BY 2 DESC`, params),
-			confusion: await all(`SELECT r.guess_group guess, left(l.primary_code, 1) model, count(*)::INTEGER n ${joined} GROUP BY 1, 2 ORDER BY 1, 2`, params)
+			verdicts: await counts(`SELECT verdict "key", count(*)::INTEGER n FROM reviews WHERE set_id = $1 AND reviewer = $2 GROUP BY 1 ORDER BY 2 DESC`, params),
+			confusion: await all(`SELECT r.${guess} guess, ${model} model, count(*)::INTEGER n ${joined} GROUP BY 1, 2 ORDER BY 1, 2`, params),
+			agreement: await reviewerAgreement(set.id, guess, reviewers.map((r) => r.key))
 		});
 	}
 	write('reviews.json', summaries);
