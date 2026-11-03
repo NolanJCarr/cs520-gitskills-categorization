@@ -217,4 +217,6 @@ CREATE TABLE IF NOT EXISTS reviews (
 	created_at VARCHAR,
 	PRIMARY KEY (set_id, item_id, reviewer)
 );
+-- Exact code of the blind guess, where the guess records one (see guessesExactCode in review.ts).
+ALTER TABLE reviews ADD COLUMN IF NOT EXISTS guess_code VARCHAR;
 `;

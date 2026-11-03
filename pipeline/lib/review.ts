@@ -2,9 +2,15 @@ import { all, now, one, run } from './db.ts';
 import { contextMessages, purposeMessages } from './messages.ts';
 import type { RunRow } from './runs.ts';
 
-// Human review of model labels. Each reviewer first makes a blind one-click guess of the
-// top-level group, then sees the model's label and judges it. The blind guess gives an
-// accuracy number that is not inflated by anchoring on the model's answer.
+// Human review of model labels. Each reviewer first makes a blind one-click guess, then sees
+// the model's label and judges it. The blind guess gives an accuracy number that is not
+// inflated by anchoring on the model's answer.
+
+/**
+ * Repository guesses are the exact code, because RQ1 compares P1 with P2 and both are in group P.
+ * Purpose guesses stay at the top-level group so a second reviewer of an existing set can be compared with the first.
+ */
+export const guessesExactCode = (task: RunRow['task']) => task === 'context';
 
 export async function createReviewSet(runId: string, size: number, seed = 1) {
 	const target = await one<RunRow>('SELECT * FROM runs WHERE id = $1', [runId]);
@@ -73,14 +79,15 @@ export interface ReviewInput {
 	itemId: string;
 	reviewer: string;
 	guessGroup: string;
+	guessCode?: string | null;
 	verdict: 'correct' | 'partial' | 'wrong';
 	correctedCode?: string | null;
 	note?: string | null;
 }
 
 export async function saveReview(input: ReviewInput) {
-	await run(`INSERT OR REPLACE INTO reviews VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`, [
-		input.setId, input.itemId, input.reviewer.trim(), input.guessGroup, input.verdict,
+	await run(`INSERT OR REPLACE INTO reviews (set_id, item_id, reviewer, guess_group, guess_code, verdict, corrected_code, note, created_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`, [
+		input.setId, input.itemId, input.reviewer.trim(), input.guessGroup, input.guessCode || null, input.verdict,
 		input.correctedCode || null, input.note || null, now()
 	]);
 }

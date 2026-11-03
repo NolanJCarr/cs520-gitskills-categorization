@@ -113,7 +113,7 @@
 			<div class="flex flex-col gap-1.5">
 				<h2 class="text-xl font-bold tracking-[-0.02em]">Human review</h2>
 				<p class="max-w-3xl text-sm text-muted-foreground">
-					A reviewer guesses the top-level group before seeing the model's label, then judges the label.
+					A reviewer guesses before seeing the model's label (the top-level group for skills, the exact code for repositories), then judges the label. Each figure is the first reviewer's.
 				</p>
 			</div>
 			<ul class="grid gap-3 md:grid-cols-2">

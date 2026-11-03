@@ -124,15 +124,33 @@ export interface ContextResults {
 
 export type RunResults = PurposeResults | ContextResults;
 
+export interface ReviewerAgreement {
+	reviewers: [string, string];
+	/** Items both reviewers have reviewed. */
+	items: number;
+	agree: number;
+	/** Cohen's kappa with an approximate 95% interval. */
+	kappa: number;
+	low: number;
+	high: number;
+}
+
 export interface ReviewSummary {
 	setId: string;
 	runId: string;
+	task: 'purpose' | 'context';
+	/** What the blind guess records: the top-level group or the exact code. */
+	guessLevel: 'group' | 'code';
 	size: number;
+	/** This count, `guessAgreement`, `verdicts` and `confusion` are the first reviewer's, so each item counts once. */
 	reviewed: number;
+	/** First reviewer first. */
 	reviewers: Count[];
-	/** Reviewer's blind top-level guess matched the model's top-level group. */
+	/** First reviewer's blind guess matched the model at `guessLevel`. */
 	guessAgreement: number;
 	verdicts: Count[];
-	/** Rows: reviewer guess group, columns: model group. */
+	/** Rows: first reviewer's guess, columns: model, both at `guessLevel`. */
 	confusion: { guess: string; model: string; n: number }[];
+	/** Between each pair of reviewers, at `guessLevel`. */
+	agreement: ReviewerAgreement[];
 }
