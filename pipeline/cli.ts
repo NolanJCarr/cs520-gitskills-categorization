@@ -6,14 +6,15 @@
 //   npm run pipeline:cli -- github sample|all
 //   npm run pipeline:cli -- run purpose|context sample|all [limit] [direct|batch]
 //   npm run pipeline:cli -- review-set <run id> <size> [seed]
-//   npm run pipeline:cli -- export [reviews]
+//   npm run pipeline:cli -- review-set-weighted <run id> <size per code> <code,code> [seed]
+//   npm run pipeline:cli -- export [reviews|rq1]
 //   npm run pipeline:cli -- sql "SELECT count(*) FROM skills"
 import { all } from './lib/db.ts';
-import { exportAll, exportReviews } from './lib/export.ts';
+import { exportAll, exportReviews, exportRq1 } from './lib/export.ts';
 import { fetchGithub } from './lib/github.ts';
 import { ingestFull, ingestMetadata, ingestSample } from './lib/ingest.ts';
 import { listJobs, startJob, type Job } from './lib/jobs.ts';
-import { createReviewSet } from './lib/review.ts';
+import { createFileWeightedReviewSet, createReviewSet } from './lib/review.ts';
 import { createRun } from './lib/runs.ts';
 
 const [command, ...args] = process.argv.slice(2);
@@ -60,12 +61,15 @@ switch (command) {
 	case 'review-set':
 		console.log(await createReviewSet(args[0], Number(args[1]), args[2] ? Number(args[2]) : undefined));
 		break;
+	case 'review-set-weighted':
+		console.log(await createFileWeightedReviewSet(args[0], Number(args[1]), (args[2] ?? '').split(',').filter(Boolean), args[3] ? Number(args[3]) : undefined));
+		break;
 	case 'export':
-		await waitFor(startJob('export', 'export', 'Export JSON summaries', args[0] === 'reviews' ? exportReviews : exportAll));
+		await waitFor(startJob('export', 'export', 'Export JSON summaries', args[0] === 'reviews' ? exportReviews : args[0] === 'rq1' ? exportRq1 : exportAll));
 		break;
 	case 'sql':
 		console.table(await all(args.join(' ')));
 		break;
 	default:
-		console.log('Commands: ingest <step> | github <scope> | run <task> <scope> [limit] [mode] | review-set <run id> <size> [seed] | export [reviews] | sql <query>');
+		console.log('Commands: ingest <step> | github <scope> | run <task> <scope> [limit] [mode] | review-set <run id> <size> [seed] | review-set-weighted <run id> <size per code> <code,code> [seed] | export [reviews|rq1] | sql <query>');
 }

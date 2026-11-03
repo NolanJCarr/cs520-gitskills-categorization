@@ -1,5 +1,5 @@
 import { all, now, one, run } from './db.ts';
-import { contextMessages, purposeMessages } from './messages.ts';
+import { contextMessages, purposeMessages, quote } from './messages.ts';
 import type { RunRow } from './runs.ts';
 
 // Human review of model labels. Each reviewer first makes a blind one-click guess, then sees
@@ -20,7 +20,7 @@ export async function createReviewSet(runId: string, size: number, seed = 1) {
 	const labeled = await one<{ n: number }>(`SELECT count(*)::INTEGER n FROM labels WHERE run_id = $1 AND error IS NULL`, [runId]);
 	if (!labeled?.n) throw new Error('This run has no labels yet.');
 	const n = Math.min(Math.floor(size), labeled.n);
-	await run(`INSERT INTO review_sets VALUES ($1, $2, $3, $4, $5)`, [id, runId, n, seed, now()]);
+	await run(`INSERT INTO review_sets (id, run_id, size, seed, created_at) VALUES ($1, $2, $3, $4, $5)`, [id, runId, n, seed, now()]);
 	await run(
 		`INSERT INTO review_items
 		SELECT $1, item_id, row_number() OVER (ORDER BY md5(item_id || $3))::INTEGER
@@ -28,6 +28,38 @@ export async function createReviewSet(runId: string, size: number, seed = 1) {
 		[id, runId, `review${seed}`]
 	);
 	return { id, size: n };
+}
+
+/**
+ * Reviews the repository labels that hold the most skill files. A few repositories hold most of the
+ * files, so each one's chance of being picked is proportional to its file count (weighted sampling
+ * without replacement, using exponential keys), which makes the result speak for files, not repositories.
+ * Repositories already in a set of this run are skipped. The id and the shuffled order don't reveal the
+ * codes, because a reviewer who knows them is no longer guessing blind.
+ */
+export async function createFileWeightedReviewSet(runId: string, perCode: number, codes: string[], seed = 1) {
+	const target = await one<RunRow>('SELECT * FROM runs WHERE id = $1', [runId]);
+	if (!target) throw new Error(`No run ${runId}`);
+	if (target.task !== 'context') throw new Error('File-weighted review sets are for repository context runs.');
+	if (!codes.length || !(perCode >= 1)) throw new Error('Give a size per code and at least one code.');
+	const id = `review-${runId}-weighted-${seed}`;
+	if (await one('SELECT id FROM review_sets WHERE id = $1', [id])) throw new Error(`Review set ${id} already exists; pick another seed.`);
+	await run(
+		`INSERT INTO review_items
+		WITH files AS (SELECT repo_full_name item_id, count(*)::DOUBLE n FROM occurrences GROUP BY 1),
+		picked AS (
+			SELECT l.item_id FROM labels l JOIN files f ON f.item_id = l.item_id
+			WHERE l.run_id = $2 AND l.error IS NULL AND l.primary_code IN (${codes.map(quote).join(', ')})
+				AND l.item_id NOT IN (SELECT i.item_id FROM review_items i JOIN review_sets s ON s.id = i.set_id WHERE s.run_id = $2)
+			QUALIFY row_number() OVER (PARTITION BY l.primary_code ORDER BY -ln((hash(l.item_id || $3)::DOUBLE + 1) / pow(2, 64)) / f.n) <= ${Math.floor(perCode)}
+		)
+		SELECT $1, item_id, row_number() OVER (ORDER BY hash(item_id || $4))::INTEGER FROM picked`,
+		[id, runId, `weighted${seed}`, `order${seed}`]
+	);
+	const size = (await one<{ n: number }>(`SELECT count(*)::INTEGER n FROM review_items WHERE set_id = $1`, [id]))?.n ?? 0;
+	if (!size) throw new Error('No repositories with those codes.');
+	await run(`INSERT INTO review_sets (id, run_id, size, seed, created_at, sampling) VALUES ($1, $2, $3, $4, $5, 'file-weighted')`, [id, runId, size, seed, now()]);
+	return { id, size };
 }
 
 export function listReviewSets() {

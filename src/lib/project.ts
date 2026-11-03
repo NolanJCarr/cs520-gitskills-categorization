@@ -29,14 +29,14 @@ export const researchQuestions: { id: string; title: string; question: string; m
 		title: 'What do developers codify?',
 		question: 'What purposes do skills serve, and in which repository contexts (operational projects, catalogs, templates, demos, personal setups) do they appear?',
 		method: 'Two-level purpose taxonomy and a repository-context taxonomy, applied to every unique skill with Claude Haiku 5.5 and checked by human review.',
-		status: 'active',
+		status: 'done',
 		analysis: {
 			count: 'Each purpose three ways: unique skill contents, skill files (every copy) and distinct owners. Each repository once for its context.',
 			measure: "The share of each purpose under all three counts, and the share of each purpose's files in each kind of repository.",
 			compare: 'Operational projects against catalogs, and unique contents against files, which shows how much copying changes the ranking.',
 			read: 'If purposes differ between projects and catalogs, catalogs show what people collect rather than what projects use. A purpose that ranks higher by files than by unique contents owes part of its rank to copying.',
-			trust: 'Human review of the purpose labels by two people and repeat model runs so far. One person reviewed 50 repository labels (exact code κ 0.45), and only 3 of those were catalogs, so the context comparisons stay provisional.',
-			soFar: 'Catalogs are 11% of repositories but hold 43% of skill files; operational projects are 58% and hold 29%. Code construction is the largest purpose: 16.6% of unique skills and 20.7% of files. Non-software work is 8% of files in operational projects and 14% in catalogs.'
+			trust: 'Human review of the purpose labels by two people and repeat model runs so far. Repository labels have a random review of 50 (exact code κ 0.45) and a review of 40 picked by file count: catalog labels 85% exact, personal configuration labels 65%. Each repository review has one reviewer, and neither measures how many catalogs got another label, so the context comparisons stay provisional.',
+			soFar: "Code construction is the largest purpose by every count: 16.6% of unique skills, 20.7% of files and 45% of owners. Non-software work is second by unique skills (12.5%) but sixth by owners, and copying barely changes the order of purposes (Spearman 0.98). Catalogs are 11% of repositories but hold 43% of skill files; operational projects are 58% and hold 29%. The purpose mix differs only modestly between them (Cramér's V 0.18). Catalogs lean toward non-software work (14.4% of files against 8.2%) and security, and projects toward testing, documentation and version control. Those leans hold under all six ways of counting; some others, such as agent engineering, do not."
 		}
 	},
 	{
@@ -81,16 +81,22 @@ export const researchQuestions: { id: string; title: string; question: string; m
 /** Checks on the model's output that are planned but have no result yet; the Analysis page shows the measured ones from the exported data. */
 export const validationChecks: { title: string; gap: string; plan: string; status: Status }[] = [
 	{
-		title: 'Project and catalog repository labels',
-		gap: 'RQ1 compares operational projects with catalogs, but the model labeled only 3 of the 50 reviewed repositories as catalogs, so the review barely tests that comparison. The reviewer guessed catalog for 4 repositories the model called operational projects.',
-		plan: 'Review a further sample weighted toward catalogs and toward operational projects near the boundary, with the blind guess recording the exact code.',
-		status: 'next'
-	},
-	{
 		title: 'BLEU and semantic similarity on task summaries',
 		gap: 'The model writes a one-line summary of each skill, and RQ2 is planned to match tasks on those summaries, but nothing has measured them yet. BLEU compares text with reference text, so it applies to these summaries and not to category labels.',
 		plan: 'First compare the summaries from the two runs on the same 499 skills, which measures consistency only. Then two people write reference summaries for a sample before seeing the model\'s, and we score the model against them with BLEU and embedding similarity. The human-vs-human score shows how high the model could reasonably score.',
 		status: 'next'
+	},
+	{
+		title: 'Catalogs the model missed',
+		gap: 'The file-count review tests whether the catalog label is right, not how many catalogs got another label. In the random review, the reviewer guessed catalog for 4 of the 37 repositories labeled operational projects.',
+		plan: 'Review large repositories with other labels, picked by file count.',
+		status: 'later'
+	},
+	{
+		title: 'Human vs human on repository labels',
+		gap: 'Each repository review has one reviewer, so a human-vs-human number exists only for purpose labels.',
+		plan: 'A second person reviews one of the existing repository sets, if the TA asks for agreement on every label type.',
+		status: 'later'
 	},
 	{
 		title: 'Human vs human on exact purpose codes',
@@ -128,12 +134,35 @@ export const milestones: { date: string; title: string; detail: string; status: 
 	{ date: '2026-10-19', title: 'Human review', detail: '50 random labels of the full purpose run: 76% exact code, 90% exact or partly right, 76% blind top-level agreement.', status: 'done' },
 	{ date: '2026-11-03', title: 'Second purpose review', detail: 'A second person reviewed the same 50 skills: 70% blind top-level agreement between the two reviewers, Cohen\'s κ 0.67.', status: 'done' },
 	{ date: '2026-11-03', title: 'Repository label review', detail: '50 random context-v1 labels: 68% blind exact-code agreement (κ 0.45), 78% exact code, none judged wrong.', status: 'done' },
+	{ date: '2026-11-03', title: 'Catalog and personal label review', detail: '40 repositories picked by file count: catalog labels 85% exact code, personal configuration labels 65%.', status: 'done' },
+	{ date: '2026-11-03', title: 'RQ1 analysis', detail: "Purposes counted by unique contents, files and owners; operational projects against catalogs, with Cramér's V 0.18 and owner-resampled intervals.", status: 'done' },
 	{ date: '2026-11-05', title: 'Mid-point check-in', detail: 'RQ1 results from the full run and the RQ2 method.', status: 'next' },
 	{ date: 'Nov–Dec', title: 'RQ2 and RQ3 analysis', detail: 'Copy versus reinvention per purpose; consolidation case study.', status: 'later' },
 	{ date: '2026-12-15', title: 'Final report', detail: 'Course deadline. The MSR challenge deadline (4 pages, anonymized) is Dec 23.', status: 'later' }
 ];
 
 export const decisions: { date: string; topic: string; decision: string; why: string; alternatives: string }[] = [
+	{
+		date: '2026-11-03',
+		topic: 'RQ1 statistics',
+		decision: "Lead with effect sizes: Cramér's V on purpose by repository type, Spearman correlations between rankings, and differences in file share with 95% intervals from resampling owners. Report chi-square but do not rely on it. Show shares with and without the residual group, and test the project and catalog comparison six ways.",
+		why: "With 3.8M files almost any gap is significant, and copies of one skill are not independent, so chi-square p-values say little. Resampling owners respects that one owner's files move together and that a few huge repositories hold much of the data. The intervals cover this sampling only, not labeling errors, and are not adjusted for 14 comparisons. Non-software work, security, testing, documentation, version control, build and operations, and debugging have clear gaps that keep the same lean under all six counts. Agent engineering flips when each owner counts once (+2.2 points to −3.8) and in high-confidence labels (−2.0), so its lean toward projects is not a stable finding. Residual skills are shown both ways because mass-generated templates (53,129 unique skills from 528 owners) and stubs say little about what developers codify.",
+		alternatives: 'Chi-square p-values alone; standardized residuals per cell; a mixed model with owner as a random effect; excluding residual skills outright.'
+	},
+	{
+		date: '2026-11-03',
+		topic: 'Catalog and personal review results',
+		decision: 'Report the catalog file share with its review result, and treat the personal configuration file share as likely too high. Keep the labels as the model gave them.',
+		why: "Greg judged the exact code correct for 17 of 20 catalog labels (85%, 95% Wilson interval 64–95%) and 13 of 20 personal configuration labels (65%, 43–82%), picked by file count; the blind guess matched on 17 and 12. All 3 catalog misses were guessed as operational projects: applications that also carry large skill folders. Of the 8 personal configuration misses, 5 were guessed as catalogs, 2 as operational projects and 1 as a template. One repository with 110,654 files, 16% of all personal configuration files, was labeled personal with low confidence and guessed as a catalog; moving that one repository would take catalogs from 42.9% to 45.8% of files and personal configuration from 18.5% to 15.6%. Errors run both ways for catalogs, so 43% looks about right, but 20 repositories cannot pin it closely. This review does not measure catalogs the model gave another label.",
+		alternatives: 'Correcting individual labels by hand; estimating corrected shares from the review, which 20 items per label would leave very wide; checking the largest repositories one by one, since the top 10 of each label hold a quarter of its files.'
+	},
+	{
+		date: '2026-11-03',
+		topic: 'Review of catalog and personal labels',
+		decision: 'One further repository review: 20 catalog and 20 personal configuration labels, with each repository picked in proportion to its skill files. No second reviewer on repository labels for now.',
+		why: 'RQ1 reports files, and these two labels hold 61% of them, but a random sample of repositories mostly finds small ones: the median catalog has 4 files, while the top 100 catalogs hold half of all catalog files. Weighting by files makes the result speak for the file shares in RQ1. It tests whether these labels are right, not how many catalogs the model missed. A second reviewer was the alternative, but the catalog finding is a main result and rested on 3 reviewed repositories, while human agreement is already measured on purpose labels.',
+		alternatives: 'A second reviewer on the 50 random repositories (still possible if the TA asks for agreement on repository labels); a uniform sample within each label; reviewing only the largest repositories.'
+	},
 	{
 		date: '2026-11-03',
 		topic: 'Repository review results',

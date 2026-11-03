@@ -17,7 +17,7 @@ The web app (this SvelteKit site) documents the project and shows results. The c
 1. `pipeline/` loads GitSkills into a local DuckDB file (`data/gitskills.duckdb`, never committed): the authors' 13k-skill uniform sample, then metadata of the full dataset, then full text.
 2. It fetches README excerpts, topics and template flags for repositories through the GitHub GraphQL API, using your `gh` login.
 3. It classifies each unique skill (purpose) and each repository (context) with Claude Haiku 5.5, using the versioned codebooks in `src/lib/taxonomy/`. Small runs call the API directly; large runs use the Message Batches API.
-4. A reviewer checks a random sample of labels (a blind guess first, then a verdict). The guess is the top-level group for skills and the exact code for repositories. Two teammates have reviewed the purpose labels and one the repository labels so far; the Analysis page shows the results and lists the checks still to do.
+4. A reviewer checks a random sample of labels (a blind guess first, then a verdict). The guess is the top-level group for skills and the exact code for repositories. Two teammates have reviewed the purpose labels and two others the repository labels so far; the Analysis page shows the results and lists the checks still to do.
 5. It exports small JSON summaries to `src/lib/data/`, which are committed and rendered by the deployed site.
 
 ## Running the pipeline
@@ -41,7 +41,8 @@ npm run pipeline:cli -- github sample      # or: github all (several hours)
 npm run pipeline:cli -- run purpose sample 200
 npm run pipeline:cli -- run context sample 200
 npm run pipeline:cli -- review-set context-20261018-144151 50
-npm run pipeline:cli -- export             # or: export reviews (only the review summaries)
+npm run pipeline:cli -- review-set-weighted context-20261018-144151 20 P2,U1
+npm run pipeline:cli -- export             # or: export reviews, export rq1 (only those summaries)
 ```
 
 ## Tech Stack

@@ -8,11 +8,12 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { headlinePurpose, loadResults, runsWithResults, type Count } from '#lib/data/index.ts';
+	import { headlinePurpose, loadResults, rq1, runsWithResults, type Count } from '#lib/data/index.ts';
 	import { codeName, groupBars, groupName, leafBars, metricLabels, runKind, type Metric } from '#lib/labels.ts';
 	import { getTaxonomy, leaves } from '#lib/taxonomy/index.ts';
 	import ChartBar from '@lucide/svelte/icons/chart-bar';
 	import ExternalLink from '@lucide/svelte/icons/external-link';
+	import Rq1Findings from './Rq1Findings.svelte';
 
 	const runId = $derived(page.url.searchParams.get('run') ?? headlinePurpose?.id ?? runsWithResults[0]?.id ?? '');
 	const results = $derived(runId ? await loadResults(runId) : null);
@@ -66,6 +67,8 @@
 		description="What every classification run found. Unique contents count each distinct skill once, files count every copy, and owners count distinct GitHub accounts so mass-copying aggregator repositories don't dominate."
 	/>
 
+	{#if rq1}<Rq1Findings {rq1} />{/if}
+
 	{#if runItems.length === 0 || !results}
 		<Empty.Root class="border">
 			<Empty.Header>
@@ -75,6 +78,7 @@
 			</Empty.Header>
 		</Empty.Root>
 	{:else}
+		<h2 class="text-xl font-bold tracking-[-0.02em]">Results by run</h2>
 		<div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
 			<Select.Root type="single" items={runItems} value={runId} onValueChange={(value) => goto(`?run=${value}`, { reset: false })}>
 				<Select.Trigger class="w-full md:w-[26rem]" aria-label="Run">
