@@ -20,6 +20,7 @@ import { datasetStage } from './ingest.ts';
 import type { JobContext } from './jobs.ts';
 import { guessesExactCode } from './review.ts';
 import { buildRq1 } from './rq1.ts';
+import { buildRq2 } from './rq2.ts';
 import { runUsage, type RunRow } from './runs.ts';
 
 // Writes the small JSON summaries that are committed and rendered by the web app.
@@ -279,14 +280,24 @@ export async function exportReviews(): Promise<void> {
 	write('reviews.json', summaries);
 }
 
-/** The RQ1 analysis over the headline labels: the merged final purpose run if there is one, and the newest full context run. */
-export async function exportRq1(): Promise<void> {
+/** The headline labels: the merged final purpose run if there is one, and the newest full context run. */
+async function headlineRuns() {
 	const purpose = await one<{ id: string; taxonomy_id: string }>(`
 		SELECT id, taxonomy_id FROM runs WHERE task = 'purpose' AND status = 'done'
 		ORDER BY starts_with(scope, 'merge:') DESC, (scope = 'all') DESC, created_at DESC LIMIT 1`);
 	const context = await one<{ id: string; taxonomy_id: string }>(`
 		SELECT id, taxonomy_id FROM runs WHERE task = 'context' AND status = 'done' ORDER BY (scope = 'all') DESC, created_at DESC LIMIT 1`);
-	if (purpose && context) write('rq1.json', await buildRq1(purpose, context));
+	return purpose && context ? { purpose, context } : null;
+}
+
+export async function exportRq1(): Promise<void> {
+	const headline = await headlineRuns();
+	if (headline) write('rq1.json', await buildRq1(headline.purpose, headline.context));
+}
+
+export async function exportRq2(): Promise<void> {
+	const headline = await headlineRuns();
+	if (headline) write('rq2.json', await buildRq2(headline.purpose, headline.context));
 }
 
 export async function exportAll(ctx: JobContext): Promise<void> {
@@ -298,7 +309,8 @@ export async function exportAll(ctx: JobContext): Promise<void> {
 		await (run.task === 'purpose' ? exportPurpose(run) : exportContext(run));
 	}
 	await exportReviews();
-	ctx.log('Exporting the RQ1 analysis');
+	ctx.log('Exporting the RQ1 and RQ2 analyses');
 	await exportRq1();
+	await exportRq2();
 	ctx.log(`Wrote JSON summaries to ${EXPORT_DIR}`);
 }

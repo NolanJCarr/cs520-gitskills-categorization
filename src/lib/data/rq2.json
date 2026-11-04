@@ -1,0 +1,1195 @@
+{
+	"generatedAt": "2026-11-04T14:28:55.900Z",
+	"purposeRunId": "purpose-final-20261019-183131",
+	"purposeTaxonomyId": "purpose-v4",
+	"contextRunId": "context-20261018-144151",
+	"contextTaxonomyId": "context-v1",
+	"dataset": {
+		"contents": 1877208,
+		"files": 3795297,
+		"repositories": 282200,
+		"forkRepositories": 3,
+		"forkFiles": 8
+	},
+	"overall": {
+		"unique": 1877205,
+		"copied": 230132,
+		"copiedOutsideCatalogs": 106591,
+		"copiedWithCatalog": 123541,
+		"onlyInCatalogs": 655452
+	},
+	"buckets": [
+		{
+			"bucket": "1",
+			"unique": 1647073,
+			"files": 1953246
+		},
+		{
+			"bucket": "2",
+			"unique": 118968,
+			"files": 329636
+		},
+		{
+			"bucket": "3-5",
+			"unique": 67451,
+			"files": 323479
+		},
+		{
+			"bucket": "6-20",
+			"unique": 32956,
+			"files": 428689
+		},
+		{
+			"bucket": "21-100",
+			"unique": 10338,
+			"files": 658942
+		},
+		{
+			"bucket": "over 100",
+			"unique": 419,
+			"files": 101300
+		}
+	],
+	"groups": [
+		{
+			"group": "A",
+			"unique": 310830,
+			"copied": 47876,
+			"copiedOutsideCatalogs": 25550,
+			"copiedWithCatalog": 22326,
+			"copiedFiles": 471163,
+			"files": 786157,
+			"medianOwners": 3,
+			"maxOwners": 897
+		},
+		{
+			"group": "G",
+			"unique": 73036,
+			"copied": 10800,
+			"copiedOutsideCatalogs": 4798,
+			"copiedWithCatalog": 6002,
+			"copiedFiles": 94273,
+			"files": 163511,
+			"medianOwners": 3,
+			"maxOwners": 188
+		},
+		{
+			"group": "L",
+			"unique": 199194,
+			"copied": 28969,
+			"copiedOutsideCatalogs": 12021,
+			"copiedWithCatalog": 16948,
+			"copiedFiles": 235000,
+			"files": 424582,
+			"medianOwners": 3,
+			"maxOwners": 612
+		},
+		{
+			"group": "M",
+			"unique": 234552,
+			"copied": 31858,
+			"copiedOutsideCatalogs": 12601,
+			"copiedWithCatalog": 19257,
+			"copiedFiles": 210927,
+			"files": 434798,
+			"medianOwners": 2,
+			"maxOwners": 531
+		},
+		{
+			"group": "F",
+			"unique": 129613,
+			"copied": 16359,
+			"copiedOutsideCatalogs": 7729,
+			"copiedWithCatalog": 8630,
+			"copiedFiles": 122142,
+			"files": 252765,
+			"medianOwners": 2,
+			"maxOwners": 186
+		},
+		{
+			"group": "D",
+			"unique": 42040,
+			"copied": 4976,
+			"copiedOutsideCatalogs": 2603,
+			"copiedWithCatalog": 2373,
+			"copiedFiles": 38470,
+			"files": 81824,
+			"medianOwners": 2,
+			"maxOwners": 629
+		},
+		{
+			"group": "K",
+			"unique": 106500,
+			"copied": 12152,
+			"copiedOutsideCatalogs": 4237,
+			"copiedWithCatalog": 7915,
+			"copiedFiles": 79247,
+			"files": 201898,
+			"medianOwners": 2,
+			"maxOwners": 114
+		},
+		{
+			"group": "C",
+			"unique": 76298,
+			"copied": 8441,
+			"copiedOutsideCatalogs": 4208,
+			"copiedWithCatalog": 4233,
+			"copiedFiles": 68403,
+			"files": 148695,
+			"medianOwners": 2,
+			"maxOwners": 866
+		},
+		{
+			"group": "H",
+			"unique": 108611,
+			"copied": 11973,
+			"copiedOutsideCatalogs": 6219,
+			"copiedWithCatalog": 5754,
+			"copiedFiles": 96480,
+			"files": 213205,
+			"medianOwners": 2,
+			"maxOwners": 414
+		},
+		{
+			"group": "B",
+			"unique": 107634,
+			"copied": 11723,
+			"copiedOutsideCatalogs": 6095,
+			"copiedWithCatalog": 5628,
+			"copiedFiles": 94653,
+			"files": 208271,
+			"medianOwners": 2,
+			"maxOwners": 347
+		},
+		{
+			"group": "J",
+			"unique": 198392,
+			"copied": 20151,
+			"copiedOutsideCatalogs": 10237,
+			"copiedWithCatalog": 9914,
+			"copiedFiles": 174004,
+			"files": 388474,
+			"medianOwners": 2,
+			"maxOwners": 527
+		},
+		{
+			"group": "I",
+			"unique": 92982,
+			"copied": 8845,
+			"copiedOutsideCatalogs": 4139,
+			"copiedWithCatalog": 4706,
+			"copiedFiles": 57208,
+			"files": 155682,
+			"medianOwners": 2,
+			"maxOwners": 270
+		},
+		{
+			"group": "E",
+			"unique": 72382,
+			"copied": 6400,
+			"copiedOutsideCatalogs": 3461,
+			"copiedWithCatalog": 2939,
+			"copiedFiles": 45103,
+			"files": 123267,
+			"medianOwners": 2,
+			"maxOwners": 560
+		},
+		{
+			"group": "Z",
+			"unique": 125141,
+			"copied": 9609,
+			"copiedOutsideCatalogs": 2693,
+			"copiedWithCatalog": 6916,
+			"copiedFiles": 54973,
+			"files": 212163,
+			"medianOwners": 2,
+			"maxOwners": 375
+		}
+	],
+	"codes": [
+		{
+			"code": "A1",
+			"unique": 53865,
+			"copied": 6229,
+			"copiedOutsideCatalogs": 3527,
+			"copiedWithCatalog": 2702,
+			"copiedFiles": 40994,
+			"files": 95744,
+			"medianOwners": 2,
+			"maxOwners": 192
+		},
+		{
+			"code": "A2",
+			"unique": 19701,
+			"copied": 2155,
+			"copiedOutsideCatalogs": 1111,
+			"copiedWithCatalog": 1044,
+			"copiedFiles": 19128,
+			"files": 39450,
+			"medianOwners": 2,
+			"maxOwners": 187
+		},
+		{
+			"code": "A3",
+			"unique": 51803,
+			"copied": 6776,
+			"copiedOutsideCatalogs": 4287,
+			"copiedWithCatalog": 2489,
+			"copiedFiles": 72219,
+			"files": 126176,
+			"medianOwners": 3,
+			"maxOwners": 897
+		},
+		{
+			"code": "A4",
+			"unique": 42163,
+			"copied": 6104,
+			"copiedOutsideCatalogs": 2787,
+			"copiedWithCatalog": 3317,
+			"copiedFiles": 47517,
+			"files": 89730,
+			"medianOwners": 2,
+			"maxOwners": 136
+		},
+		{
+			"code": "A5",
+			"unique": 136547,
+			"copied": 25362,
+			"copiedOutsideCatalogs": 13144,
+			"copiedWithCatalog": 12218,
+			"copiedFiles": 280645,
+			"files": 417934,
+			"medianOwners": 3,
+			"maxOwners": 558
+		},
+		{
+			"code": "A6",
+			"unique": 6751,
+			"copied": 1250,
+			"copiedOutsideCatalogs": 694,
+			"copiedWithCatalog": 556,
+			"copiedFiles": 10660,
+			"files": 17123,
+			"medianOwners": 3,
+			"maxOwners": 138
+		},
+		{
+			"code": "B1",
+			"unique": 69207,
+			"copied": 6696,
+			"copiedOutsideCatalogs": 3528,
+			"copiedWithCatalog": 3168,
+			"copiedFiles": 50143,
+			"files": 123437,
+			"medianOwners": 2,
+			"maxOwners": 347
+		},
+		{
+			"code": "B2",
+			"unique": 14208,
+			"copied": 1440,
+			"copiedOutsideCatalogs": 768,
+			"copiedWithCatalog": 672,
+			"copiedFiles": 11390,
+			"files": 26734,
+			"medianOwners": 2,
+			"maxOwners": 158
+		},
+		{
+			"code": "B3",
+			"unique": 6849,
+			"copied": 860,
+			"copiedOutsideCatalogs": 387,
+			"copiedWithCatalog": 473,
+			"copiedFiles": 5364,
+			"files": 12754,
+			"medianOwners": 2,
+			"maxOwners": 78
+		},
+		{
+			"code": "B4",
+			"unique": 13602,
+			"copied": 2298,
+			"copiedOutsideCatalogs": 1214,
+			"copiedWithCatalog": 1084,
+			"copiedFiles": 23552,
+			"files": 37158,
+			"medianOwners": 3,
+			"maxOwners": 311
+		},
+		{
+			"code": "B5",
+			"unique": 3768,
+			"copied": 429,
+			"copiedOutsideCatalogs": 198,
+			"copiedWithCatalog": 231,
+			"copiedFiles": 4204,
+			"files": 8188,
+			"medianOwners": 2,
+			"maxOwners": 94
+		},
+		{
+			"code": "C1",
+			"unique": 25613,
+			"copied": 3400,
+			"copiedOutsideCatalogs": 1625,
+			"copiedWithCatalog": 1775,
+			"copiedFiles": 27895,
+			"files": 54206,
+			"medianOwners": 2,
+			"maxOwners": 178
+		},
+		{
+			"code": "C2",
+			"unique": 11958,
+			"copied": 1536,
+			"copiedOutsideCatalogs": 821,
+			"copiedWithCatalog": 715,
+			"copiedFiles": 13622,
+			"files": 25471,
+			"medianOwners": 2,
+			"maxOwners": 741
+		},
+		{
+			"code": "C3",
+			"unique": 9349,
+			"copied": 985,
+			"copiedOutsideCatalogs": 573,
+			"copiedWithCatalog": 412,
+			"copiedFiles": 9637,
+			"files": 19776,
+			"medianOwners": 2,
+			"maxOwners": 556
+		},
+		{
+			"code": "C4",
+			"unique": 29378,
+			"copied": 2520,
+			"copiedOutsideCatalogs": 1189,
+			"copiedWithCatalog": 1331,
+			"copiedFiles": 17249,
+			"files": 49242,
+			"medianOwners": 2,
+			"maxOwners": 866
+		},
+		{
+			"code": "D1",
+			"unique": 30856,
+			"copied": 3336,
+			"copiedOutsideCatalogs": 1782,
+			"copiedWithCatalog": 1554,
+			"copiedFiles": 25889,
+			"files": 58660,
+			"medianOwners": 2,
+			"maxOwners": 629
+		},
+		{
+			"code": "D2",
+			"unique": 11184,
+			"copied": 1640,
+			"copiedOutsideCatalogs": 821,
+			"copiedWithCatalog": 819,
+			"copiedFiles": 12581,
+			"files": 23164,
+			"medianOwners": 3,
+			"maxOwners": 83
+		},
+		{
+			"code": "E1",
+			"unique": 12589,
+			"copied": 990,
+			"copiedOutsideCatalogs": 537,
+			"copiedWithCatalog": 453,
+			"copiedFiles": 5976,
+			"files": 19768,
+			"medianOwners": 2,
+			"maxOwners": 142
+		},
+		{
+			"code": "E2",
+			"unique": 32499,
+			"copied": 2853,
+			"copiedOutsideCatalogs": 1596,
+			"copiedWithCatalog": 1257,
+			"copiedFiles": 22707,
+			"files": 57248,
+			"medianOwners": 2,
+			"maxOwners": 560
+		},
+		{
+			"code": "E3",
+			"unique": 14001,
+			"copied": 1283,
+			"copiedOutsideCatalogs": 669,
+			"copiedWithCatalog": 614,
+			"copiedFiles": 9388,
+			"files": 25278,
+			"medianOwners": 2,
+			"maxOwners": 183
+		},
+		{
+			"code": "E4",
+			"unique": 13293,
+			"copied": 1274,
+			"copiedOutsideCatalogs": 659,
+			"copiedWithCatalog": 615,
+			"copiedFiles": 7032,
+			"files": 20973,
+			"medianOwners": 2,
+			"maxOwners": 86
+		},
+		{
+			"code": "F1",
+			"unique": 50707,
+			"copied": 5779,
+			"copiedOutsideCatalogs": 2959,
+			"copiedWithCatalog": 2820,
+			"copiedFiles": 38208,
+			"files": 90154,
+			"medianOwners": 2,
+			"maxOwners": 174
+		},
+		{
+			"code": "F2",
+			"unique": 7116,
+			"copied": 1032,
+			"copiedOutsideCatalogs": 476,
+			"copiedWithCatalog": 556,
+			"copiedFiles": 9047,
+			"files": 16272,
+			"medianOwners": 2,
+			"maxOwners": 142
+		},
+		{
+			"code": "F3",
+			"unique": 19328,
+			"copied": 2726,
+			"copiedOutsideCatalogs": 1348,
+			"copiedWithCatalog": 1378,
+			"copiedFiles": 22082,
+			"files": 41141,
+			"medianOwners": 2,
+			"maxOwners": 186
+		},
+		{
+			"code": "F4",
+			"unique": 22316,
+			"copied": 3157,
+			"copiedOutsideCatalogs": 1311,
+			"copiedWithCatalog": 1846,
+			"copiedFiles": 26145,
+			"files": 47965,
+			"medianOwners": 3,
+			"maxOwners": 104
+		},
+		{
+			"code": "F5",
+			"unique": 30146,
+			"copied": 3665,
+			"copiedOutsideCatalogs": 1635,
+			"copiedWithCatalog": 2030,
+			"copiedFiles": 26660,
+			"files": 57233,
+			"medianOwners": 2,
+			"maxOwners": 131
+		},
+		{
+			"code": "G1",
+			"unique": 49996,
+			"copied": 7126,
+			"copiedOutsideCatalogs": 3185,
+			"copiedWithCatalog": 3941,
+			"copiedFiles": 61504,
+			"files": 109777,
+			"medianOwners": 3,
+			"maxOwners": 188
+		},
+		{
+			"code": "G2",
+			"unique": 11452,
+			"copied": 2228,
+			"copiedOutsideCatalogs": 1193,
+			"copiedWithCatalog": 1035,
+			"copiedFiles": 22904,
+			"files": 32731,
+			"medianOwners": 4,
+			"maxOwners": 152
+		},
+		{
+			"code": "G3",
+			"unique": 11588,
+			"copied": 1446,
+			"copiedOutsideCatalogs": 420,
+			"copiedWithCatalog": 1026,
+			"copiedFiles": 9865,
+			"files": 21003,
+			"medianOwners": 2,
+			"maxOwners": 71
+		},
+		{
+			"code": "H1",
+			"unique": 24204,
+			"copied": 2581,
+			"copiedOutsideCatalogs": 1428,
+			"copiedWithCatalog": 1153,
+			"copiedFiles": 19970,
+			"files": 46507,
+			"medianOwners": 2,
+			"maxOwners": 127
+		},
+		{
+			"code": "H2",
+			"unique": 41141,
+			"copied": 4850,
+			"copiedOutsideCatalogs": 2278,
+			"copiedWithCatalog": 2572,
+			"copiedFiles": 41984,
+			"files": 85169,
+			"medianOwners": 2,
+			"maxOwners": 397
+		},
+		{
+			"code": "H3",
+			"unique": 43266,
+			"copied": 4542,
+			"copiedOutsideCatalogs": 2513,
+			"copiedWithCatalog": 2029,
+			"copiedFiles": 34526,
+			"files": 81529,
+			"medianOwners": 2,
+			"maxOwners": 414
+		},
+		{
+			"code": "I1",
+			"unique": 23082,
+			"copied": 2805,
+			"copiedOutsideCatalogs": 1314,
+			"copiedWithCatalog": 1491,
+			"copiedFiles": 20532,
+			"files": 44778,
+			"medianOwners": 2,
+			"maxOwners": 96
+		},
+		{
+			"code": "I2",
+			"unique": 53266,
+			"copied": 3557,
+			"copiedOutsideCatalogs": 1947,
+			"copiedWithCatalog": 1610,
+			"copiedFiles": 22029,
+			"files": 79951,
+			"medianOwners": 2,
+			"maxOwners": 270
+		},
+		{
+			"code": "I3",
+			"unique": 16634,
+			"copied": 2483,
+			"copiedOutsideCatalogs": 878,
+			"copiedWithCatalog": 1605,
+			"copiedFiles": 14647,
+			"files": 30953,
+			"medianOwners": 2,
+			"maxOwners": 194
+		},
+		{
+			"code": "J1",
+			"unique": 64070,
+			"copied": 6956,
+			"copiedOutsideCatalogs": 3612,
+			"copiedWithCatalog": 3344,
+			"copiedFiles": 63156,
+			"files": 133732,
+			"medianOwners": 2,
+			"maxOwners": 520
+		},
+		{
+			"code": "J2",
+			"unique": 98687,
+			"copied": 9198,
+			"copiedOutsideCatalogs": 4690,
+			"copiedWithCatalog": 4508,
+			"copiedFiles": 67399,
+			"files": 174695,
+			"medianOwners": 2,
+			"maxOwners": 411
+		},
+		{
+			"code": "J3",
+			"unique": 18758,
+			"copied": 2132,
+			"copiedOutsideCatalogs": 1068,
+			"copiedWithCatalog": 1064,
+			"copiedFiles": 25723,
+			"files": 44756,
+			"medianOwners": 3,
+			"maxOwners": 527
+		},
+		{
+			"code": "J4",
+			"unique": 16877,
+			"copied": 1865,
+			"copiedOutsideCatalogs": 867,
+			"copiedWithCatalog": 998,
+			"copiedFiles": 17726,
+			"files": 35291,
+			"medianOwners": 3,
+			"maxOwners": 244
+		},
+		{
+			"code": "K1",
+			"unique": 18088,
+			"copied": 2061,
+			"copiedOutsideCatalogs": 776,
+			"copiedWithCatalog": 1285,
+			"copiedFiles": 13051,
+			"files": 31067,
+			"medianOwners": 3,
+			"maxOwners": 95
+		},
+		{
+			"code": "K2",
+			"unique": 19706,
+			"copied": 2548,
+			"copiedOutsideCatalogs": 946,
+			"copiedWithCatalog": 1602,
+			"copiedFiles": 16748,
+			"files": 37577,
+			"medianOwners": 2,
+			"maxOwners": 98
+		},
+		{
+			"code": "K3",
+			"unique": 11137,
+			"copied": 1272,
+			"copiedOutsideCatalogs": 636,
+			"copiedWithCatalog": 636,
+			"copiedFiles": 11660,
+			"files": 24043,
+			"medianOwners": 3,
+			"maxOwners": 114
+		},
+		{
+			"code": "K4",
+			"unique": 4611,
+			"copied": 583,
+			"copiedOutsideCatalogs": 289,
+			"copiedWithCatalog": 294,
+			"copiedFiles": 3542,
+			"files": 8254,
+			"medianOwners": 2,
+			"maxOwners": 70
+		},
+		{
+			"code": "K5",
+			"unique": 52958,
+			"copied": 5688,
+			"copiedOutsideCatalogs": 1590,
+			"copiedWithCatalog": 4098,
+			"copiedFiles": 34246,
+			"files": 100957,
+			"medianOwners": 2,
+			"maxOwners": 70
+		},
+		{
+			"code": "L1",
+			"unique": 102237,
+			"copied": 14973,
+			"copiedOutsideCatalogs": 5581,
+			"copiedWithCatalog": 9392,
+			"copiedFiles": 121781,
+			"files": 217633,
+			"medianOwners": 3,
+			"maxOwners": 140
+		},
+		{
+			"code": "L2",
+			"unique": 12171,
+			"copied": 1781,
+			"copiedOutsideCatalogs": 890,
+			"copiedWithCatalog": 891,
+			"copiedFiles": 12970,
+			"files": 25046,
+			"medianOwners": 3,
+			"maxOwners": 121
+		},
+		{
+			"code": "L3",
+			"unique": 16497,
+			"copied": 2446,
+			"copiedOutsideCatalogs": 1349,
+			"copiedWithCatalog": 1097,
+			"copiedFiles": 27354,
+			"files": 43781,
+			"medianOwners": 3,
+			"maxOwners": 612
+		},
+		{
+			"code": "L4",
+			"unique": 29259,
+			"copied": 5219,
+			"copiedOutsideCatalogs": 1892,
+			"copiedWithCatalog": 3327,
+			"copiedFiles": 38662,
+			"files": 65293,
+			"medianOwners": 3,
+			"maxOwners": 454
+		},
+		{
+			"code": "L5",
+			"unique": 39030,
+			"copied": 4550,
+			"copiedOutsideCatalogs": 2309,
+			"copiedWithCatalog": 2241,
+			"copiedFiles": 34233,
+			"files": 72829,
+			"medianOwners": 3,
+			"maxOwners": 180
+		},
+		{
+			"code": "M1",
+			"unique": 35474,
+			"copied": 5729,
+			"copiedOutsideCatalogs": 2316,
+			"copiedWithCatalog": 3413,
+			"copiedFiles": 32809,
+			"files": 66008,
+			"medianOwners": 2,
+			"maxOwners": 400
+		},
+		{
+			"code": "M2",
+			"unique": 77190,
+			"copied": 12532,
+			"copiedOutsideCatalogs": 4115,
+			"copiedWithCatalog": 8417,
+			"copiedFiles": 95438,
+			"files": 167768,
+			"medianOwners": 2,
+			"maxOwners": 186
+		},
+		{
+			"code": "M3",
+			"unique": 39910,
+			"copied": 5381,
+			"copiedOutsideCatalogs": 2183,
+			"copiedWithCatalog": 3198,
+			"copiedFiles": 34991,
+			"files": 74392,
+			"medianOwners": 2,
+			"maxOwners": 164
+		},
+		{
+			"code": "M4",
+			"unique": 12465,
+			"copied": 1734,
+			"copiedOutsideCatalogs": 769,
+			"copiedWithCatalog": 965,
+			"copiedFiles": 8025,
+			"files": 20038,
+			"medianOwners": 2,
+			"maxOwners": 175
+		},
+		{
+			"code": "M5",
+			"unique": 22924,
+			"copied": 3016,
+			"copiedOutsideCatalogs": 1415,
+			"copiedWithCatalog": 1601,
+			"copiedFiles": 15313,
+			"files": 36978,
+			"medianOwners": 2,
+			"maxOwners": 120
+		},
+		{
+			"code": "M6",
+			"unique": 8488,
+			"copied": 1432,
+			"copiedOutsideCatalogs": 759,
+			"copiedWithCatalog": 673,
+			"copiedFiles": 13582,
+			"files": 21839,
+			"medianOwners": 3,
+			"maxOwners": 531
+		},
+		{
+			"code": "M7",
+			"unique": 38101,
+			"copied": 2034,
+			"copiedOutsideCatalogs": 1044,
+			"copiedWithCatalog": 990,
+			"copiedFiles": 10769,
+			"files": 47775,
+			"medianOwners": 3,
+			"maxOwners": 96
+		},
+		{
+			"code": "Z1",
+			"unique": 30767,
+			"copied": 3845,
+			"copiedOutsideCatalogs": 1257,
+			"copiedWithCatalog": 2588,
+			"copiedFiles": 20215,
+			"files": 53910,
+			"medianOwners": 2,
+			"maxOwners": 211
+		},
+		{
+			"code": "Z2",
+			"unique": 41245,
+			"copied": 3166,
+			"copiedOutsideCatalogs": 1118,
+			"copiedWithCatalog": 2048,
+			"copiedFiles": 25128,
+			"files": 73869,
+			"medianOwners": 3,
+			"maxOwners": 375
+		},
+		{
+			"code": "Z3",
+			"unique": 53129,
+			"copied": 2598,
+			"copiedOutsideCatalogs": 318,
+			"copiedWithCatalog": 2280,
+			"copiedFiles": 9630,
+			"files": 84384,
+			"medianOwners": 2,
+			"maxOwners": 69
+		}
+	],
+	"association": {
+		"chiSquare": 9868,
+		"df": 13,
+		"n": 1877205,
+		"v": 0.0725,
+		"pBelow001": true,
+		"vOutsideCatalogs": 0.0915
+	},
+	"scenarios": [
+		{
+			"key": "main",
+			"label": "Two or more owners, without forks",
+			"total": 1877205,
+			"share": 0.1226,
+			"rankCorrelation": 1,
+			"rows": [
+				{
+					"group": "A",
+					"share": 0.154
+				},
+				{
+					"group": "G",
+					"share": 0.1479
+				},
+				{
+					"group": "L",
+					"share": 0.1454
+				},
+				{
+					"group": "M",
+					"share": 0.1358
+				},
+				{
+					"group": "F",
+					"share": 0.1262
+				},
+				{
+					"group": "D",
+					"share": 0.1184
+				},
+				{
+					"group": "K",
+					"share": 0.1141
+				},
+				{
+					"group": "C",
+					"share": 0.1106
+				},
+				{
+					"group": "H",
+					"share": 0.1102
+				},
+				{
+					"group": "B",
+					"share": 0.1089
+				},
+				{
+					"group": "J",
+					"share": 0.1016
+				},
+				{
+					"group": "I",
+					"share": 0.0951
+				},
+				{
+					"group": "E",
+					"share": 0.0884
+				},
+				{
+					"group": "Z",
+					"share": 0.0768
+				}
+			]
+		},
+		{
+			"key": "with-forks",
+			"label": "Counting forks too",
+			"total": 1877208,
+			"share": 0.1226,
+			"rankCorrelation": 1,
+			"rows": [
+				{
+					"group": "A",
+					"share": 0.154
+				},
+				{
+					"group": "G",
+					"share": 0.1479
+				},
+				{
+					"group": "L",
+					"share": 0.1454
+				},
+				{
+					"group": "M",
+					"share": 0.1358
+				},
+				{
+					"group": "F",
+					"share": 0.1262
+				},
+				{
+					"group": "D",
+					"share": 0.1184
+				},
+				{
+					"group": "K",
+					"share": 0.1141
+				},
+				{
+					"group": "C",
+					"share": 0.1106
+				},
+				{
+					"group": "H",
+					"share": 0.1102
+				},
+				{
+					"group": "B",
+					"share": 0.1089
+				},
+				{
+					"group": "J",
+					"share": 0.1016
+				},
+				{
+					"group": "I",
+					"share": 0.0951
+				},
+				{
+					"group": "E",
+					"share": 0.0884
+				},
+				{
+					"group": "Z",
+					"share": 0.0768
+				}
+			]
+		},
+		{
+			"key": "three-owners",
+			"label": "Three or more owners",
+			"total": 1877205,
+			"share": 0.0592,
+			"rankCorrelation": 0.9473,
+			"rows": [
+				{
+					"group": "A",
+					"share": 0.0794
+				},
+				{
+					"group": "G",
+					"share": 0.0788
+				},
+				{
+					"group": "L",
+					"share": 0.0824
+				},
+				{
+					"group": "M",
+					"share": 0.0609
+				},
+				{
+					"group": "F",
+					"share": 0.0611
+				},
+				{
+					"group": "D",
+					"share": 0.056
+				},
+				{
+					"group": "K",
+					"share": 0.0551
+				},
+				{
+					"group": "C",
+					"share": 0.0488
+				},
+				{
+					"group": "H",
+					"share": 0.0488
+				},
+				{
+					"group": "B",
+					"share": 0.0489
+				},
+				{
+					"group": "J",
+					"share": 0.0488
+				},
+				{
+					"group": "I",
+					"share": 0.038
+				},
+				{
+					"group": "E",
+					"share": 0.035
+				},
+				{
+					"group": "Z",
+					"share": 0.031
+				}
+			]
+		},
+		{
+			"key": "outside-catalogs",
+			"label": "Only repositories that are not catalogs",
+			"total": 1221753,
+			"share": 0.0872,
+			"rankCorrelation": 0.9121,
+			"rows": [
+				{
+					"group": "A",
+					"share": 0.1232
+				},
+				{
+					"group": "G",
+					"share": 0.1265
+				},
+				{
+					"group": "L",
+					"share": 0.0987
+				},
+				{
+					"group": "M",
+					"share": 0.108
+				},
+				{
+					"group": "F",
+					"share": 0.0874
+				},
+				{
+					"group": "D",
+					"share": 0.088
+				},
+				{
+					"group": "K",
+					"share": 0.0641
+				},
+				{
+					"group": "C",
+					"share": 0.0744
+				},
+				{
+					"group": "H",
+					"share": 0.0865
+				},
+				{
+					"group": "B",
+					"share": 0.0789
+				},
+				{
+					"group": "J",
+					"share": 0.0747
+				},
+				{
+					"group": "I",
+					"share": 0.0585
+				},
+				{
+					"group": "E",
+					"share": 0.0606
+				},
+				{
+					"group": "Z",
+					"share": 0.0324
+				}
+			]
+		},
+		{
+			"key": "high-confidence",
+			"label": "High-confidence purpose labels only",
+			"total": 553112,
+			"share": 0.1323,
+			"rankCorrelation": 0.8681,
+			"rows": [
+				{
+					"group": "A",
+					"share": 0.1623
+				},
+				{
+					"group": "G",
+					"share": 0.169
+				},
+				{
+					"group": "L",
+					"share": 0.1634
+				},
+				{
+					"group": "M",
+					"share": 0.1488
+				},
+				{
+					"group": "F",
+					"share": 0.1384
+				},
+				{
+					"group": "D",
+					"share": 0.1217
+				},
+				{
+					"group": "K",
+					"share": 0.1809
+				},
+				{
+					"group": "C",
+					"share": 0.1219
+				},
+				{
+					"group": "H",
+					"share": 0.1027
+				},
+				{
+					"group": "B",
+					"share": 0.1079
+				},
+				{
+					"group": "J",
+					"share": 0.1135
+				},
+				{
+					"group": "I",
+					"share": 0.0936
+				},
+				{
+					"group": "E",
+					"share": 0.0855
+				},
+				{
+					"group": "Z",
+					"share": 0.0624
+				}
+			]
+		}
+	]
+}
