@@ -10,7 +10,7 @@ export interface AnalysisPlan {
 	read: string;
 	trust: string;
 	soFar: string;
-	/** Working definitions that the analysis still has to confirm. */
+	/** The terms this question's analysis relies on. */
 	definitions?: { term: string; meaning: string }[];
 }
 
@@ -20,7 +20,7 @@ export const project = {
 	track: 'MSR 2027 Mining Challenge: GitSkills dataset',
 	team: ['Nolan Carreiro', 'Walter Lloyd', 'Oleg Polin', 'Grigory Shvechkov'],
 	summary:
-		'Agent skills (SKILL.md files) package instructions that coding agents load on demand. Developers copy them between repositories by hand, since there is no package manager. We build a taxonomy of what skills are for and where they live, then measure which purposes spread by copying and which are written again from scratch, and whether the most reinvented ones could be one shared skill.'
+		'Agent skills (SKILL.md files) package instructions that coding agents load on demand. Developers copy them between repositories by hand, since there is no package manager. We build a taxonomy of what skills are for and where they live, measure how much each purpose appears as exact copies across GitHub owners, and compare versions of a few common tasks by hand to see whether one general skill could cover them.'
 };
 
 export const researchQuestions: { id: string; title: string; question: string; method: string; status: Status; analysis: AnalysisPlan }[] = [
@@ -41,39 +41,37 @@ export const researchQuestions: { id: string; title: string; question: string; m
 	},
 	{
 		id: 'RQ2',
-		title: 'Reuse or reinvention?',
-		question: 'For each purpose, how much spreads by verbatim copying versus being written again from scratch by unrelated repositories?',
-		method: 'Exact copies by content hash, near copies by text similarity, reinventions as same-task skills with low similarity across unrelated owners.',
-		status: 'active',
+		title: 'How much is copied exactly?',
+		question: 'How much does each purpose appear as exact copies across GitHub owners?',
+		method: 'The share of unique skills found under two or more GitHub owners by content hash, broken down by purpose, with and without catalogs.',
+		status: 'done',
 		analysis: {
-			count: 'Skills grouped by purpose code and by task. Only pairs from unrelated owners count as spread between developers.',
-			measure: 'For each purpose: the share of skills with an exact copy, a near copy or an independent rewrite, and the number of unrelated owners per task.',
+			count: 'Unique skills by purpose. A skill counts as copied when the same file hash sits under two or more GitHub owners.',
+			measure: 'For each purpose: the share of unique skills under two or more owners and under three or more, and the median number of owners when copied.',
 			compare: 'Purposes against each other, with and without catalogs, since catalogs hold 43% of skill files and could dominate the copy counts.',
-			read: 'A purpose with many copies and few rewrites already spreads by hand. A purpose with many independent rewrites is one people keep rebuilding, which makes it a candidate for RQ3.',
-			trust: 'Two people judge a sample of skill pairs as same task or not. Those judgments set the similarity thresholds and estimate how often the matching is wrong.',
-			soFar: "First result, exact copies only: 12.3% of unique skills sit under two or more owners, and those copies make up 48.5% of skill files. Purposes differ only slightly (Cramér's V 0.07). Code construction (15.4%) and security (14.8%) are among the most copied, and version control (8.8%) and documentation (9.5%) among the least. Outside catalogs the share is 8.7%. Near copies and independent rewrites are not measured yet, so reinvention has no result. The similarity and task-matching code does not exist yet.",
+			read: 'A high share means a purpose is often copied unchanged. A low share does not mean its skills were written separately, because a different hash could still be an edited copy.',
+			trust: "The hash test involves no judgment, so the copy counts need no human check. The purpose shares carry the labeling errors measured for RQ1, and three other ways of counting keep a similar order (rank correlations 0.87 to 0.95). There are no intervals, because a skill's copies do not split cleanly by owner.",
+			soFar: "12.3% of unique skills sit under two or more owners, and those copies make up 48.5% of skill files. Purposes differ only slightly (Cramér's V 0.07). Code construction (15.4%) and security (14.8%) are among the most copied, and version control (8.8%) and documentation (9.5%) among the least. Outside catalogs the share is 8.7%. Edited copies count as not copied and forks are mostly missing from the dataset, so these shares are a lower bound on copying, and they do not measure reinvention.",
 			definitions: [
-				{ term: 'Exact copy', meaning: 'Byte-identical content (the same file hash).' },
-				{ term: 'Near copy', meaning: 'A different hash with text similarity above a threshold we still have to set.' },
-				{ term: 'Same task', meaning: 'Task summaries with high semantic similarity, above a threshold we still have to set.' },
-				{ term: 'Reinvention', meaning: 'The same task with text similarity below the near-copy threshold, from unrelated owners.' },
-				{ term: 'Unrelated owners', meaning: 'Different GitHub owners, with neither repository flagged as a fork in the dataset. The dataset flags only 3 repositories as forks, so this barely filters anything and needs another test.' }
+				{ term: 'Exact copy', meaning: 'Byte-identical content (the same file hash) under two or more GitHub owners.' },
+				{ term: 'Different content', meaning: 'A different hash only means different file content. It could be an edited copy or something written separately, so we do not classify it further.' },
+				{ term: 'Owner', meaning: 'A GitHub account or organization, with repositories flagged as forks left out. Two accounts could still belong to one person or team.' }
 			]
 		}
 	},
 	{
 		id: 'RQ3',
 		title: 'Can it be generalized?',
-		question: 'For the most reinvented purposes, what is shared core versus project-specific binding, and how many variants could one consolidated skill cover?',
-		method: 'Case study of the 3 to 5 most reinvented tasks from RQ2: compare variants section by section.',
-		status: 'later',
+		question: 'For selected common tasks, could the different versions be generalized?',
+		method: 'A small case study of 3 common tasks: two people read about 10 variants per task from different owners and compare them.',
+		status: 'next',
 		analysis: {
-			count: 'Sections of sampled variants from the 3 to 5 most reinvented tasks in RQ2.',
-			measure: 'Each section coded as shared core or project-specific binding, then the share of variants whose core one consolidated skill could cover.',
-			compare: 'The selected tasks against each other, to see which consolidate well and which do not.',
-			read: 'High coverage with small bindings supports one shared skill with project settings. Low coverage means the variants only look alike from a distance, so separate skills may be reasonable.',
-			trust: 'Two people code the same sections independently, and we report their agreement.',
-			soFar: 'Not started; it depends on the RQ2 ranking.'
+			count: 'About 10 variants from different owners for each of 3 common tasks, such as writing commit messages, reviewing code and planning implementation. The existing labels find candidates, and reading the skills confirms they do the same task.',
+			measure: 'For each task: what the variants share, what is project-specific, and whether one general skill could cover them.',
+			compare: 'The selected tasks against each other, to see which generalize well and which do not.',
+			read: 'A large shared part with small project-specific parts supports one general skill with project settings. Little in common means the variants only look alike from a distance, so separate skills may be reasonable. This is a case study, not a dataset-wide estimate of reinvention.',
+			trust: 'Two people read the same examples, and we report where they agree and disagree.',
+			soFar: 'Not started.'
 		}
 	}
 ];
@@ -101,9 +99,14 @@ export const validationChecks: { title: string; gap: string; plan: string }[] = 
 		plan: 'A new random review of the final labels, large enough to narrow the interval.'
 	},
 	{
-		title: 'Same-task matching for RQ2',
-		gap: 'Calling two skills the same task depends on a similarity threshold that nobody has checked against human judgment.',
-		plan: 'Two people judge a sample of skill pairs near the threshold and across the similarity range, then we report precision and recall of the matching.'
+		title: 'Copying beyond exact copies',
+		gap: 'RQ2 counts identical files only. An edited copy counts as not copied, and GitHub code search only indexes forks with more stars than their parent, so the shares are a lower bound on copying.',
+		plan: 'Near-copy detection across all unique skills, which we decided not to run (see the decision log).'
+	},
+	{
+		title: 'Intervals on the RQ2 shares',
+		gap: "The copied shares have no intervals, because a skill's copies do not split cleanly by owner.",
+		plan: 'A resampling method that handles skills shared between owners.'
 	},
 	{
 		title: 'Facets',
@@ -124,13 +127,20 @@ export const milestones: { date: string; title: string; detail: string; status: 
 	{ date: '2026-11-03', title: 'Repository label review', detail: '50 random context-v1 labels: 68% blind exact-code agreement (κ 0.45), 78% exact code, none judged wrong.', status: 'done' },
 	{ date: '2026-11-03', title: 'Catalog and personal label review', detail: '40 repositories picked by file count: catalog labels 85% exact code, personal configuration labels 65%.', status: 'done' },
 	{ date: '2026-11-03', title: 'RQ1 analysis', detail: "Purposes counted by unique contents, files and owners; operational projects against catalogs, with Cramér's V 0.18 and owner-resampled intervals.", status: 'done' },
-	{ date: '2026-11-04', title: 'RQ2 first result', detail: 'Exact copies between owners, per purpose: 12.3% of unique skills are copied, and purposes differ only slightly (Cramér\'s V 0.07). Near copies and reinvention are not measured yet.', status: 'done' },
-	{ date: '2026-11-05', title: 'Mid-point check-in', detail: 'RQ1 results from the full run and the RQ2 method.', status: 'next' },
-	{ date: 'Nov–Dec', title: 'RQ2 and RQ3 analysis', detail: 'Copy versus reinvention per purpose; consolidation case study.', status: 'later' },
+	{ date: '2026-11-04', title: 'RQ2 analysis', detail: 'Exact copies between owners, per purpose: 12.3% of unique skills are copied, and purposes differ only slightly (Cramér\'s V 0.07).', status: 'done' },
+	{ date: '2026-11-05', title: 'Mid-point check-in', detail: 'RQ1 and RQ2 results from the full run, and the RQ3 plan.', status: 'next' },
+	{ date: 'Nov–Dec', title: 'RQ3 case study', detail: 'Two people compare about 10 variants per task for 3 common tasks.', status: 'later' },
 	{ date: '2026-12-15', title: 'Final report', detail: 'Course deadline. The MSR challenge deadline (4 pages, anonymized) is Dec 23.', status: 'later' }
 ];
 
 export const decisions: { date: string; topic: string; decision: string; why: string; alternatives: string }[] = [
+	{
+		date: '2026-11-04',
+		topic: 'RQ2 and RQ3 scope',
+		decision: 'RQ2 reports only how much each purpose appears as exact copies across GitHub owners, with and without catalogs. Same-task comparison moves to RQ3, a small manual case study of about 10 variants from different owners for each of 3 common tasks. We drop the full near-copy run, similarity thresholds, families, automated label merging and estimates of writes versus adoptions. This replaces the draft RQ2 definitions and the earlier plan to pick RQ3 tasks from an RQ2 ranking of reinvention.',
+		why: 'The exact-copy analysis already exists and answers a clear question. A different hash only means different file content: it could be an edited copy or something written separately, so we state that limit rather than classify every case. Dataset-wide reinvention numbers would depend on task labels and thresholds that are hard to defend, and reading a few tasks closely keeps the work small and the claims easier to support. RQ3 is a case study and does not estimate reinvention across the dataset.',
+		alternatives: 'Near-copy detection across all skills, grouped into families, to report writes versus adoptions per purpose (proposed in issue #9); embedding similarity to match tasks; keeping the original RQ2 and its human check of skill pairs.'
+	},
 	{
 		date: '2026-11-04',
 		topic: 'RQ2 first result',

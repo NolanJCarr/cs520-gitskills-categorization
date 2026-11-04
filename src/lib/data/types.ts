@@ -168,7 +168,7 @@ export interface Rq2Scenario {
 	rows: { group: string; share: number }[];
 }
 
-/** RQ2's first result: exact copies only, so it says nothing yet about near copies or reinvention. */
+/** RQ2's results: exact copies only, so they say nothing about edited copies or reinvention. */
 export interface Rq2Results {
 	generatedAt: string;
 	purposeRunId: string;

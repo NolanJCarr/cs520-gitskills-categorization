@@ -267,7 +267,7 @@
 				<Card.Root>
 					<Card.Header>
 						<Card.Title>Most common tasks</Card.Title>
-						<Card.Description>Normalized verb and object; the starting point for finding reinvented skills.</Card.Description>
+						<Card.Description>Normalized verb and object; the starting point for finding RQ3 candidates.</Card.Description>
 					</Card.Header>
 					<Card.Content class="max-h-[30rem] overflow-y-auto">
 						<BarList compact bars={toBars(results.tasks)} total={results.labeled} />
