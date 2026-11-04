@@ -81,12 +81,6 @@ export const researchQuestions: { id: string; title: string; question: string; m
 /** Checks on the model's output that are planned but have no result yet; the Analysis page shows the measured ones from the exported data. */
 export const validationChecks: { title: string; gap: string; plan: string; status: Status }[] = [
 	{
-		title: 'BLEU and semantic similarity on task summaries',
-		gap: 'The model writes a one-line summary of each skill, and RQ2 is planned to match tasks on those summaries, but nothing has measured them yet. BLEU compares text with reference text, so it applies to these summaries and not to category labels.',
-		plan: 'First compare the summaries from the two runs on the same 499 skills, which measures consistency only. Then two people write reference summaries for a sample before seeing the model\'s, and we score the model against them with BLEU and embedding similarity. The human-vs-human score shows how high the model could reasonably score.',
-		status: 'next'
-	},
-	{
 		title: 'Catalogs the model missed',
 		gap: 'The file-count review tests whether the catalog label is right, not how many catalogs got another label. In the random review, the reviewer guessed catalog for 4 of the 37 repositories labeled operational projects.',
 		plan: 'Review large repositories with other labels, picked by file count.',
@@ -142,6 +136,13 @@ export const milestones: { date: string; title: string; detail: string; status: 
 ];
 
 export const decisions: { date: string; topic: string; decision: string; why: string; alternatives: string }[] = [
+	{
+		date: '2026-11-04',
+		topic: 'BLEU and semantic scores dropped',
+		decision: 'Do not score the model-written task summaries with BLEU or semantic similarity. This replaces that part of the 2026-11-01 validation decision.',
+		why: 'These scores compare text, so they would measure the summaries and not the category labels, and the labels are what this project validates, using human review and Cohen\'s κ. If RQ2 matches tasks on the summaries, its planned check is people judging pairs of skills, which tests that matching directly. The TA mentioned these scores, and we did not confirm what they meant by them. Nothing had been built.',
+		alternatives: 'Scoring only the consistency of summaries between two model runs on 499 skills, with no human work; reference summaries written by two people.'
+	},
 	{
 		date: '2026-11-03',
 		topic: 'RQ1 statistics',
