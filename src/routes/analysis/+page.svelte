@@ -177,16 +177,13 @@
 			</div>
 		{/if}
 
-		<h3 class="mt-3 text-base font-semibold tracking-[-0.01em]">Still to do</h3>
+		<h3 class="mt-3 text-base font-semibold tracking-[-0.01em]">Known limits</h3>
 		<ul class="divide-y rounded-2xl border bg-card">
 			{#each validationChecks as check (check.title)}
-				<li class="grid gap-3 p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6">
-					<div class="flex min-w-0 flex-col gap-1.5">
-						<h4 class="text-sm font-semibold text-foreground-emphasis">{check.title}</h4>
-						<p class="text-sm leading-relaxed text-foreground">{check.gap}</p>
-						<p class="text-sm leading-relaxed text-muted-foreground">{check.plan}</p>
-					</div>
-					<div class="sm:pt-0.5"><StatusBadge status={check.status} /></div>
+				<li class="flex min-w-0 flex-col gap-1.5 p-5">
+					<h4 class="text-sm font-semibold text-foreground-emphasis">{check.title}</h4>
+					<p class="text-sm leading-relaxed text-foreground">{check.gap}</p>
+					<p class="text-sm leading-relaxed text-muted-foreground">How it could be checked: {check.plan}</p>
 				</li>
 			{/each}
 		</ul>

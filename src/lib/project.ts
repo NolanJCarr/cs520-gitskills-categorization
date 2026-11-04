@@ -78,43 +78,37 @@ export const researchQuestions: { id: string; title: string; question: string; m
 	}
 ];
 
-/** Checks on the model's output that are planned but have no result yet; the Analysis page shows the measured ones from the exported data. */
-export const validationChecks: { title: string; gap: string; plan: string; status: Status }[] = [
+/** What has not been checked about the model's output, and how it could be; the Analysis page shows the measured checks from the exported data. */
+export const validationChecks: { title: string; gap: string; plan: string }[] = [
 	{
 		title: 'Catalogs the model missed',
 		gap: 'The file-count review tests whether the catalog label is right, not how many catalogs got another label. In the random review, the reviewer guessed catalog for 4 of the 37 repositories labeled operational projects.',
-		plan: 'Review large repositories with other labels, picked by file count.',
-		status: 'later'
+		plan: 'Review large repositories with other labels, picked by file count.'
 	},
 	{
 		title: 'Human vs human on repository labels',
 		gap: 'Each repository review has one reviewer, so a human-vs-human number exists only for purpose labels.',
-		plan: 'A second person reviews one of the existing repository sets, if the TA asks for agreement on every label type.',
-		status: 'later'
+		plan: 'A second person reviews one of the existing repository sets, if the TA asks for agreement on every label type.'
 	},
 	{
 		title: 'Human vs human on exact purpose codes',
 		gap: 'Two reviewers have been compared only at the top-level group, because the existing review set does not record an exact code blind.',
-		plan: "A later review set records the exact code blind from two reviewers, and we report Cohen's κ between them.",
-		status: 'later'
+		plan: "A later review set records the exact code blind from two reviewers, and we report Cohen's κ between them."
 	},
 	{
 		title: 'Review of the final labels',
 		gap: 'The accuracy figures come from the purpose-v3 labels. The final labels also include the purpose-v4 relabel, which changed the code of 4.3% of skills.',
-		plan: 'A new random review of the final labels, large enough to narrow the interval.',
-		status: 'later'
+		plan: 'A new random review of the final labels, large enough to narrow the interval.'
 	},
 	{
 		title: 'Same-task matching for RQ2',
 		gap: 'Calling two skills the same task depends on a similarity threshold that nobody has checked against human judgment.',
-		plan: 'Two people judge a sample of skill pairs near the threshold and across the similarity range, then we report precision and recall of the matching.',
-		status: 'later'
+		plan: 'Two people judge a sample of skill pairs near the threshold and across the similarity range, then we report precision and recall of the matching.'
 	},
 	{
 		title: 'Facets',
 		gap: 'Form, specificity, target agent, side effects and the other facets on the Results page have no human check.',
-		plan: 'Add a facet to a review set before any finding relies on it.',
-		status: 'later'
+		plan: 'Add a facet to a review set before any finding relies on it.'
 	}
 ];
 
