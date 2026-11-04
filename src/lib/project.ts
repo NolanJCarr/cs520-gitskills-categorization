@@ -44,20 +44,20 @@ export const researchQuestions: { id: string; title: string; question: string; m
 		title: 'Reuse or reinvention?',
 		question: 'For each purpose, how much spreads by verbatim copying versus being written again from scratch by unrelated repositories?',
 		method: 'Exact copies by content hash, near copies by text similarity, reinventions as same-task skills with low similarity across unrelated owners.',
-		status: 'next',
+		status: 'active',
 		analysis: {
 			count: 'Skills grouped by purpose code and by task. Only pairs from unrelated owners count as spread between developers.',
 			measure: 'For each purpose: the share of skills with an exact copy, a near copy or an independent rewrite, and the number of unrelated owners per task.',
 			compare: 'Purposes against each other, with and without catalogs, since catalogs hold 43% of skill files and could dominate the copy counts.',
 			read: 'A purpose with many copies and few rewrites already spreads by hand. A purpose with many independent rewrites is one people keep rebuilding, which makes it a candidate for RQ3.',
 			trust: 'Two people judge a sample of skill pairs as same task or not. Those judgments set the similarity thresholds and estimate how often the matching is wrong.',
-			soFar: 'Not run yet. The labels and task summaries it needs exist; the similarity and task-matching code does not.',
+			soFar: "First result, exact copies only: 12.3% of unique skills sit under two or more owners, and those copies make up 48.5% of skill files. Purposes differ only slightly (Cramér's V 0.07). Code construction (15.4%) and security (14.8%) are among the most copied, and version control (8.8%) and documentation (9.5%) among the least. Outside catalogs the share is 8.7%. Near copies and independent rewrites are not measured yet, so reinvention has no result. The similarity and task-matching code does not exist yet.",
 			definitions: [
 				{ term: 'Exact copy', meaning: 'Byte-identical content (the same file hash).' },
 				{ term: 'Near copy', meaning: 'A different hash with text similarity above a threshold we still have to set.' },
 				{ term: 'Same task', meaning: 'Task summaries with high semantic similarity, above a threshold we still have to set.' },
 				{ term: 'Reinvention', meaning: 'The same task with text similarity below the near-copy threshold, from unrelated owners.' },
-				{ term: 'Unrelated owners', meaning: 'Different GitHub owners, with neither repository flagged as a fork in the dataset.' }
+				{ term: 'Unrelated owners', meaning: 'Different GitHub owners, with neither repository flagged as a fork in the dataset. The dataset flags only 3 repositories as forks, so this barely filters anything and needs another test.' }
 			]
 		}
 	},
@@ -124,12 +124,20 @@ export const milestones: { date: string; title: string; detail: string; status: 
 	{ date: '2026-11-03', title: 'Repository label review', detail: '50 random context-v1 labels: 68% blind exact-code agreement (κ 0.45), 78% exact code, none judged wrong.', status: 'done' },
 	{ date: '2026-11-03', title: 'Catalog and personal label review', detail: '40 repositories picked by file count: catalog labels 85% exact code, personal configuration labels 65%.', status: 'done' },
 	{ date: '2026-11-03', title: 'RQ1 analysis', detail: "Purposes counted by unique contents, files and owners; operational projects against catalogs, with Cramér's V 0.18 and owner-resampled intervals.", status: 'done' },
+	{ date: '2026-11-04', title: 'RQ2 first result', detail: 'Exact copies between owners, per purpose: 12.3% of unique skills are copied, and purposes differ only slightly (Cramér\'s V 0.07). Near copies and reinvention are not measured yet.', status: 'done' },
 	{ date: '2026-11-05', title: 'Mid-point check-in', detail: 'RQ1 results from the full run and the RQ2 method.', status: 'next' },
 	{ date: 'Nov–Dec', title: 'RQ2 and RQ3 analysis', detail: 'Copy versus reinvention per purpose; consolidation case study.', status: 'later' },
 	{ date: '2026-12-15', title: 'Final report', detail: 'Course deadline. The MSR challenge deadline (4 pages, anonymized) is Dec 23.', status: 'later' }
 ];
 
 export const decisions: { date: string; topic: string; decision: string; why: string; alternatives: string }[] = [
+	{
+		date: '2026-11-04',
+		topic: 'RQ2 first result',
+		decision: 'Report exact copies between owners per purpose as a first RQ2 result, and do not describe it as reuse against reinvention until near copies and rewrites are measured.',
+		why: "Exact copies need no similarity threshold, so they can be measured before the team agrees the RQ2 definitions. 230,132 of 1,877,205 unique skills (12.3%) sit under two or more owners, and those make up 48.5% of files. 51.7% of copied skills reach exactly two owners, and 419 reach more than 100. Purposes differ only slightly (Cramér's V 0.07, 0.09 outside catalogs). Code construction and security stay near the top and version control and documentation near the bottom under each way of counting, but the full order moves (rank correlations 0.87 to 0.95), so the order of the middle groups should not be quoted. 655,452 unique skills (34.9%) appear only in catalogs. The dataset flags only 3 of 282,200 repositories as forks, so the draft test for unrelated owners barely filters anything, and two accounts may still belong to one person or team. There are no intervals yet, because a skill's copies do not split cleanly by owner, and the shares carry labeling errors.",
+		alternatives: 'Waiting for near copies before reporting anything; counting repositories instead of owners; a stricter test for unrelated owners, such as excluding copies with the same commit history.'
+	},
 	{
 		date: '2026-11-04',
 		topic: 'BLEU and semantic scores dropped',

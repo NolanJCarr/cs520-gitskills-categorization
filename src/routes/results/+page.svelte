@@ -8,12 +8,13 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { headlinePurpose, loadResults, rq1, runsWithResults, type Count } from '#lib/data/index.ts';
+	import { headlinePurpose, loadResults, rq1, rq2, runsWithResults, type Count } from '#lib/data/index.ts';
 	import { codeName, groupBars, groupName, leafBars, metricLabels, runKind, type Metric } from '#lib/labels.ts';
 	import { getTaxonomy, leaves } from '#lib/taxonomy/index.ts';
 	import ChartBar from '@lucide/svelte/icons/chart-bar';
 	import ExternalLink from '@lucide/svelte/icons/external-link';
 	import Rq1Findings from './Rq1Findings.svelte';
+	import Rq2Findings from './Rq2Findings.svelte';
 
 	const runId = $derived(page.url.searchParams.get('run') ?? headlinePurpose?.id ?? runsWithResults[0]?.id ?? '');
 	const results = $derived(runId ? await loadResults(runId) : null);
@@ -68,6 +69,7 @@
 	/>
 
 	{#if rq1}<Rq1Findings {rq1} />{/if}
+	{#if rq2}<Rq2Findings {rq2} />{/if}
 
 	{#if runItems.length === 0 || !results}
 		<Empty.Root class="border">

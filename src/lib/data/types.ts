@@ -137,6 +137,53 @@ export interface Rq1Association {
 	pBelow001: boolean;
 }
 
+export interface Rq2Counts {
+	/** Unique contents in at least one repository that is not a fork. */
+	unique: number;
+	/** Of those, contents under two or more owners. */
+	copied: number;
+	/** Copied between two or more owners outside catalogs. */
+	copiedOutsideCatalogs: number;
+	/** Copied, but under fewer than two owners once catalogs are left out. */
+	copiedWithCatalog: number;
+}
+
+export interface Rq2Row extends Rq2Counts {
+	group: string;
+	files: number;
+	copiedFiles: number;
+	/** Owners per copied content. */
+	medianOwners: number | null;
+	maxOwners: number;
+}
+
+/** The share of each purpose group that is copied, under one way of counting. */
+export interface Rq2Scenario {
+	key: string;
+	label: string;
+	total: number;
+	share: number;
+	/** Spearman correlation of the group ranking with the main way of counting. */
+	rankCorrelation: number;
+	rows: { group: string; share: number }[];
+}
+
+/** RQ2's first result: exact copies only, so it says nothing yet about near copies or reinvention. */
+export interface Rq2Results {
+	generatedAt: string;
+	purposeRunId: string;
+	purposeTaxonomyId: string;
+	contextRunId: string;
+	contextTaxonomyId: string;
+	dataset: { contents: number; files: number; repositories: number; forkRepositories: number; forkFiles: number };
+	overall: Rq2Counts & { onlyInCatalogs: number };
+	buckets: { bucket: string; unique: number; files: number }[];
+	groups: Rq2Row[];
+	codes: (Omit<Rq2Row, 'group'> & { code: string })[];
+	association: { chiSquare: number; df: number; n: number; v: number; pBelow001: boolean; vOutsideCatalogs: number };
+	scenarios: Rq2Scenario[];
+}
+
 /** The project and catalog purpose mix under one way of counting. */
 export interface Rq1Scenario {
 	key: string;
