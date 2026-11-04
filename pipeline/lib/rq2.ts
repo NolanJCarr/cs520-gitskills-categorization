@@ -3,10 +3,9 @@ import type { Rq2Results, Rq2Row, Rq2Scenario } from '../../src/lib/data/types.t
 import { withConnection } from './db.ts';
 import { association, chiSquarePBelow001, spearman } from './stats.ts';
 
-// The first RQ2 result: how much each purpose spreads by exact copying. A unique content counts as
-// copied when byte-identical files sit under two or more owners, following the draft definitions:
-// different GitHub owners, with fork repositories left out. Near copies and independent rewrites
-// need the similarity thresholds that the team has yet to agree, so nothing here measures reinvention.
+// RQ2: how much each purpose appears as exact copies across owners. A unique content counts as
+// copied when byte-identical files sit under two or more GitHub owners, with fork repositories
+// left out. A different hash only means different content, so nothing here measures reinvention.
 
 const CATALOG = 'P2';
 

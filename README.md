@@ -7,8 +7,8 @@ Live at **[cs520.nolantatum6.workers.dev](https://cs520.nolantatum6.workers.dev)
 ## Research questions
 
 1. **What do developers codify?** A purpose taxonomy of skills and a context taxonomy of the repositories they live in (operational project, catalog, template, demo, product companion, personal configuration).
-2. **Reuse or reinvention?** For each purpose, how much spreads by verbatim copying versus being written again by unrelated repositories.
-3. **Can it be generalized?** For the most reinvented purposes, the shared core versus project-specific parts, and how many variants one skill could cover.
+2. **How much is copied exactly?** How much each purpose appears as exact copies across GitHub owners, with and without catalogs.
+3. **Can it be generalized?** A small case study of 3 common tasks: what variants from different owners share, what is project-specific, and whether one general skill could cover them.
 
 ## How it works
 

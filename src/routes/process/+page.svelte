@@ -32,7 +32,7 @@
 		},
 		{
 			title: 'Analyze reuse',
-			body: 'Labels are joined to every copy for counts by unique content, by file and by owner. RQ2 separates exact copies, near copies and same-task skills written independently by unrelated owners; RQ3 studies the most reinvented tasks.'
+			body: 'Labels are joined to every copy for counts by unique content, by file and by owner. RQ2 reports how much each purpose appears as exact copies across owners; RQ3 compares versions of a few common tasks by hand.'
 		}
 	];
 

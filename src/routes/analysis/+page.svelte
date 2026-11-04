@@ -78,7 +78,7 @@
 							{/each}
 							{#if rq.analysis.definitions}
 								<div class="grid gap-1 py-3 last:pb-0 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
-									<dt class="text-muted-foreground">Draft definitions</dt>
+									<dt class="text-muted-foreground">Definitions</dt>
 									<dd>
 										<ul class="flex flex-col gap-1.5 leading-relaxed">
 											{#each rq.analysis.definitions as definition (definition.term)}

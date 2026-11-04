@@ -36,7 +36,7 @@
 		const schema = (taxonomy: Taxonomy) => '```json\n' + JSON.stringify(outputSchema(taxonomy), null, 2) + '\n```';
 		return `You're helping a CS 520 (UMass) team with the MSR 2027 Mining Challenge on the GitSkills dataset (Destefanis et al., arXiv 2608.10906, Zenodo 10.5281/zenodo.21875637): ${n(counts?.files, '3.8M')} SKILL.md agent-skill files from ${n(counts?.repos, '282k')} GitHub repositories, ${n(counts?.unique, '1.88M')} unique contents. Developers copy skills between repositories by hand, since there is no package manager.
 
-Research questions: RQ1, what do developers codify in skills (purpose and repository context)? RQ2, for each purpose, are skills reused by copying or reinvented from scratch? RQ3, could the most reinvented tasks be one shared skill?
+Research questions: RQ1, what do developers codify in skills (purpose and repository context)? RQ2, how much does each purpose appear as exact copies across GitHub owners? RQ3, for selected common tasks, could the different versions be generalized?
 
 Your job is to repeat our categorization so the results can be compared with ours.
 

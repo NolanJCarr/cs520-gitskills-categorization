@@ -36,9 +36,9 @@
 
 <section class="flex flex-col gap-5">
 	<div class="flex max-w-3xl flex-col gap-1.5">
-		<h2 class="text-xl font-bold tracking-[-0.02em]">RQ2: first result on exact copies</h2>
+		<h2 class="text-xl font-bold tracking-[-0.02em]">RQ2: exact copies across owners</h2>
 		<p class="text-sm leading-relaxed text-muted-foreground">
-			How much each purpose spreads by byte-identical copying between GitHub owners. This is only part of RQ2: near copies and independent rewrites need similarity thresholds the team has not agreed yet, so nothing here measures reinvention. A skill counted as not copied may still have near copies.
+			How much each purpose appears as byte-identical copies across GitHub owners. A different hash only means different file content: a skill counted as not copied could be an edited copy or something written separately. These shares are a lower bound on copying, and they do not measure reinvention.
 		</p>
 	</div>
 
@@ -97,7 +97,7 @@
 		<div class="flex max-w-3xl flex-col gap-1">
 			<h3 class="text-base font-semibold tracking-[-0.01em]">Does the order hold up?</h3>
 			<p class="text-sm text-muted-foreground">
-				Rank correlation compares each way of counting with two or more owners. There are no intervals yet, because a skill's copies don't split cleanly by owner. The dataset flags only {rq2.dataset.forkRepositories} repositories as forks, so leaving forks out changes almost nothing and can't show that owners are unrelated.
+				Rank correlation compares each way of counting with two or more owners. There are no intervals, because a skill's copies don't split cleanly by owner. GitHub code search only indexes forks with more stars than their parent, so the dataset flags only {rq2.dataset.forkRepositories} repositories as forks, and leaving them out changes almost nothing. Two owners could still be one person or team.
 			</p>
 		</div>
 		<div class="overflow-x-auto rounded-2xl border bg-card">
