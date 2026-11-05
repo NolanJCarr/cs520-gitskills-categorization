@@ -251,4 +251,8 @@ export interface ReviewSummary {
 	confusion: { guess: string; model: string; n: number }[];
 	/** Between each pair of reviewers, at `guessLevel`. */
 	agreement: ReviewerAgreement[];
+	/** Each reviewer's blind guess against the model, with 'model' as the second name. */
+	modelAgreement: ReviewerAgreement[];
+	/** Every reviewer's verdicts after seeing the label, first reviewer first. */
+	verdictsByReviewer: { reviewer: string; verdicts: Count[] }[];
 }

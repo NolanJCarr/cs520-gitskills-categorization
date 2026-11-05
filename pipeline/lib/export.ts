@@ -252,6 +252,26 @@ async function reviewerAgreement(setId: string, guess: string, reviewers: string
 	return agreement;
 }
 
+/** Cohen's kappa between each reviewer's blind guess and the model's label. */
+async function modelAgreement(setId: string, guess: string, model: string, reviewers: string[]): Promise<ReviewerAgreement[]> {
+	const agreement: ReviewerAgreement[] = [];
+	for (const reviewer of reviewers) {
+		const cells = await all<{ a: string; b: string; n: number }>(`
+			SELECT r.${guess} a, ${model} b, count(*)::INTEGER n
+			FROM reviews r JOIN review_sets s ON s.id = r.set_id JOIN labels l ON l.run_id = s.run_id AND l.item_id = r.item_id
+			WHERE r.set_id = $1 AND r.reviewer = $2 GROUP BY 1, 2`, [setId, reviewer]);
+		if (!cells.length) continue;
+		const { kappa, low, high } = kappaInterval(cells);
+		agreement.push({
+			reviewers: [reviewer, 'model'],
+			items: cells.reduce((sum, cell) => sum + cell.n, 0),
+			agree: cells.reduce((sum, cell) => sum + (cell.a === cell.b ? cell.n : 0), 0),
+			kappa: round3(kappa), low: round3(low), high: round3(high)
+		});
+	}
+	return agreement;
+}
+
 export async function exportReviews(): Promise<void> {
 	const sets = await all<{ id: string; run_id: string; size: number; task: RunRow['task']; sampling: ReviewSummary['sampling'] }>(
 		`SELECT s.id, s.run_id, s.size, r.task, coalesce(s.sampling, 'random') sampling FROM review_sets s JOIN runs r ON r.id = s.run_id ORDER BY s.created_at`);
@@ -274,7 +294,12 @@ export async function exportReviews(): Promise<void> {
 			verdicts: await counts(`SELECT verdict "key", count(*)::INTEGER n FROM reviews WHERE set_id = $1 AND reviewer = $2 GROUP BY 1 ORDER BY 2 DESC`, params),
 			verdictsByCode: await all(`SELECT l.primary_code code, r.verdict, count(*)::INTEGER n ${joined} GROUP BY 1, 2 ORDER BY 1, 2`, params),
 			confusion: await all(`SELECT r.${guess} guess, ${model} model, count(*)::INTEGER n ${joined} GROUP BY 1, 2 ORDER BY 1, 2`, params),
-			agreement: await reviewerAgreement(set.id, guess, reviewers.map((r) => r.key))
+			agreement: await reviewerAgreement(set.id, guess, reviewers.map((r) => r.key)),
+			modelAgreement: await modelAgreement(set.id, guess, model, reviewers.map((r) => r.key)),
+			verdictsByReviewer: await Promise.all(reviewers.map(async ({ key }) => ({
+				reviewer: key,
+				verdicts: await counts(`SELECT verdict "key", count(*)::INTEGER n FROM reviews WHERE set_id = $1 AND reviewer = $2 GROUP BY 1 ORDER BY 2 DESC`, [set.id, key])
+			})))
 		});
 	}
 	write('reviews.json', summaries);

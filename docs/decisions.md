@@ -2,6 +2,16 @@
 
 Every project decision, newest first, with why we made it and what else we considered. Add new entries at the top.
 
+## Second repository review
+
+*2026-11-05*
+
+**Decision:** Report the second review of the 50 random repository labels as it came out: the two reviewers agree with each other more than with the model. Keep the repository labels as they are, show every reviewer's numbers on the site, and state that the model undercounts small catalogs, demos and templates.
+
+**Why:** The TA asked for agreement between people on every label type, and repository labels had only one reviewer. Nolan blind-guessed the exact kind of the same 50 repositories Walter had reviewed. Walter and Nolan agreed on 38 of 50 (κ 0.67, approx. 95% interval 0.50–0.83). Walter's guess matched the model on 34 (κ 0.45) and Nolan's on 26 (κ 0.29, 0.09–0.50). After seeing the labels, Walter judged 39 right, 11 partly right and none wrong, and Nolan 27 right, 13 partly right and 10 wrong, so the accuracy depends a lot on who judges it. Both reviewers gave the same different label on 12 repositories: 5 catalogs, 4 demos or tutorials, 2 templates and 1 product companion, 10 of them labeled operational projects by the model. All 12 hold 6 skill files or fewer. The purpose labels pass the same test (each reviewer agrees with the model about as well as with the other reviewer), and the repository labels do not.
+
+**Considered:** Relabeling repositories that the model called operational projects with a sharper rule for single-skill, teaching and starter repositories; reporting only the first reviewer's numbers, as before.
+
 ## RQ2 and RQ3 scope
 
 *2026-11-04*
