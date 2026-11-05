@@ -58,7 +58,7 @@ export const milestones: { date: string; title: string; status: Status }[] = [
 	{ date: 'Nov 3', title: 'Labels checked by people', status: 'done' },
 	{ date: 'Nov 3', title: 'RQ1 answered', status: 'done' },
 	{ date: 'Nov 4', title: 'RQ2 answered', status: 'done' },
-	{ date: 'Nov 5', title: 'Mid-point check-in', status: 'next' },
+	{ date: 'Nov 12', title: 'Mid-point check-in', status: 'next' },
 	{ date: 'Nov–Dec', title: 'RQ3 case study', status: 'later' },
 	{ date: 'Dec 15', title: 'Final report', status: 'later' }
 ];
