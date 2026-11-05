@@ -1,0 +1,94 @@
+# Analysis plan
+
+How the labels answer each research question, and what about them is still unchecked. The site shows a short version on its Results and Checks pages. Keep this file in step with `src/lib/project.ts`.
+
+## RQ1: What do developers codify?
+
+**Question:** What purposes do skills serve, and in which repository contexts (operational projects, catalogs, templates, demos, personal setups) do they appear?
+
+**Method:** Two-level purpose taxonomy and a repository-context taxonomy, applied to every unique skill with Claude Haiku 5.5 and checked by human review.
+
+- **What we count:** Each purpose three ways: unique skill contents, skill files (every copy) and distinct owners. Each repository once for its context.
+- **What we measure:** The share of each purpose under all three counts, and the share of each purpose's files in each kind of repository.
+- **What we compare:** Operational projects against catalogs, and unique contents against files, which shows how much copying changes the ranking.
+- **How we read it:** If purposes differ between projects and catalogs, catalogs show what people collect rather than what projects use. A purpose that ranks higher by files than by unique contents owes part of its rank to copying.
+- **How we check it:** Human review of the purpose labels by two people and repeat model runs so far. Repository labels have a random review of 50 (exact code κ 0.45) and a review of 40 picked by file count: catalog labels 85% exact, personal configuration labels 65%. Each repository review has one reviewer, and neither measures how many catalogs got another label, so the context comparisons stay provisional.
+- **So far:** Code construction is the largest purpose by every count: 16.6% of unique skills, 20.7% of files and 45% of owners. Non-software work is second by unique skills (12.5%) but sixth by owners, and copying barely changes the order of purposes (Spearman 0.98). Catalogs are 11% of repositories but hold 43% of skill files; operational projects are 58% and hold 29%. The purpose mix differs only modestly between them (Cramér's V 0.18). Catalogs lean toward non-software work (14.4% of files against 8.2%) and security, and projects toward testing, documentation and version control. Those leans hold under all six ways of counting; some others, such as agent engineering, do not.
+
+## RQ2: How much is copied exactly?
+
+**Question:** How much does each purpose appear as exact copies across GitHub owners?
+
+**Method:** The share of unique skills found under two or more GitHub owners by content hash, broken down by purpose, with and without catalogs.
+
+- **What we count:** Unique skills by purpose. A skill counts as copied when the same file hash sits under two or more GitHub owners.
+- **What we measure:** For each purpose: the share of unique skills under two or more owners and under three or more, and the median number of owners when copied.
+- **What we compare:** Purposes against each other, with and without catalogs, since catalogs hold 43% of skill files and could dominate the copy counts.
+- **How we read it:** A high share means a purpose is often copied unchanged. A low share does not mean its skills were written separately, because a different hash could still be an edited copy.
+- **How we check it:** The hash test involves no judgment, so the copy counts need no human check. The purpose shares carry the labeling errors measured for RQ1, and three other ways of counting keep a similar order (rank correlations 0.87 to 0.95). There are no intervals, because a skill's copies do not split cleanly by owner.
+- **So far:** 12.3% of unique skills sit under two or more owners, and those copies make up 48.5% of skill files. Purposes differ only slightly (Cramér's V 0.07). Code construction (15.4%) and security (14.8%) are among the most copied, and version control (8.8%) and documentation (9.5%) among the least. Outside catalogs the share is 8.7%. Edited copies count as not copied and forks are mostly missing from the dataset, so these shares are a lower bound on copying, and they do not measure reinvention.
+
+**Definitions**
+
+- **Exact copy:** Byte-identical content (the same file hash) under two or more GitHub owners.
+- **Different content:** A different hash only means different file content. It could be an edited copy or something written separately, so we do not classify it further.
+- **Owner:** A GitHub account or organization, with repositories flagged as forks left out. Two accounts could still belong to one person or team.
+
+## RQ3: Can it be generalized?
+
+**Question:** For selected common tasks, could the different versions be generalized?
+
+**Method:** A small case study of 3 common tasks: two people read about 10 variants per task from different owners and compare them.
+
+- **What we count:** About 10 variants from different owners for each of 3 common tasks, such as writing commit messages, reviewing code and planning implementation. The existing labels find candidates, and reading the skills confirms they do the same task.
+- **What we measure:** For each task: what the variants share, what is project-specific, and whether one general skill could cover them.
+- **What we compare:** The selected tasks against each other, to see which generalize well and which do not.
+- **How we read it:** A large shared part with small project-specific parts supports one general skill with project settings. Little in common means the variants only look alike from a distance, so separate skills may be reasonable. This is a case study, not a dataset-wide estimate of reinvention.
+- **How we check it:** Two people read the same examples, and we report where they agree and disagree.
+- **So far:** Not started.
+
+## Known limits
+
+What has not been checked about the model's output, and how it could be.
+
+### Catalogs the model missed
+
+The file-count review tests whether the catalog label is right, not how many catalogs got another label. In the random review, the reviewer guessed catalog for 4 of the 37 repositories labeled operational projects.
+
+How it could be checked: Review large repositories with other labels, picked by file count.
+
+### Human vs human on repository labels
+
+Each repository review has one reviewer, so a human-vs-human number exists only for purpose labels.
+
+How it could be checked: A second person reviews one of the existing repository sets, if the TA asks for agreement on every label type.
+
+### Human vs human on exact purpose codes
+
+Two reviewers have been compared only at the top-level group, because the existing review set does not record an exact code blind.
+
+How it could be checked: A later review set records the exact code blind from two reviewers, and we report Cohen's κ between them.
+
+### Review of the final labels
+
+The accuracy figures come from the purpose-v3 labels. The final labels also include the purpose-v4 relabel, which changed the code of 4.3% of skills.
+
+How it could be checked: A new random review of the final labels, large enough to narrow the interval.
+
+### Copying beyond exact copies
+
+RQ2 counts identical files only. An edited copy counts as not copied, and GitHub code search only indexes forks with more stars than their parent, so the shares are a lower bound on copying.
+
+How it could be checked: Near-copy detection across all unique skills, which we decided not to run (see the decision log).
+
+### Intervals on the RQ2 shares
+
+The copied shares have no intervals, because a skill's copies do not split cleanly by owner.
+
+How it could be checked: A resampling method that handles skills shared between owners.
+
+### Facets
+
+Form, specificity, target agent, side effects and the other facets on the Results page have no human check.
+
+How it could be checked: Add a facet to a review set before any finding relies on it.
