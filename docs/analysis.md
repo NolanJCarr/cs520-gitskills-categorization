@@ -65,7 +65,7 @@ How it could be checked: A later review set records the exact code blind from tw
 
 ### Review of the final labels
 
-The accuracy figures come from the purpose-v3 labels. The final labels also include the purpose-v4 relabel, which changed the code of 4.3% of skills.
+The main accuracy figures come from the purpose-v3 labels. The final labels also include the purpose-v4 relabel, which changed the code of 4.3% of skills. A blind review of 15 skills it moved out of code construction found 8 right, 4 partly right and 3 wrong, and the guess matched the model's group on 9 (κ 0.53, approx. 95% interval 0.25–0.82). These skills were relabeled because their first label was unsure, so they are harder than average, and 15 is too few to say much.
 
 How it could be checked: A new random review of the final labels, large enough to narrow the interval.
 

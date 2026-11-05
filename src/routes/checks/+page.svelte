@@ -2,7 +2,7 @@
 	import DotGrid, { type Verdict } from '#lib/components/DotGrid.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import ScaleChart, { type ScaleRow } from '#lib/components/ScaleChart.svelte';
-	import { contextReview, headlinePurpose, loadResults, mainReview, reviewedTaxonomy, runs, weightedReview, wilsonInterval, type Count, type ReviewSummary } from '#lib/data/index.ts';
+	import { contextReview, headlinePurpose, loadResults, mainReview, reviewedTaxonomy, reviews, runs, weightedReview, wilsonInterval, type Count, type ReviewSummary } from '#lib/data/index.ts';
 	import { codeName } from '#lib/labels.ts';
 	import { docUrl, limits } from '#lib/project.ts';
 
@@ -21,9 +21,13 @@
 		return { counts, total, range: wilsonInterval(counts.correct, total) };
 	};
 
+	// The other purpose review checked skills the purpose-v4 fix moved, the part of the final labels the main review never saw.
+	const fixReview = reviews.find((review) => review.task === 'purpose' && review !== mainReview);
+
 	// Every reviewer's verdicts are shown, because the share judged right depends on who judges.
 	const samples = [
 		mainReview && { title: 'Skill purposes', detail: `${mainReview.reviewed} random skills`, review: mainReview },
+		fixReview && { title: 'Skills the final fix moved', detail: `${fixReview.reviewed} skills that ${reviewedTaxonomy(fixReview)} moved out of code construction`, review: fixReview },
 		contextReview && { title: 'Repository kinds', detail: `${contextReview.reviewed} random repositories`, review: contextReview },
 		weightedReview && { title: 'The largest repositories', detail: `${weightedReview.reviewed} repositories, picked by how many skill files they hold`, review: weightedReview }
 	]
@@ -49,7 +53,8 @@
 					...review.agreement.map((a) => ({ label: `${a.reviewers[0]} and ${a.reviewers[1]}`, value: a.kappa, low: a.low, high: a.high }))
 				]
 			: [];
-	const purposeRows = [...rows(mainReview), ...(repeat ? [{ label: 'The model run twice (exact code)', value: repeat.kappaCode }] : [])];
+	const fixRows = (fixReview?.modelAgreement ?? []).map((a) => ({ label: `${a.reviewers[0]} and the model, skills the fix moved`, value: a.kappa, low: a.low, high: a.high }));
+	const purposeRows = [...rows(mainReview), ...fixRows, ...(repeat ? [{ label: 'The model run twice (exact code)', value: repeat.kappaCode }] : [])];
 	const contextRows = rows(contextReview);
 	const bands = [
 		{ to: 0.4, label: 'Weak' },
@@ -72,7 +77,7 @@
 				A reviewer read each sampled skill or repository and judged the model's label: right, partly right (a close but different code) or wrong. Each dot is one label. Where two people judged the same sample, both are shown, because the share judged right depends on who judges.
 			</p>
 		</div>
-		<div class="grid gap-x-10 gap-y-10 md:grid-cols-3">
+		<div class="grid gap-x-10 gap-y-10 md:grid-cols-2 xl:grid-cols-4">
 			{#each samples as sample (sample.title)}
 				<div class="flex min-w-0 flex-col gap-4">
 					<div class="flex flex-col gap-0.5">
@@ -112,7 +117,9 @@
 					<div class="flex min-w-0 flex-col gap-4">
 						<h3 class="text-base font-semibold tracking-[-0.01em]">Skill purposes, top-level group</h3>
 						<ScaleChart rows={purposeRows} {bands} />
-						<p class="text-sm leading-relaxed text-foreground">The model agrees with each person about as well as the two people agree with each other.</p>
+						<p class="text-sm leading-relaxed text-foreground">
+							On random skills, the model agrees with each person about as well as the two people agree with each other. The skills the final fix moved were harder: they were picked because the first labels were unsure, and only {fixReview?.reviewed ?? 15} were checked, so their range is wide.
+						</p>
 					</div>
 				{/if}
 				{#if contextRows.length}
