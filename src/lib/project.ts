@@ -22,7 +22,7 @@ export const researchQuestions: { id: string; title: string; question: string; a
 		id: 'RQ1',
 		title: 'What do developers codify?',
 		question: 'What are skills for, and what kinds of repositories hold them?',
-		answer: 'Writing code is the biggest purpose, about 1 in 6 unique skills. Skill collections (catalogs) are only 11% of repositories but hold 43% of all skill files, and their mix of purposes differs only a little from real projects.',
+		answer: 'Writing code is the biggest purpose, about 1 in 6 unique skills. Skill collections (catalogs) hold 43% of all skill files while the model counts only 11% of repositories as catalogs, probably too few, and their mix of purposes differs only a little from real projects.',
 		status: 'done'
 	},
 	{
@@ -43,8 +43,7 @@ export const researchQuestions: { id: string; title: string; question: string; a
 
 /** What nobody has checked yet, one line each. How each could be checked is in docs/analysis.md. */
 export const limits: { title: string; detail: string }[] = [
-	{ title: 'Catalogs the model missed', detail: 'The reviews checked whether catalog labels were right, not how many catalogs got a different label.' },
-	{ title: 'Repository labels have one reviewer', detail: 'Only the purpose labels were checked by two people.' },
+	{ title: 'Small catalogs and demos the model missed', detail: 'Both repository reviewers called some small repositories catalogs, demos or templates that the model labeled operational projects. File counts barely move, but the share of repositories that are catalogs is probably too low.' },
 	{ title: 'Exact purpose codes', detail: 'The two reviewers were compared on top-level groups only, not on the exact codes.' },
 	{ title: 'The final fix was not reviewed again', detail: 'The reviews checked the purpose-v3 labels. A later fix (purpose-v4) changed the code of 4.3% of skills.' },
 	{ title: 'Edited copies', detail: 'RQ2 counts identical files only. Edited copies and most forks are missing, so its shares are a lower bound on copying.' },

@@ -12,7 +12,7 @@ How the labels answer each research question, and what about them is still unche
 - **What we measure:** The share of each purpose under all three counts, and the share of each purpose's files in each kind of repository.
 - **What we compare:** Operational projects against catalogs, and unique contents against files, which shows how much copying changes the ranking.
 - **How we read it:** If purposes differ between projects and catalogs, catalogs show what people collect rather than what projects use. A purpose that ranks higher by files than by unique contents owes part of its rank to copying.
-- **How we check it:** Human review of the purpose labels by two people and repeat model runs so far. Repository labels have a random review of 50 (exact code κ 0.45) and a review of 40 picked by file count: catalog labels 85% exact, personal configuration labels 65%. Each repository review has one reviewer, and neither measures how many catalogs got another label, so the context comparisons stay provisional.
+- **How we check it:** Human review of the purpose labels by two people and repeat model runs so far. Repository labels have a random review of 50 by two people and a review of 40 picked by file count: catalog labels 85% exact, personal configuration labels 65%. On the random 50, the two reviewers agree with each other on the exact kind (κ 0.67) more than with the model (κ 0.45 and 0.29). Every repository where both reviewers agreed with each other but not the model holds 6 skill files or fewer, so file counts barely move, but the model undercounts small catalogs, demos and templates, and the share of repositories that are catalogs is probably too low.
 - **So far:** Code construction is the largest purpose by every count: 16.6% of unique skills, 20.7% of files and 45% of owners. Non-software work is second by unique skills (12.5%) but sixth by owners, and copying barely changes the order of purposes (Spearman 0.98). Catalogs are 11% of repositories but hold 43% of skill files; operational projects are 58% and hold 29%. The purpose mix differs only modestly between them (Cramér's V 0.18). Catalogs lean toward non-software work (14.4% of files against 8.2%) and security, and projects toward testing, documentation and version control. Those leans hold under all six ways of counting; some others, such as agent engineering, do not.
 
 ## RQ2: How much is copied exactly?
@@ -51,17 +51,11 @@ How the labels answer each research question, and what about them is still unche
 
 What has not been checked about the model's output, and how it could be.
 
-### Catalogs the model missed
+### Small catalogs and demos the model missed
 
-The file-count review tests whether the catalog label is right, not how many catalogs got another label. In the random review, the reviewer guessed catalog for 4 of the 37 repositories labeled operational projects.
+The file-count review tests whether the catalog label is right, not how many catalogs got another label. In the random review of 50 repositories, both reviewers independently called 4 of the model's 37 operational projects catalogs and 4 demos or tutorials, and 12 repositories in all got a different label from both reviewers. All 12 hold 6 skill files or fewer, so file counts barely move, but the share of repositories that are catalogs, demos or templates is probably too low.
 
-How it could be checked: Review large repositories with other labels, picked by file count.
-
-### Human vs human on repository labels
-
-Each repository review has one reviewer, so a human-vs-human number exists only for purpose labels.
-
-How it could be checked: A second person reviews one of the existing repository sets, if the TA asks for agreement on every label type.
+How it could be checked: Relabel small repositories that the model called operational projects with a sharper rule for single-skill and teaching repositories, or review large repositories with other labels, picked by file count.
 
 ### Human vs human on exact purpose codes
 

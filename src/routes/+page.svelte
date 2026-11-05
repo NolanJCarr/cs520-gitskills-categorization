@@ -81,7 +81,7 @@
 				<li class="grid gap-5 py-7 md:grid-cols-2 md:gap-12">
 					{@render finding(
 						'A few big collections hold many of the files.',
-						`Catalogs, repositories that collect skills for others to install, are only ${Math.round(catalog.repos * 100)}% of repositories but hold ${Math.round(catalog.files * 100)}% of all skill files. Their mix of purposes is only a little different from real projects.`
+						`Catalogs, repositories that collect skills for others to install, are only ${Math.round(catalog.repos * 100)}% of repositories by the model's count but hold ${Math.round(catalog.files * 100)}% of all skill files. Reviewers found some small catalogs the model missed, so the true share of repositories is probably a bit higher.`
 					)}
 					<BarList
 						bars={[

@@ -333,6 +333,66 @@
 				"low": 0.524,
 				"high": 0.807
 			}
+		],
+		"modelAgreement": [
+			{
+				"reviewers": [
+					"Oleg",
+					"model"
+				],
+				"items": 50,
+				"agree": 38,
+				"kappa": 0.734,
+				"low": 0.603,
+				"high": 0.865
+			},
+			{
+				"reviewers": [
+					"Nolan",
+					"model"
+				],
+				"items": 50,
+				"agree": 33,
+				"kappa": 0.625,
+				"low": 0.48,
+				"high": 0.77
+			}
+		],
+		"verdictsByReviewer": [
+			{
+				"reviewer": "Oleg",
+				"verdicts": [
+					{
+						"key": "correct",
+						"n": 38
+					},
+					{
+						"key": "partial",
+						"n": 7
+					},
+					{
+						"key": "wrong",
+						"n": 5
+					}
+				]
+			},
+			{
+				"reviewer": "Nolan",
+				"verdicts": [
+					{
+						"key": "correct",
+						"n": 43
+					},
+					{
+						"key": "partial",
+						"n": 4
+					},
+					{
+						"key": "wrong",
+						"n": 3
+					}
+				]
+			}
 		]
 	},
 	{
@@ -488,7 +548,39 @@
 				"n": 3
 			}
 		],
-		"agreement": []
+		"agreement": [],
+		"modelAgreement": [
+			{
+				"reviewers": [
+					"Oleg",
+					"model"
+				],
+				"items": 15,
+				"agree": 9,
+				"kappa": 0.534,
+				"low": 0.245,
+				"high": 0.823
+			}
+		],
+		"verdictsByReviewer": [
+			{
+				"reviewer": "Oleg",
+				"verdicts": [
+					{
+						"key": "correct",
+						"n": 8
+					},
+					{
+						"key": "partial",
+						"n": 4
+					},
+					{
+						"key": "wrong",
+						"n": 3
+					}
+				]
+			}
+		]
 	},
 	{
 		"setId": "review-context-20261018-144151-1",
@@ -501,6 +593,10 @@
 		"reviewers": [
 			{
 				"key": "Walter",
+				"n": 50
+			},
+			{
+				"key": "Nolan",
 				"n": 50
 			}
 		],
@@ -634,7 +730,75 @@
 				"n": 1
 			}
 		],
-		"agreement": []
+		"agreement": [
+			{
+				"reviewers": [
+					"Walter",
+					"Nolan"
+				],
+				"items": 50,
+				"agree": 38,
+				"kappa": 0.666,
+				"low": 0.501,
+				"high": 0.831
+			}
+		],
+		"modelAgreement": [
+			{
+				"reviewers": [
+					"Walter",
+					"model"
+				],
+				"items": 50,
+				"agree": 34,
+				"kappa": 0.448,
+				"low": 0.225,
+				"high": 0.671
+			},
+			{
+				"reviewers": [
+					"Nolan",
+					"model"
+				],
+				"items": 50,
+				"agree": 26,
+				"kappa": 0.292,
+				"low": 0.088,
+				"high": 0.496
+			}
+		],
+		"verdictsByReviewer": [
+			{
+				"reviewer": "Walter",
+				"verdicts": [
+					{
+						"key": "correct",
+						"n": 39
+					},
+					{
+						"key": "partial",
+						"n": 11
+					}
+				]
+			},
+			{
+				"reviewer": "Nolan",
+				"verdicts": [
+					{
+						"key": "correct",
+						"n": 27
+					},
+					{
+						"key": "partial",
+						"n": 13
+					},
+					{
+						"key": "wrong",
+						"n": 10
+					}
+				]
+			}
+		]
 	},
 	{
 		"setId": "review-context-20261018-144151-weighted-1",
@@ -729,6 +893,38 @@
 				"n": 12
 			}
 		],
-		"agreement": []
+		"agreement": [],
+		"modelAgreement": [
+			{
+				"reviewers": [
+					"Greg",
+					"model"
+				],
+				"items": 40,
+				"agree": 29,
+				"kappa": 0.522,
+				"low": 0.281,
+				"high": 0.762
+			}
+		],
+		"verdictsByReviewer": [
+			{
+				"reviewer": "Greg",
+				"verdicts": [
+					{
+						"key": "correct",
+						"n": 30
+					},
+					{
+						"key": "partial",
+						"n": 8
+					},
+					{
+						"key": "wrong",
+						"n": 2
+					}
+				]
+			}
+		]
 	}
 ]
