@@ -2,7 +2,9 @@
 
 CS 520 (UMass Amherst, Fall 2026) final project for the [MSR 2027 Mining Challenge](https://2027.msrconf.org/track/msr-2027-mining-challenge), on the [GitSkills](https://huggingface.co/datasets/mvaccargiu/gitskills) dataset of 3.8M agent skill files (SKILL.md) from 282k GitHub repositories. Team: Nolan Carreiro, Walter Lloyd, Oleg Polin, Grigory Shvechkov.
 
-Live at **[cs520.nolantatum6.workers.dev](https://cs520.nolantatum6.workers.dev)**: research questions, progress, the analysis plan and validation checks, the full process and decision log, the taxonomy exactly as the model sees it, and results of every classification run.
+Live at **[cs520.nolantatum6.workers.dev](https://cs520.nolantatum6.workers.dev)**: what we found, how the pipeline works, how the labels were checked, the taxonomy exactly as the model sees it, and an explorer for every classification run.
+
+The longer write-ups live in `docs/`: [analysis.md](docs/analysis.md) (the full analysis plan and known limits), [process.md](docs/process.md) (every pipeline step and the timeline) and [decisions.md](docs/decisions.md) (every decision and why).
 
 ## Research questions
 

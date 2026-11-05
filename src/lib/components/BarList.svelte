@@ -18,7 +18,8 @@
 		total,
 		format = (value: number) => value.toLocaleString(),
 		showShare = true,
-		compact = false
+		compact = false,
+		scale
 	}: {
 		bars: Bar[];
 		/** Denominator for the share column; defaults to the sum of the bars. */
@@ -26,9 +27,11 @@
 		format?: (value: number) => string;
 		showShare?: boolean;
 		compact?: boolean;
+		/** Value of a full-width bar; defaults to the largest bar. Pass 1 to draw shares against 100%. */
+		scale?: number;
 	} = $props();
 
-	const max = $derived(Math.max(1, ...bars.map((bar) => bar.value)));
+	const max = $derived(scale ?? Math.max(1, ...bars.map((bar) => bar.value)));
 	const sum = $derived(total ?? bars.reduce((acc, bar) => acc + bar.value, 0));
 </script>
 

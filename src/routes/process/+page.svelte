@@ -1,146 +1,143 @@
 <script lang="ts">
-	import { Input } from '#lib/components/ui/input/index.js';
+	import { Badge } from '#lib/components/ui/badge/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import Flow from '#lib/components/Flow.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
-	import { dataset, runs, totalCostUsd } from '#lib/data/index.ts';
-	import { decisions } from '#lib/project.ts';
-	import Search from '@lucide/svelte/icons/search';
+	import { dataset, headlineContext, headlinePurpose, loadResults, reviews, totalCostUsd } from '#lib/data/index.ts';
+	import { codeName, groupName } from '#lib/labels.ts';
+	import { docUrl } from '#lib/project.ts';
+	import { getTaxonomy, leaves } from '#lib/taxonomy/index.ts';
+	import ArrowRight from '@lucide/svelte/icons/arrow-right';
+	import ExternalLink from '@lucide/svelte/icons/external-link';
+
+	const purpose = headlinePurpose ? await loadResults(headlinePurpose.id) : null;
+	const purposeCodebook = purpose ? getTaxonomy(purpose.taxonomyId) : null;
+	const contextCodebook = headlineContext ? getTaxonomy(headlineContext.taxonomyId) : null;
+
+	const compact = (n: number) => (n >= 1e6 ? `${parseFloat((n / 1e6).toFixed(2))}M` : n >= 1e3 ? `${Math.round(n / 1e3)}k` : String(n));
+	const checked = reviews.reduce((sum, review) => sum + review.reviewed, 0);
+	const groups = purposeCodebook?.groups.length ?? 0;
+	const codes = purposeCodebook ? leaves(purposeCodebook).length : 0;
 
 	const steps = [
-		{
-			title: 'Load the dataset',
-			body: "GitSkills is loaded into a local DuckDB file in three stages: the authors' uniform sample of 13,000 unique skill contents (with every copy and repository they appear in), then the metadata of all 3.8M files and 282k repositories, then the text of all 1.88M unique contents. The sample flag is kept, so pilot runs stay comparable."
-		},
-		{
-			title: 'Fetch repository signals',
-			body: 'The dataset has no READMEs. For each repository we fetch the README (first 8,000 characters), topics, and the template and archived flags from the GitHub GraphQL API, 50 repositories per query, with the local gh login.'
-		},
-		{
-			title: 'Classify skill purpose',
-			body: 'Claude Haiku 5.5 reads each unique skill (long files are cut to the first 12,000 and last 2,000 characters plus the headings in between) with the purpose codebook as a cached system prompt. It writes a short justification first, then a primary and optional secondary code, a one-line task summary, a normalized verb and object, and facets such as form, specificity, target agent, tools, side effects and language.'
-		},
-		{
-			title: 'Classify repository context',
-			body: "Each repository is classified once from a profile of its metadata, skill files and README excerpt: operational project, catalog, template, demo, product companion or personal configuration. Every skill copy inherits its repository's context, which gives the purpose-by-context table for RQ1."
-		},
-		{
-			title: 'Iterate the codebook',
-			body: 'Pilots on the 13k sample show where the codebook fails: a high share of "Other", low-confidence labels, frequent secondary pairs and justifications that argue for another code. Each revision becomes a new version; old runs keep the version they used, and a repeat run measures run-to-run noise.'
-		},
-		{
-			title: 'Run everything, then review',
-			body: "The frozen codebook runs on all unique contents and repositories through the Message Batches API; Haiku's safety refusals are retried on Sonnet 5.5 and Opus 5.5. A reviewer then checks random labels, guessing before seeing the model's answer (the top-level group for skills, the exact code for repositories) so the agreement isn't inflated by anchoring. Systematic errors found there are fixed by relabeling the affected subset and merging it into the final labels."
-		},
-		{
-			title: 'Analyze reuse',
-			body: 'Labels are joined to every copy for counts by unique content, by file and by owner. RQ2 reports how much each purpose appears as exact copies across owners; RQ3 compares versions of a few common tasks by hand.'
-		}
+		{ value: compact(dataset?.counts.files ?? 0), title: 'Collect', detail: `SKILL.md files on GitHub, from ${compact(dataset?.counts.repos ?? 0)} repositories in the GitSkills dataset.` },
+		{ value: compact(dataset?.counts.unique ?? 0), title: 'Remove duplicates', detail: 'Unique skills. Each is labeled once, and its copies are counted later.' },
+		{ value: '2 labels', title: 'Label with Claude', detail: 'What each skill is for, and what kind of repository holds it.' },
+		{ value: String(checked), title: 'Check by hand', detail: "Labels a person checked, guessing first so the model's answer couldn't sway them." },
+		{ value: '3 counts', title: 'Count and compare', detail: 'Each purpose counted by unique skills, by files and by owners.' }
 	];
 
-	let query = $state('');
-	const sorted = [...decisions].sort((a, b) => b.date.localeCompare(a.date));
-	const shown = $derived.by(() => {
-		const q = query.trim().toLowerCase();
-		if (!q) return sorted;
-		return sorted.filter((d) => [d.topic, d.decision, d.why, d.alternatives].some((text) => text.toLowerCase().includes(q)));
-	});
+	// One real label, so the output is concrete. Only the model's own summary is shown, never the skill text.
+	const example = purpose?.task === 'purpose' ? (purpose.examples['E1']?.[0] ?? Object.values(purpose.examples)[0]?.[0]) : null;
+	const exampleCode = example && purpose ? Object.entries(purpose.examples).find(([, list]) => list.includes(example))?.[0] : undefined;
+
+	const built = [
+		{ title: 'Draft', detail: 'A first set of categories, drafted from prior studies of skills.' },
+		{ title: 'Pilot four times', detail: 'Labeled 100 to 500 sample skills per round and fixed the categories the model confused.' },
+		{ title: 'Label everything', detail: `Froze version 3 and labeled every skill and repository. All runs together cost $${Math.round(totalCostUsd)} in API fees.` },
+		{ title: 'Fix what review found', detail: 'Review found one systematic mistake, so version 4 relabeled those skills, changing the code of 4.3%.' }
+	];
+
+	const more = [
+		{ href: docUrl('process.md'), label: 'Every step in detail, and the timeline', external: true },
+		{ href: docUrl('analysis.md'), label: 'The full analysis plan', external: true },
+		{ href: docUrl('decisions.md'), label: 'Every decision and why we made it', external: true },
+		{ href: '/taxonomy', label: 'The codebooks, exactly as the model sees them', external: false },
+		{ href: '/runs', label: 'Every labeling run and its settings', external: false },
+		{ href: '/explore', label: 'Explore the labels of any run', external: false }
+	];
 </script>
 
 <div class="flex flex-col gap-12 sm:gap-16">
-	<PageHeader
-		title="Process"
-		description="How the categorization works, every decision behind it, and how to run it. The codebooks and prompts are versioned in the repository, and every run records its model, settings, prompt hash and selected items. The Analysis page covers how the labels answer the research questions."
-	/>
+	<PageHeader title="How it works" description="From millions of skill files to answers, in five steps." />
 
-	<section class="flex flex-col gap-6">
-		<h2 class="text-xl font-bold tracking-[-0.02em]">Pipeline</h2>
-		<ol class="grid gap-x-10 gap-y-8 md:grid-cols-2">
-			{#each steps as step, i (step.title)}
-				<li class="flex gap-4">
-					<span class="flex size-7 shrink-0 items-center justify-center rounded-lg border bg-muted font-heading text-xs font-bold text-muted-foreground tabular-nums">
-						{i + 1}
-					</span>
-					<div class="flex flex-col gap-1.5">
-						<h3 class="text-base font-semibold tracking-[-0.01em]">{step.title}</h3>
-						<p class="text-sm leading-relaxed text-muted-foreground">{step.body}</p>
-					</div>
-				</li>
-			{/each}
-		</ol>
-	</section>
+	<Flow {steps} />
 
-	<section class="flex flex-col gap-6">
-		<div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-			<div class="flex flex-col gap-1.5">
-				<h2 class="text-xl font-bold tracking-[-0.02em]">Decision log</h2>
-				<p class="text-sm text-muted-foreground">{decisions.length} decisions, newest first.</p>
+	{#if example && exampleCode && purpose}
+		<section class="flex flex-col gap-5">
+			<div class="flex max-w-3xl flex-col gap-1.5">
+				<h2 class="text-xl font-bold tracking-[-0.02em]">What one label looks like</h2>
+				<p class="text-sm leading-relaxed text-muted-foreground">
+					The model reads the whole skill and fills in a fixed form. Here is a real one. We publish only the model's short summary, never the skill's text, because many repositories have no license.
+				</p>
 			</div>
-			<label class="relative w-full sm:w-72">
-				<span class="sr-only">Search decisions</span>
-				<Search class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-				<Input bind:value={query} placeholder="Search decisions" class="pl-9" />
-			</label>
-		</div>
-
-		<ol class="flex flex-col divide-y rounded-2xl border bg-card">
-			{#each shown as decision (decision.topic)}
-				<li class="grid gap-3 p-5 md:grid-cols-[11rem_1fr] md:gap-8 md:p-6">
-					<div class="flex flex-row gap-3 md:flex-col md:gap-1">
-						<span class="text-sm font-semibold text-foreground-emphasis">{decision.topic}</span>
-						<span class="text-xs text-muted-foreground tabular-nums">{decision.date}</span>
-					</div>
-					<div class="flex max-w-3xl flex-col gap-2">
-						<p class="text-[15px] leading-relaxed font-medium text-foreground-emphasis">{decision.decision}</p>
-						<p class="text-sm leading-relaxed text-foreground">{decision.why}</p>
-						<p class="text-sm leading-relaxed text-muted-foreground">
-							<span class="font-medium">Considered:</span>
-							{decision.alternatives}
-						</p>
-					</div>
-				</li>
-			{:else}
-				<li class="p-8 text-center text-sm text-muted-foreground">No decision mentions "{query}".</li>
-			{/each}
-		</ol>
-	</section>
+			<div class="grid overflow-hidden rounded-2xl border bg-card md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+				<div class="flex min-w-0 flex-col gap-2 border-b p-5 md:border-r md:border-b-0">
+					<span class="text-xs text-muted-foreground">The skill</span>
+					<a class="inline-flex min-w-0 items-center gap-1.5 font-heading text-lg font-bold text-foreground-emphasis hover:underline" href={example.url} target="_blank" rel="noreferrer">
+						<span class="truncate">{example.name ?? example.sha.slice(0, 10)}</span>
+						<ExternalLink class="size-3.5 shrink-0 text-muted-foreground" />
+					</a>
+					<span class="truncate text-sm text-muted-foreground">{example.repo}</span>
+					<span class="text-sm text-foreground">The same file sits under {example.owners} GitHub owners.</span>
+				</div>
+				<dl class="grid min-w-0 grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 gap-y-3 p-5 text-sm">
+					<dt class="text-muted-foreground">Purpose</dt>
+					<dd class="text-foreground-emphasis">
+						{groupName(purpose.taxonomyId, exampleCode.slice(0, 1))} <span class="text-muted-foreground">›</span>
+						{codeName(purpose.taxonomyId, exampleCode)} <span class="text-xs text-muted-foreground">{exampleCode}</span>
+					</dd>
+					<dt class="text-muted-foreground">Task</dt>
+					<dd><Badge variant="secondary" class="max-w-full">{example.task}</Badge></dd>
+					<dt class="text-muted-foreground">Summary</dt>
+					<dd class="leading-relaxed">{example.summary}</dd>
+					<dt class="text-muted-foreground">Confidence</dt>
+					<dd>{example.confidence}</dd>
+				</dl>
+			</div>
+		</section>
+	{/if}
 
 	<section class="grid gap-10 md:grid-cols-2">
-		<div class="flex flex-col gap-4">
-			<h2 class="text-xl font-bold tracking-[-0.02em]">Run it locally</h2>
-			<ol class="flex list-decimal flex-col gap-2.5 pl-5 text-sm leading-relaxed marker:text-muted-foreground">
-				<li>Put an Anthropic API key in <code>.env</code> as <code>ANTHROPIC_API_KEY</code> (see <code>.env.example</code>) and log in with <code>gh auth login</code>.</li>
-				<li>Start the pipeline server: <code>npm run pipeline</code>.</li>
-				<li>Start the site with <code>npm run dev</code> and open the Control page.</li>
-				<li>Load the sample, fetch GitHub signals, start runs, then export. Commit <code>src/lib/data</code> to publish the results here.</li>
-			</ol>
-			<p class="text-sm leading-relaxed text-muted-foreground">
-				The same steps work from the command line: <code>npm run pipeline:cli -- ingest sample</code>, <code>github sample</code>,
-				<code>run purpose sample 200</code>, <code>export</code>.
-			</p>
+		{#if purposeCodebook}
+			<div class="flex min-w-0 flex-col gap-3">
+				<h2 class="text-xl font-bold tracking-[-0.02em]">What a skill is for</h2>
+				<p class="text-sm leading-relaxed text-muted-foreground">{codes} purpose codes in {groups} groups. Each unique skill gets one.</p>
+				<ul class="flex flex-wrap gap-1.5">
+					{#each purposeCodebook.groups as group (group.code)}<li><Badge variant="outline">{group.name}</Badge></li>{/each}
+				</ul>
+			</div>
+		{/if}
+		{#if contextCodebook}
+			<div class="flex min-w-0 flex-col gap-3">
+				<h2 class="text-xl font-bold tracking-[-0.02em]">Where it lives</h2>
+				<p class="text-sm leading-relaxed text-muted-foreground">{leaves(contextCodebook).length} kinds of repository. Each repository gets one, and every skill file in it inherits it.</p>
+				<ul class="flex flex-wrap gap-1.5">
+					{#each leaves(contextCodebook) as kind (kind.code)}<li><Badge variant="outline">{kind.name}</Badge></li>{/each}
+				</ul>
+			</div>
+		{/if}
+	</section>
+
+	<section class="flex flex-col gap-5">
+		<h2 class="text-xl font-bold tracking-[-0.02em]">How the categories were built</h2>
+		<ol class="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+			{#each built as step (step.title)}
+				<li class="flex min-w-0 flex-col gap-1 border-t pt-4">
+					<h3 class="text-sm font-semibold text-foreground-emphasis">{step.title}</h3>
+					<p class="text-sm leading-relaxed text-muted-foreground">{step.detail}</p>
+				</li>
+			{/each}
+		</ol>
+		<div class="flex flex-wrap gap-2">
+			<Button href="/checks">How we checked the labels <ArrowRight data-icon="inline-end" /></Button>
 		</div>
-		<div class="flex flex-col gap-4">
-			<h2 class="text-xl font-bold tracking-[-0.02em]">Reproducibility</h2>
-			<dl class="flex flex-col divide-y rounded-2xl border bg-card text-sm">
-				<div class="grid gap-1 p-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
-					<dt class="text-muted-foreground">Dataset</dt>
-					<dd>GitSkills, Destefanis et al., MSR 2027 (arXiv 2608.10906), Zenodo 10.5281/zenodo.21875637</dd>
-				</div>
-				<div class="grid gap-1 p-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
-					<dt class="text-muted-foreground">Loaded revision</dt>
-					<dd class="break-all">{dataset?.revision ?? 'Not exported yet'}</dd>
-				</div>
-				<div class="grid gap-1 p-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
-					<dt class="text-muted-foreground">Runs</dt>
-					<dd>{runs.length} recorded · <a class="underline" href="/runs">see all</a></dd>
-				</div>
-				<div class="grid gap-1 p-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
-					<dt class="text-muted-foreground">API spend</dt>
-					<dd class="tabular-nums">${totalCostUsd.toFixed(2)}</dd>
-				</div>
-				<div class="grid gap-1 p-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
-					<dt class="text-muted-foreground">AI use</dt>
-					<dd>Claude models label the data. The pipeline and this site were built with help from Claude Code, disclosed per the course policy.</dd>
-				</div>
-			</dl>
-		</div>
+	</section>
+
+	<section class="flex flex-col gap-4">
+		<h2 class="text-xl font-bold tracking-[-0.02em]">More detail</h2>
+		<ul class="flex flex-col divide-y rounded-2xl border bg-card">
+			{#each more as link (link.href)}
+				<li>
+					<a class="flex items-center justify-between gap-3 px-5 py-3.5 text-sm text-foreground hover:bg-accent/60" href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noreferrer' : undefined}>
+						<span class="min-w-0">{link.label}</span>
+						{#if link.external}<ExternalLink class="size-3.5 shrink-0 text-muted-foreground" />{:else}<ArrowRight class="size-3.5 shrink-0 text-muted-foreground" />{/if}
+					</a>
+				</li>
+			{/each}
+		</ul>
+		<p class="max-w-3xl text-xs leading-relaxed [overflow-wrap:anywhere] text-muted-foreground">
+			Dataset: GitSkills, Destefanis et al., MSR 2027 (arXiv 2608.10906){dataset?.revision ? `, revision ${dataset.revision}` : ''}. Claude models label the data, and the pipeline and this site were built with help from Claude Code, disclosed per the course policy.
+		</p>
 	</section>
 </div>

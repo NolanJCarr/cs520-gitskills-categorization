@@ -16,11 +16,15 @@
 
 	const links = [
 		{ href: '/', label: 'Overview' },
-		{ href: '/analysis', label: 'Analysis' },
+		{ href: '/process', label: 'How it works' },
+		{ href: '/checks', label: 'Checks' },
 		{ href: '/results', label: 'Results' },
-		{ href: '/runs', label: 'Runs' },
-		{ href: '/taxonomy', label: 'Taxonomy' },
-		{ href: '/process', label: 'Process' }
+		{ href: '/taxonomy', label: 'Taxonomy' }
+	];
+	// Detail pages, linked from the footer and from the pages that need them.
+	const moreLinks = [
+		{ href: '/explore', label: 'Explore the labels' },
+		{ href: '/runs', label: 'All runs' }
 	];
 	const localLinks = [
 		{ href: '/control', label: 'Control' },
@@ -83,6 +87,8 @@
 						</Sheet.Header>
 						<nav class="flex flex-col gap-0.5 p-3" aria-label="Main">
 							{#each links as link (link.href)}{@render navLink(link, true)}{/each}
+							<p class="mt-4 mb-1 px-3 text-xs font-medium tracking-[0.02em] text-muted-foreground uppercase">More</p>
+							{#each moreLinks as link (link.href)}{@render navLink(link, true)}{/each}
 							{#if dev}
 								<p class="mt-4 mb-1 px-3 text-xs font-medium tracking-[0.02em] text-muted-foreground uppercase">Local tools</p>
 								{#each localLinks as link (link.href)}{@render navLink(link, true)}{/each}
@@ -99,9 +105,14 @@
 	</main>
 
 	<footer class="border-t">
-		<div class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
-			<span>{project.course} · {project.track}</span>
-			<span>{project.team.join(' · ')}</span>
+		<div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
+			<div class="flex flex-col gap-1">
+				<span>{project.course} · {project.track}</span>
+				<span>{project.team.join(' · ')}</span>
+			</div>
+			<nav class="flex gap-4" aria-label="More">
+				{#each moreLinks as link (link.href)}<a class="hover:text-foreground-emphasis hover:underline" href={link.href}>{link.label}</a>{/each}
+			</nav>
 		</div>
 	</footer>
 </div>

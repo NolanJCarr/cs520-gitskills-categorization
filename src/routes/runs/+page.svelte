@@ -25,7 +25,7 @@
 {#snippet runName(run: (typeof runs)[number])}
 	<div class="flex min-w-0 flex-col gap-0.5">
 		{#if withResults.has(run.id)}
-			<a class="truncate font-medium text-foreground-emphasis hover:underline" href="/results?run={run.id}">{runKind(run)}</a>
+			<a class="truncate font-medium text-foreground-emphasis hover:underline" href="/explore?run={run.id}">{runKind(run)}</a>
 		{:else}
 			<span class="truncate font-medium text-foreground-emphasis">{runKind(run)}</span>
 		{/if}
