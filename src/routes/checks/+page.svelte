@@ -3,7 +3,7 @@
 	import DotGrid, { type Verdict } from '#lib/components/DotGrid.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import ScaleChart, { type ScaleRow } from '#lib/components/ScaleChart.svelte';
-	import { contextReview, headlinePurpose, loadResults, mainReview, reviewedTaxonomy, reviews, runs, shareRightOrClose, weightedReview, wilsonInterval, type Count, type ReviewSummary } from '#lib/data/index.ts';
+	import { contextReview, headlinePurpose, loadResults, mainReview, reviewedTaxonomy, runs, shareRightOrClose, weightedReview, wilsonInterval, type Count, type ReviewSummary } from '#lib/data/index.ts';
 	import { codeName } from '#lib/labels.ts';
 	import { docUrl, limits } from '#lib/project.ts';
 
@@ -21,9 +21,6 @@
 		const total = counts.correct + counts.partial + counts.wrong;
 		return { counts, total, ok: counts.correct + counts.partial, range: wilsonInterval(counts.correct + counts.partial, total) };
 	};
-
-	// The other purpose review checked skills the second labeling pass (purpose-v4) moved, which the main review never saw.
-	const fixReview = reviews.find((review) => review.task === 'purpose' && review !== mainReview);
 
 	// The file-weighted review only checked two labels, so its result also reads per label.
 	const byLabel = (() => {
@@ -44,13 +41,7 @@
 		{
 			title: 'Skill purposes',
 			samples: judged([
-				mainReview && { title: 'Random skills', what: `${mainReview.reviewed} skills picked at random.`, why: 'Shows how often a typical purpose label is right.', review: mainReview },
-				fixReview && {
-					title: 'Skills moved out of writing code',
-					what: `${fixReview.reviewed} of the skills a second labeling pass moved out of writing code, picked at random.`,
-					why: 'The random review found the model filed too much under writing code, such as a slide deck built with JSX, so a second pass relabeled the unsure ones. This checks those moves. The skills were unsure to begin with, so expect a lower score.',
-					review: fixReview
-				}
+				mainReview && { title: 'Random skills', what: `${mainReview.reviewed} skills picked at random.`, why: 'Shows how often a typical purpose label is right.', review: mainReview }
 			])
 		},
 		{
@@ -75,8 +66,7 @@
 					...review.agreement.map((a) => ({ label: `${a.reviewers[0]} and ${a.reviewers[1]}`, value: a.kappa, low: a.low, high: a.high }))
 				]
 			: [];
-	const fixRows = (fixReview?.modelAgreement ?? []).map((a) => ({ label: `${a.reviewers[0]} and the model, skills moved out of writing code`, value: a.kappa, low: a.low, high: a.high }));
-	const purposeRows = [...rows(mainReview), ...fixRows, ...(repeat ? [{ label: 'The model run twice (exact code)', value: repeat.kappaCode }] : [])];
+	const purposeRows = [...rows(mainReview), ...(repeat ? [{ label: 'The model run twice (exact code)', value: repeat.kappaCode }] : [])];
 	const contextRows = rows(contextReview);
 	// The repository card leads with the file-weighted review, so the random sample's range is named next to it.
 	const contextVerdictRange = (() => {
@@ -132,13 +122,14 @@
 					<!-- Subgrid rows keep both samples' dots level however long their text runs. -->
 					<div class="grid gap-x-10 gap-y-10 sm:grid-cols-2 sm:gap-y-3 lg:gap-x-16">
 						{#each group.samples as sample (sample.title)}
-							<div class="flex min-w-0 flex-col gap-3 sm:row-span-3 sm:grid sm:grid-rows-subgrid">
+							<div class={['flex min-w-0 flex-col gap-3 sm:row-span-3 sm:grid sm:grid-rows-subgrid', group.samples.length === 1 && 'sm:col-span-2']}>
 								<div class="flex flex-col gap-0.5">
 									<h4 class="text-sm font-semibold text-foreground-emphasis">{sample.title}</h4>
 									<p class="text-sm text-foreground">{sample.what}</p>
 								</div>
 								<p class="text-sm leading-relaxed text-muted-foreground">{sample.why}</p>
-								<div class="flex flex-col gap-5 pt-1">
+								<!-- A lone sample lays its reviewers side by side instead of leaving the second column empty. -->
+								<div class={['flex flex-col gap-5 pt-1', group.samples.length === 1 && 'sm:grid sm:grid-cols-2 sm:gap-x-10 lg:gap-x-16']}>
 									{#each sample.judges as judge (judge.name)}
 										<div class="flex flex-col gap-3">
 											<DotGrid counts={judge.counts} />
@@ -177,7 +168,7 @@
 						<h3 class="text-base font-semibold tracking-[-0.01em]">Skill purposes, top-level group</h3>
 						<ScaleChart rows={purposeRows} {bands} />
 						<p class="text-sm leading-relaxed text-foreground">
-							On random skills, the model agrees with each person about as well as the two people agree with each other. The skills moved out of writing code were harder: their first label was unsure, which is why they were relabeled, and only {fixReview?.reviewed ?? 15} were checked, so their range is wide.
+							On random skills, the model agrees with each person about as well as the two people agree with each other.
 						</p>
 					</div>
 				{/if}
