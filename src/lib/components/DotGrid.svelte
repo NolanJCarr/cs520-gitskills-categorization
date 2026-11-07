@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	/** One dot per reviewed label: filled for right, half-filled for partly right, an empty ring for wrong. */
+	/** One dot per reviewed label: filled for right, half-filled for close (it fits, but another code fits better), an empty ring for wrong. */
 	export type Verdict = 'correct' | 'partial' | 'wrong';
 </script>
 
@@ -8,7 +8,7 @@
 
 	const kinds: { key: Verdict; label: string }[] = [
 		{ key: 'correct', label: 'Right' },
-		{ key: 'partial', label: 'Partly right' },
+		{ key: 'partial', label: 'Close' },
 		{ key: 'wrong', label: 'Wrong' }
 	];
 	const dots = $derived(kinds.flatMap((kind) => Array.from({ length: counts[kind.key] }, () => kind.key)));

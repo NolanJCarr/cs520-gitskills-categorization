@@ -2,11 +2,23 @@
 	import type { Snippet } from 'svelte';
 	import { accuracySummary, type ReviewSummary } from '#lib/data/index.ts';
 
-	// One review at a glance: how often the label was right, then blind agreement with the model next to
-	// agreement between people, so "is the model as good as a person?" reads off two bars.
-	let { review, title, takeaway, children }: { review: ReviewSummary; title: string; takeaway: string; children?: Snippet } = $props();
+	// One label type at a glance: how often the label was right or close, then blind agreement with the model next
+	// to agreement between people, so "is the model as good as a person?" reads off two bars. The big number can come
+	// from a different review than the bars (`headline`), such as the one sampled by skill files.
+	let {
+		review,
+		headline = review,
+		title,
+		takeaway,
+		children
+	}: { review: ReviewSummary; headline?: ReviewSummary; title: string; takeaway: string; children?: Snippet } = $props();
 
 	const summary = $derived(accuracySummary(review));
+	const right = $derived(accuracySummary(headline).right);
+	const unit = $derived(review.task === 'context' ? 'repositories' : 'skills');
+	const rightNote = $derived(
+		headline.sampling === 'file-weighted' ? `with ${unit} picked by how many skill files they hold` : right.low !== right.high ? 'depending on who judges' : ''
+	);
 	const range = (r: { low: number; high: number }, format: (v: number) => string) => (format(r.low) === format(r.high) ? format(r.low) : `${format(r.low)}–${format(r.high)}`);
 	const percent = (v: number) => `${Math.round(v * 100)}`;
 	const kappa = (v: number) => v.toFixed(2);
@@ -21,12 +33,12 @@
 <div class="flex min-w-0 flex-col gap-5">
 	<h3 class="text-base font-semibold tracking-[-0.01em]">{title}</h3>
 	<div class="flex flex-col gap-1">
-		<p class="font-heading text-4xl leading-none font-bold tracking-[-0.03em] text-foreground-emphasis tabular-nums">{range(summary.right, percent)}%</p>
-		<p class="text-sm text-muted-foreground">of labels exactly right{summary.right.low !== summary.right.high ? ', depending on who judges' : ''}</p>
+		<p class="font-heading text-4xl leading-none font-bold tracking-[-0.03em] text-foreground-emphasis tabular-nums">{range(right, percent)}%</p>
+		<p class="text-sm text-muted-foreground">of labels right or close{rightNote ? `, ${rightNote}` : ''}</p>
 	</div>
 	{#if bars.length}
 		<div class="flex flex-col gap-3">
-			<p class="text-xs text-muted-foreground">Agreement when guessing blind (κ, {level})</p>
+			<p class="text-xs text-muted-foreground">Agreement when guessing blind on {review.reviewed} random {unit} (κ, {level})</p>
 			{#each bars as bar (bar.label)}
 				<div class="flex flex-col gap-1.5" role="img" aria-label="{bar.label}: κ {range(bar, kappa)}">
 					<div class="flex items-baseline justify-between gap-3 text-sm">

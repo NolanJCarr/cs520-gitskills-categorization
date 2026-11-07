@@ -3,7 +3,7 @@
 	import DotGrid, { type Verdict } from '#lib/components/DotGrid.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import ScaleChart, { type ScaleRow } from '#lib/components/ScaleChart.svelte';
-	import { contextReview, headlinePurpose, loadResults, mainReview, reviewedTaxonomy, reviews, runs, weightedReview, wilsonInterval, type Count, type ReviewSummary } from '#lib/data/index.ts';
+	import { contextReview, headlinePurpose, loadResults, mainReview, reviewedTaxonomy, reviews, runs, shareRightOrClose, weightedReview, wilsonInterval, type Count, type ReviewSummary } from '#lib/data/index.ts';
 	import { codeName } from '#lib/labels.ts';
 	import { docUrl, limits } from '#lib/project.ts';
 
@@ -19,7 +19,7 @@
 		const n = (key: Verdict) => verdicts.find((v) => v.key === key)?.n ?? 0;
 		const counts = { correct: n('correct'), partial: n('partial'), wrong: n('wrong') };
 		const total = counts.correct + counts.partial + counts.wrong;
-		return { counts, total, range: wilsonInterval(counts.correct, total) };
+		return { counts, total, ok: counts.correct + counts.partial, range: wilsonInterval(counts.correct + counts.partial, total) };
 	};
 
 	// The other purpose review checked skills the purpose-v4 fix moved, the part of the final labels the main review never saw.
@@ -42,7 +42,7 @@
 		const taxonomy = reviewedTaxonomy(weightedReview);
 		return [...new Set(verdictsByCode.map((v) => v.code))].map((code) => {
 			const cells = verdictsByCode.filter((v) => v.code === code);
-			return { name: codeName(taxonomy, code), right: cells.find((v) => v.verdict === 'correct')?.n ?? 0, n: cells.reduce((sum, v) => sum + v.n, 0) };
+			return { name: codeName(taxonomy, code), right: cells.filter((v) => v.verdict !== 'wrong').reduce((sum, v) => sum + v.n, 0), n: cells.reduce((sum, v) => sum + v.n, 0) };
 		});
 	})();
 
@@ -57,6 +57,14 @@
 	const fixRows = (fixReview?.modelAgreement ?? []).map((a) => ({ label: `${a.reviewers[0]} and the model, skills the fix moved`, value: a.kappa, low: a.low, high: a.high }));
 	const purposeRows = [...rows(mainReview), ...fixRows, ...(repeat ? [{ label: 'The model run twice (exact code)', value: repeat.kappaCode }] : [])];
 	const contextRows = rows(contextReview);
+	// The repository card leads with the file-weighted review, so the random sample's range is named next to it.
+	const contextVerdictRange = (() => {
+		const shares = contextReview ? shareRightOrClose(contextReview).map((v) => Math.round(v * 100)) : [];
+		if (!shares.length) return null;
+		const [low, high] = [Math.min(...shares), Math.max(...shares)];
+		return low === high ? `${low}%` : `${low}–${high}%`;
+	})();
+
 	const bands = [
 		{ to: 0.4, label: 'Weak' },
 		{ to: 0.6, label: 'Moderate' },
@@ -80,14 +88,12 @@
 			{/if}
 			{#if contextReview}
 				<div class="min-w-0 p-5 sm:p-6">
-					<AccuracyCard review={contextReview} title="Repository kinds" takeaway="Weaker than a person.">
-						<p class="-mt-3 text-sm leading-relaxed text-muted-foreground">The misses are small repositories, so the results, which count skill files, barely change.</p>
-					</AccuracyCard>
+					<AccuracyCard review={contextReview} headline={weightedReview} title="Repository kinds" takeaway="Misses are mostly small repositories with few skill files." />
 				</div>
 			{/if}
 		</section>
 		<p class="-mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:-mt-10">
-			κ (Cohen's kappa) is agreement with luck taken out. Within each card, people and the model are compared at the same level: the top-level group for skill purposes, the exact kind for repositories. The rest of the page shows every reviewer, sample and range behind these numbers.
+			Close means the label fits but the reviewer saw a code that fits better. κ (Cohen's kappa) is agreement with luck taken out. Within each card, people and the model are compared at the same level: the top-level group for skill purposes, the exact kind for repositories. {#if weightedReview && contextVerdictRange}The repository number comes from the sample picked by skill files, because the results count files; on random repositories it was {contextVerdictRange}.{/if} The rest of the page shows every reviewer, sample and range behind these numbers.
 		</p>
 	{/if}
 
@@ -95,7 +101,7 @@
 		<div class="flex max-w-3xl flex-col gap-1.5">
 			<h2 class="text-xl font-bold tracking-[-0.02em]">Were the labels right?</h2>
 			<p class="text-sm leading-relaxed text-muted-foreground">
-				A reviewer read each sampled skill or repository and judged the model's label: right, partly right (a close but different code) or wrong. Each dot is one label. Where two people judged the same sample, both are shown, because the share judged right depends on who judges.
+				A reviewer read each sampled skill or repository and judged the model's label: right, close (it fits, but another code fits better) or wrong. Each dot is one label, and the percentages count right and close together. Where two people judged the same sample, both are shown, because the result depends on who judges.
 			</p>
 		</div>
 		<div class="grid gap-x-10 gap-y-10 md:grid-cols-2 xl:grid-cols-4">
@@ -109,13 +115,13 @@
 						<div class="flex flex-col gap-3">
 							<DotGrid counts={judge.counts} />
 							<p class="text-sm leading-relaxed text-foreground">
-								<span class="font-semibold text-foreground-emphasis">{judge.name}: {percent(judge.counts.correct / judge.total)} right.</span>
+								<span class="font-semibold text-foreground-emphasis">{judge.name}: {percent(judge.ok / judge.total)} right or close.</span>
 								Likely between {percent(judge.range.low)} and {percent(judge.range.high)} for all labels.
 							</p>
 						</div>
 					{/each}
 					{#if sample.review === weightedReview && byLabel.length}
-						<p class="text-sm leading-relaxed text-muted-foreground">{byLabel.map((l) => `${l.name}: ${l.right} of ${l.n}`).join('. ')}.</p>
+						<p class="text-sm leading-relaxed text-muted-foreground">{byLabel.map((l) => `${l.name}: ${l.right} of ${l.n} right or close`).join('. ')}.</p>
 					{/if}
 				</div>
 			{/each}
