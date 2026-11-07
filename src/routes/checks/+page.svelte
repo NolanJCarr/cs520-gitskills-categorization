@@ -80,8 +80,8 @@
 			{/if}
 			{#if contextReview}
 				<div class="min-w-0 p-5 sm:p-6">
-					<AccuracyCard review={contextReview} title="Repository kinds" takeaway="Weaker than a person.">
-						<p class="-mt-3 text-sm leading-relaxed text-muted-foreground">The misses are small repositories, so the results, which count skill files, barely change.</p>
+					<AccuracyCard review={contextReview} title="Repository kinds" takeaway="Misses are mostly small repositories.">
+						<p class="-mt-3 text-sm leading-relaxed text-muted-foreground">They hold few skill files, so the results, which count files, barely change.</p>
 					</AccuracyCard>
 				</div>
 			{/if}

@@ -112,14 +112,14 @@
 				<li class="grid gap-5 py-7 md:grid-cols-2 md:gap-12">
 					<div class="flex max-w-xl flex-col gap-3">
 						{@render finding(
-							'The purpose labels are as good as a person. The repository labels are weaker.',
+							'Most labels are right or close.',
 							'People checked random labels and judged each one right, close (it fits, but another code fits better) or wrong. Before seeing the answer, each wrote down their own guess, and we measured how often that guess matched the model and how often two people matched each other. For skill purposes the two are about the same. For repositories the model misses some small ones, which hold few skill files, so the results barely change.'
 						)}
 						<a class="text-sm underline" href="/checks">How we checked it</a>
 					</div>
 					<div class="grid gap-8 sm:grid-cols-2 sm:gap-6">
 						<AccuracyCard review={mainReview} title="Skill purposes" takeaway="About as good as a person." />
-						<AccuracyCard review={contextReview} title="Repository kinds" takeaway="Weaker than a person." />
+						<AccuracyCard review={contextReview} title="Repository kinds" takeaway="Misses are mostly small repositories." />
 					</div>
 				</li>
 			{/if}
