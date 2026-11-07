@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { Button } from '#lib/components/ui/button/index.js';
 	import BarList from '#lib/components/BarList.svelte';
-	import DotGrid, { type Verdict } from '#lib/components/DotGrid.svelte';
+	import AccuracyCard from '#lib/components/AccuracyCard.svelte';
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
-	import { headlineContext, loadResults, mainReview, rq1, rq2 } from '#lib/data/index.ts';
+	import { contextReview, headlineContext, loadResults, mainReview, rq1, rq2 } from '#lib/data/index.ts';
 	import { groupName } from '#lib/labels.ts';
 	import { milestones, project, researchQuestions } from '#lib/project.ts';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
@@ -35,9 +35,6 @@
 	const copied = rq2 ? rq2.overall.copied / rq2.overall.unique : null;
 	const copiedFiles = rq2 ? rq2.groups.reduce((sum, g) => sum + g.copiedFiles, 0) / rq2.groups.reduce((sum, g) => sum + g.files, 0) : null;
 
-	const verdicts = mainReview
-		? (Object.fromEntries((['correct', 'partial', 'wrong'] as Verdict[]).map((key) => [key, mainReview.verdicts.find((v) => v.key === key)?.n ?? 0])) as Record<Verdict, number>)
-		: null;
 
 	const timelineDot: Record<string, string> = {
 		done: 'bg-foreground-emphasis border-foreground-emphasis',
@@ -111,13 +108,19 @@
 					/>
 				</li>
 			{/if}
-			{#if verdicts && mainReview}
+			{#if mainReview && contextReview}
 				<li class="grid gap-5 py-7 md:grid-cols-2 md:gap-12">
-					{@render finding(
-						'The labels are mostly right.',
-						`A person checked ${mainReview.reviewed} random labels: ${verdicts.correct} right, ${verdicts.partial} partly right and ${verdicts.wrong} wrong. Without seeing the answer first, they agreed with the model about as often as two people agree with each other.`
-					)}
-					<DotGrid counts={verdicts} />
+					<div class="flex max-w-xl flex-col gap-3">
+						{@render finding(
+							'The purpose labels are as good as a person. The repository labels are weaker.',
+							'People checked random labels. Before seeing the answer, each wrote down their own guess, and we measured how often that guess matched the model and how often two people matched each other. For skill purposes the two are about the same. For repositories the model misses some small ones, which hold few skill files, so the results barely change.'
+						)}
+						<a class="text-sm underline" href="/checks">How we checked it</a>
+					</div>
+					<div class="grid gap-8 sm:grid-cols-2 sm:gap-6">
+						<AccuracyCard review={mainReview} title="Skill purposes" takeaway="About as good as a person." />
+						<AccuracyCard review={contextReview} title="Repository kinds" takeaway="Weaker than a person." />
+					</div>
 				</li>
 			{/if}
 		</ul>
