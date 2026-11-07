@@ -45,7 +45,7 @@ export const researchQuestions: { id: string; title: string; question: string; a
 export const limits: { title: string; detail: string }[] = [
 	{ title: 'Small catalogs and demos the model missed', detail: 'Both repository reviewers called some small repositories catalogs, demos or templates that the model labeled operational projects. File counts barely move, but the share of repositories that are catalogs is probably too low.' },
 	{ title: 'Exact purpose codes', detail: 'The two reviewers were compared on top-level groups only, not on the exact codes.' },
-	{ title: 'The final fix was only spot-checked', detail: 'The main reviews checked the purpose-v3 labels. A later fix (purpose-v4) changed the code of 4.3% of skills, and only 15 of those were reviewed.' },
+	{ title: 'The second labeling pass was only spot-checked', detail: 'The random purpose review checked the labels before a second pass (purpose-v4) changed the code of 4.3% of skills. Only 15 of the skills it moved out of writing code were reviewed.' },
 	{ title: 'Edited copies', detail: 'RQ2 counts identical files only. Edited copies and most forks are missing, so its shares are a lower bound on copying.' },
 	{ title: 'No ranges on the RQ2 shares', detail: "A skill's copies do not split cleanly by owner, so the copied shares have no intervals." },
 	{ title: 'Facets', detail: 'Form, specificity, target agent and the other extra fields on the Explore page have no human check.' }
