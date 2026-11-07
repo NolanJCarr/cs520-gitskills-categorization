@@ -3,7 +3,7 @@
 	import DotGrid, { type Verdict } from '#lib/components/DotGrid.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import ScaleChart, { type ScaleRow } from '#lib/components/ScaleChart.svelte';
-	import { contextReview, headlinePurpose, loadResults, mainReview, repositoryTakeaway, reviewedTaxonomy, reviews, runs, weightedReview, wilsonInterval, type Count, type ReviewSummary } from '#lib/data/index.ts';
+	import { contextReview, headlinePurpose, loadResults, mainReview, reviewedTaxonomy, reviews, runs, shareRightOrClose, weightedReview, wilsonInterval, type Count, type ReviewSummary } from '#lib/data/index.ts';
 	import { codeName } from '#lib/labels.ts';
 	import { docUrl, limits } from '#lib/project.ts';
 
@@ -57,6 +57,14 @@
 	const fixRows = (fixReview?.modelAgreement ?? []).map((a) => ({ label: `${a.reviewers[0]} and the model, skills the fix moved`, value: a.kappa, low: a.low, high: a.high }));
 	const purposeRows = [...rows(mainReview), ...fixRows, ...(repeat ? [{ label: 'The model run twice (exact code)', value: repeat.kappaCode }] : [])];
 	const contextRows = rows(contextReview);
+	// The repository card leads with the file-weighted review, so the random sample's range is named next to it.
+	const contextVerdictRange = (() => {
+		const shares = contextReview ? shareRightOrClose(contextReview).map((v) => Math.round(v * 100)) : [];
+		if (!shares.length) return null;
+		const [low, high] = [Math.min(...shares), Math.max(...shares)];
+		return low === high ? `${low}%` : `${low}–${high}%`;
+	})();
+
 	const bands = [
 		{ to: 0.4, label: 'Weak' },
 		{ to: 0.6, label: 'Moderate' },
@@ -80,14 +88,12 @@
 			{/if}
 			{#if contextReview}
 				<div class="min-w-0 p-5 sm:p-6">
-					<AccuracyCard review={contextReview} title="Repository kinds" takeaway={repositoryTakeaway}>
-						<p class="-mt-3 text-sm leading-relaxed text-muted-foreground">In the random sample, the misses are mostly small repositories with few skill files.</p>
-					</AccuracyCard>
+					<AccuracyCard review={contextReview} headline={weightedReview} title="Repository kinds" takeaway="Misses are mostly small repositories with few skill files." />
 				</div>
 			{/if}
 		</section>
 		<p class="-mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:-mt-10">
-			Close means the label fits but the reviewer saw a code that fits better. κ (Cohen's kappa) is agreement with luck taken out. Within each card, people and the model are compared at the same level: the top-level group for skill purposes, the exact kind for repositories. The rest of the page shows every reviewer, sample and range behind these numbers.
+			Close means the label fits but the reviewer saw a code that fits better. κ (Cohen's kappa) is agreement with luck taken out. Within each card, people and the model are compared at the same level: the top-level group for skill purposes, the exact kind for repositories. {#if weightedReview && contextVerdictRange}The repository number comes from the sample picked by skill files, because the results count files; on random repositories it was {contextVerdictRange}.{/if} The rest of the page shows every reviewer, sample and range behind these numbers.
 		</p>
 	{/if}
 
