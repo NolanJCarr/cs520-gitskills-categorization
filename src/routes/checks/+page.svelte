@@ -1,4 +1,5 @@
 <script lang="ts">
+	import AccuracyCard from '#lib/components/AccuracyCard.svelte';
 	import DotGrid, { type Verdict } from '#lib/components/DotGrid.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import ScaleChart, { type ScaleRow } from '#lib/components/ScaleChart.svelte';
@@ -56,24 +57,6 @@
 	const fixRows = (fixReview?.modelAgreement ?? []).map((a) => ({ label: `${a.reviewers[0]} and the model, skills the fix moved`, value: a.kappa, low: a.low, high: a.high }));
 	const purposeRows = [...rows(mainReview), ...fixRows, ...(repeat ? [{ label: 'The model run twice (exact code)', value: repeat.kappaCode }] : [])];
 	const contextRows = rows(contextReview);
-	// The one-glance verdict at the top: the spread of "right" across judges, and blind agreement with the model against agreement between people.
-	const spread = (values: number[]) => {
-		const low = Math.min(...values);
-		const high = Math.max(...values);
-		return low === high ? low.toFixed(2) : `${low.toFixed(2)}–${high.toFixed(2)}`;
-	};
-	const verdict = (review: ReviewSummary | undefined) => {
-		if (!review) return null;
-		const right = review.verdictsByReviewer.map((r) => tally(r.verdicts)).map((t) => Math.round((t.counts.correct / t.total) * 100));
-		return {
-			right: Math.min(...right) === Math.max(...right) ? `${right[0]}%` : `${Math.min(...right)}–${Math.max(...right)}%`,
-			model: review.modelAgreement.length ? spread(review.modelAgreement.map((a) => a.kappa)) : null,
-			people: review.agreement[0]?.kappa.toFixed(2) ?? null
-		};
-	};
-	const purposeVerdict = verdict(mainReview);
-	const contextVerdict = verdict(contextReview);
-
 	const bands = [
 		{ to: 0.4, label: 'Weak' },
 		{ to: 0.6, label: 'Moderate' },
@@ -88,28 +71,24 @@
 		description="A model (Claude Haiku 5.5) wrote every label, so people checked random samples of them. This page shows what they found, and what nobody has checked yet."
 	/>
 
-	{#if purposeVerdict || contextVerdict}
+	{#if mainReview || contextReview}
 		<section aria-label="In short" class="-mt-4 grid divide-y rounded-2xl border bg-card md:grid-cols-2 md:divide-x md:divide-y-0 sm:-mt-8">
-			{#if purposeVerdict}
-				<div class="flex min-w-0 flex-col gap-1.5 p-5">
-					<h2 class="text-base font-semibold tracking-[-0.01em]">Skill purposes: about as good as a person</h2>
-					<p class="text-sm leading-relaxed text-muted-foreground">
-						{purposeVerdict.right} of labels exactly right, depending on who judges.
-						{#if purposeVerdict.model && purposeVerdict.people}Guessing blind, each person agrees with the model (κ {purposeVerdict.model}) about as well as the two people agree with each other (κ {purposeVerdict.people}).{/if}
-					</p>
+			{#if mainReview}
+				<div class="min-w-0 p-5 sm:p-6">
+					<AccuracyCard review={mainReview} title="Skill purposes" takeaway="The model is about as good as a person." />
 				</div>
 			{/if}
-			{#if contextVerdict}
-				<div class="flex min-w-0 flex-col gap-1.5 p-5">
-					<h2 class="text-base font-semibold tracking-[-0.01em]">Repository kinds: weaker than a person</h2>
-					<p class="text-sm leading-relaxed text-muted-foreground">
-						{contextVerdict.right} of labels exactly right, depending on who judges.
-						{#if contextVerdict.model && contextVerdict.people}Guessing blind, the two people agree with each other (κ {contextVerdict.people}) more than with the model (κ {contextVerdict.model}).{/if}
-						The misses are small repositories, so the results, which count skill files, barely change.
-					</p>
+			{#if contextReview}
+				<div class="min-w-0 p-5 sm:p-6">
+					<AccuracyCard review={contextReview} title="Repository kinds" takeaway="Weaker than a person.">
+						<p class="-mt-3 text-sm leading-relaxed text-muted-foreground">The misses are small repositories, so the results, which count skill files, barely change.</p>
+					</AccuracyCard>
 				</div>
 			{/if}
 		</section>
+		<p class="-mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:-mt-10">
+			κ (Cohen's kappa) is agreement with luck taken out. Within each card, people and the model are compared at the same level: the top-level group for skill purposes, the exact kind for repositories. The rest of the page shows every reviewer, sample and range behind these numbers.
+		</p>
 	{/if}
 
 	<section class="flex flex-col gap-6">
