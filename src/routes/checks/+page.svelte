@@ -19,7 +19,7 @@
 		const n = (key: Verdict) => verdicts.find((v) => v.key === key)?.n ?? 0;
 		const counts = { correct: n('correct'), partial: n('partial'), wrong: n('wrong') };
 		const total = counts.correct + counts.partial + counts.wrong;
-		return { counts, total, range: wilsonInterval(counts.correct, total) };
+		return { counts, total, ok: counts.correct + counts.partial, range: wilsonInterval(counts.correct + counts.partial, total) };
 	};
 
 	// The other purpose review checked skills the purpose-v4 fix moved, the part of the final labels the main review never saw.
@@ -42,7 +42,7 @@
 		const taxonomy = reviewedTaxonomy(weightedReview);
 		return [...new Set(verdictsByCode.map((v) => v.code))].map((code) => {
 			const cells = verdictsByCode.filter((v) => v.code === code);
-			return { name: codeName(taxonomy, code), right: cells.find((v) => v.verdict === 'correct')?.n ?? 0, n: cells.reduce((sum, v) => sum + v.n, 0) };
+			return { name: codeName(taxonomy, code), right: cells.filter((v) => v.verdict !== 'wrong').reduce((sum, v) => sum + v.n, 0), n: cells.reduce((sum, v) => sum + v.n, 0) };
 		});
 	})();
 
@@ -87,7 +87,7 @@
 			{/if}
 		</section>
 		<p class="-mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:-mt-10">
-			κ (Cohen's kappa) is agreement with luck taken out. Within each card, people and the model are compared at the same level: the top-level group for skill purposes, the exact kind for repositories. The rest of the page shows every reviewer, sample and range behind these numbers.
+			Partly right means a close but different code. κ (Cohen's kappa) is agreement with luck taken out. Within each card, people and the model are compared at the same level: the top-level group for skill purposes, the exact kind for repositories. The rest of the page shows every reviewer, sample and range behind these numbers.
 		</p>
 	{/if}
 
@@ -95,7 +95,7 @@
 		<div class="flex max-w-3xl flex-col gap-1.5">
 			<h2 class="text-xl font-bold tracking-[-0.02em]">Were the labels right?</h2>
 			<p class="text-sm leading-relaxed text-muted-foreground">
-				A reviewer read each sampled skill or repository and judged the model's label: right, partly right (a close but different code) or wrong. Each dot is one label. Where two people judged the same sample, both are shown, because the share judged right depends on who judges.
+				A reviewer read each sampled skill or repository and judged the model's label: right, partly right (a close but different code) or wrong. Each dot is one label, and the percentages count right and partly right together. Where two people judged the same sample, both are shown, because the result depends on who judges.
 			</p>
 		</div>
 		<div class="grid gap-x-10 gap-y-10 md:grid-cols-2 xl:grid-cols-4">
@@ -109,13 +109,13 @@
 						<div class="flex flex-col gap-3">
 							<DotGrid counts={judge.counts} />
 							<p class="text-sm leading-relaxed text-foreground">
-								<span class="font-semibold text-foreground-emphasis">{judge.name}: {percent(judge.counts.correct / judge.total)} right.</span>
+								<span class="font-semibold text-foreground-emphasis">{judge.name}: {percent(judge.ok / judge.total)} at least partly right.</span>
 								Likely between {percent(judge.range.low)} and {percent(judge.range.high)} for all labels.
 							</p>
 						</div>
 					{/each}
 					{#if sample.review === weightedReview && byLabel.length}
-						<p class="text-sm leading-relaxed text-muted-foreground">{byLabel.map((l) => `${l.name}: ${l.right} of ${l.n}`).join('. ')}.</p>
+						<p class="text-sm leading-relaxed text-muted-foreground">{byLabel.map((l) => `${l.name}: ${l.right} of ${l.n} at least partly right`).join('. ')}.</p>
 					{/if}
 				</div>
 			{/each}

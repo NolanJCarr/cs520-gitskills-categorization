@@ -22,7 +22,7 @@
 	<h3 class="text-base font-semibold tracking-[-0.01em]">{title}</h3>
 	<div class="flex flex-col gap-1">
 		<p class="font-heading text-4xl leading-none font-bold tracking-[-0.03em] text-foreground-emphasis tabular-nums">{range(summary.right, percent)}%</p>
-		<p class="text-sm text-muted-foreground">of labels exactly right{summary.right.low !== summary.right.high ? ', depending on who judges' : ''}</p>
+		<p class="text-sm text-muted-foreground">of labels at least partly right{summary.right.low !== summary.right.high ? ', depending on who judges' : ''}</p>
 	</div>
 	{#if bars.length}
 		<div class="flex flex-col gap-3">
