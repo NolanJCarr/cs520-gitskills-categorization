@@ -3,7 +3,7 @@
 	import DotGrid, { type Verdict } from '#lib/components/DotGrid.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import ScaleChart, { type ScaleRow } from '#lib/components/ScaleChart.svelte';
-	import { contextReview, headlinePurpose, loadResults, mainReview, reviewedTaxonomy, reviews, runs, weightedReview, wilsonInterval, type Count, type ReviewSummary } from '#lib/data/index.ts';
+	import { contextReview, headlinePurpose, loadResults, mainReview, repositoryTakeaway, reviewedTaxonomy, reviews, runs, weightedReview, wilsonInterval, type Count, type ReviewSummary } from '#lib/data/index.ts';
 	import { codeName } from '#lib/labels.ts';
 	import { docUrl, limits } from '#lib/project.ts';
 
@@ -80,8 +80,8 @@
 			{/if}
 			{#if contextReview}
 				<div class="min-w-0 p-5 sm:p-6">
-					<AccuracyCard review={contextReview} title="Repository kinds" takeaway="Misses are mostly small repositories.">
-						<p class="-mt-3 text-sm leading-relaxed text-muted-foreground">They hold few skill files, so the results, which count files, barely change.</p>
+					<AccuracyCard review={contextReview} title="Repository kinds" takeaway={repositoryTakeaway}>
+						<p class="-mt-3 text-sm leading-relaxed text-muted-foreground">In the random sample, the misses are mostly small repositories with few skill files.</p>
 					</AccuracyCard>
 				</div>
 			{/if}

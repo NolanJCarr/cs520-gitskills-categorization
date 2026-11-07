@@ -91,3 +91,14 @@ export function accuracySummary(review: ReviewSummary) {
 		level: review.guessLevel
 	};
 }
+
+/**
+ * The repository card's one-line verdict. Results count skill files, so it leads with the review sampled by
+ * file count, where the labels that carry the results were checked.
+ */
+export const repositoryTakeaway = (() => {
+	const share = weightedReview ? shareRightOrClose(weightedReview)[0] : undefined;
+	return share === undefined
+		? 'Misses are mostly small repositories.'
+		: `${Math.round(share * 100)}% right or close when picked by skill files, which is what the results count.`;
+})();

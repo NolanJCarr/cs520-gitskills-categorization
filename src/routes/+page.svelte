@@ -3,7 +3,7 @@
 	import BarList from '#lib/components/BarList.svelte';
 	import AccuracyCard from '#lib/components/AccuracyCard.svelte';
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
-	import { contextReview, headlineContext, loadResults, mainReview, rq1, rq2 } from '#lib/data/index.ts';
+	import { contextReview, headlineContext, loadResults, mainReview, repositoryTakeaway, rq1, rq2 } from '#lib/data/index.ts';
 	import { groupName } from '#lib/labels.ts';
 	import { milestones, project, researchQuestions } from '#lib/project.ts';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
@@ -119,7 +119,7 @@
 					</div>
 					<div class="grid gap-8 sm:grid-cols-2 sm:gap-6">
 						<AccuracyCard review={mainReview} title="Skill purposes" takeaway="About as good as a person." />
-						<AccuracyCard review={contextReview} title="Repository kinds" takeaway="Misses are mostly small repositories." />
+						<AccuracyCard review={contextReview} title="Repository kinds" takeaway={repositoryTakeaway} />
 					</div>
 				</li>
 			{/if}
