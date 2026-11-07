@@ -10,6 +10,7 @@
 	import { ModeWatcher } from 'mode-watcher';
 	import { project } from '#lib/project.ts';
 	import MenuIcon from '@lucide/svelte/icons/menu';
+	import PresentationIcon from '@lucide/svelte/icons/presentation';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -76,6 +77,11 @@
 			</nav>
 
 			<div class="ml-auto flex items-center gap-1">
+				<!-- A static file, so the browser opens it directly instead of the client router. -->
+				<a href="/slides.pdf" target="_blank" rel="noopener" data-sveltekit-reload class={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+					<PresentationIcon data-icon="inline-start" />
+					Slides
+				</a>
 				<ThemeToggle />
 				<Sheet.Root bind:open={menuOpen}>
 					<Sheet.Trigger class={[buttonVariants({ variant: 'ghost', size: 'icon' }), dev ? 'lg:hidden' : 'md:hidden']} aria-label="Open menu">
