@@ -125,7 +125,7 @@
 						</div>
 						<dl class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid-cols-4">
 							<div><dt class="text-xs text-muted-foreground">Exact code</dt><dd class="font-heading text-lg font-bold text-foreground-emphasis tabular-nums">{Math.round((verdict(review, 'correct') / review.reviewed) * 100)}%</dd></div>
-							<div><dt class="text-xs text-muted-foreground">Partly right</dt><dd class="font-heading text-lg font-bold text-foreground-emphasis tabular-nums">{Math.round((verdict(review, 'partial') / review.reviewed) * 100)}%</dd></div>
+							<div><dt class="text-xs text-muted-foreground">Close</dt><dd class="font-heading text-lg font-bold text-foreground-emphasis tabular-nums">{Math.round((verdict(review, 'partial') / review.reviewed) * 100)}%</dd></div>
 							<div><dt class="text-xs text-muted-foreground">Wrong</dt><dd class="font-heading text-lg font-bold text-foreground-emphasis tabular-nums">{Math.round((verdict(review, 'wrong') / review.reviewed) * 100)}%</dd></div>
 							<div><dt class="text-xs text-muted-foreground">Blind agreement</dt><dd class="font-heading text-lg font-bold text-foreground-emphasis tabular-nums">{Math.round(review.guessAgreement * 100)}%</dd></div>
 						</dl>

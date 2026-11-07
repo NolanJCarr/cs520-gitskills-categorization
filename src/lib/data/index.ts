@@ -69,8 +69,8 @@ export function wilsonInterval(successes: number, n: number) {
 	return { low: center - margin, high: center + margin };
 }
 
-/** Share of each reviewer's verdicts that were right or partly right, in reviewer order. */
-export const shareAtLeastPartly = (review: ReviewSummary) =>
+/** Share of each reviewer's verdicts that were right or close (the reviewer's "partial" verdict), in reviewer order. */
+export const shareRightOrClose = (review: ReviewSummary) =>
 	review.verdictsByReviewer.map(({ verdicts }) => {
 		const n = (key: string) => verdicts.find((v) => v.key === key)?.n ?? 0;
 		const total = n('correct') + n('partial') + n('wrong');
@@ -78,11 +78,11 @@ export const shareAtLeastPartly = (review: ReviewSummary) =>
 	});
 
 /**
- * The one-glance accuracy of a review: the spread of "at least partly right" across reviewers, the spread of each
+ * The one-glance accuracy of a review: the spread of "right or close" across reviewers, the spread of each
  * reviewer's blind agreement with the model, and the agreement between the reviewers themselves.
  */
 export function accuracySummary(review: ReviewSummary) {
-	const right = shareAtLeastPartly(review);
+	const right = shareRightOrClose(review);
 	const model = review.modelAgreement.map((a) => a.kappa);
 	return {
 		right: { low: Math.min(...right), high: Math.max(...right) },

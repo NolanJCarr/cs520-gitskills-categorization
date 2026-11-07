@@ -87,7 +87,7 @@
 			{/if}
 		</section>
 		<p class="-mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:-mt-10">
-			Partly right means a close but different code. κ (Cohen's kappa) is agreement with luck taken out. Within each card, people and the model are compared at the same level: the top-level group for skill purposes, the exact kind for repositories. The rest of the page shows every reviewer, sample and range behind these numbers.
+			Close means the label fits but the reviewer saw a code that fits better. κ (Cohen's kappa) is agreement with luck taken out. Within each card, people and the model are compared at the same level: the top-level group for skill purposes, the exact kind for repositories. The rest of the page shows every reviewer, sample and range behind these numbers.
 		</p>
 	{/if}
 
@@ -95,7 +95,7 @@
 		<div class="flex max-w-3xl flex-col gap-1.5">
 			<h2 class="text-xl font-bold tracking-[-0.02em]">Were the labels right?</h2>
 			<p class="text-sm leading-relaxed text-muted-foreground">
-				A reviewer read each sampled skill or repository and judged the model's label: right, partly right (a close but different code) or wrong. Each dot is one label, and the percentages count right and partly right together. Where two people judged the same sample, both are shown, because the result depends on who judges.
+				A reviewer read each sampled skill or repository and judged the model's label: right, close (it fits, but another code fits better) or wrong. Each dot is one label, and the percentages count right and close together. Where two people judged the same sample, both are shown, because the result depends on who judges.
 			</p>
 		</div>
 		<div class="grid gap-x-10 gap-y-10 md:grid-cols-2 xl:grid-cols-4">
@@ -109,13 +109,13 @@
 						<div class="flex flex-col gap-3">
 							<DotGrid counts={judge.counts} />
 							<p class="text-sm leading-relaxed text-foreground">
-								<span class="font-semibold text-foreground-emphasis">{judge.name}: {percent(judge.ok / judge.total)} at least partly right.</span>
+								<span class="font-semibold text-foreground-emphasis">{judge.name}: {percent(judge.ok / judge.total)} right or close.</span>
 								Likely between {percent(judge.range.low)} and {percent(judge.range.high)} for all labels.
 							</p>
 						</div>
 					{/each}
 					{#if sample.review === weightedReview && byLabel.length}
-						<p class="text-sm leading-relaxed text-muted-foreground">{byLabel.map((l) => `${l.name}: ${l.right} of ${l.n} at least partly right`).join('. ')}.</p>
+						<p class="text-sm leading-relaxed text-muted-foreground">{byLabel.map((l) => `${l.name}: ${l.right} of ${l.n} right or close`).join('. ')}.</p>
 					{/if}
 				</div>
 			{/each}
