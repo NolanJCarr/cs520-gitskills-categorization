@@ -10,7 +10,7 @@ export const project = {
 	team: ['Nolan Carreiro', 'Walter Lloyd', 'Oleg Polin', 'Grigory Shvechkov'],
 	repository: 'https://github.com/NolanJCarr/cs520-gitskills-categorization',
 	summary:
-		'Agent skills are instruction files (SKILL.md) that coding agents load when a task needs them. Developers share them by copying files between repositories, since there is no package manager. We labeled every unique skill on GitHub to find out what skills are for, where they live and how often they are copied.'
+		'Agent skills are instruction files (SKILL.md) that coding agents load when a task needs them. Developers share them by copying files between repositories, since there is no package manager. We labeled every unique skill on GitHub to find out what skills are for, where they live and how often they are copied, and read versions of three common tasks to see whether one general skill could replace them.'
 };
 
 /** A link to one of the markdown files in docs/. */
@@ -36,7 +36,7 @@ export const researchQuestions: { id: string; title: string; question: string; a
 		id: 'RQ3',
 		title: 'Can it be generalized?',
 		question: 'For a few common tasks, could the different versions be one general skill?',
-		answer: 'Mostly yes. Of 30 versions from different owners, 23 could be one general skill for their task, usually with a few settings such as the commit types or the test framework. Unit tests generalized about as well as commit messages, which we did not expect. Two readers agreed on 24 of 30 verdicts.',
+		answer: 'Mostly, but how much depends on the task. Across 600 versions coded by Claude after it matched our own reading of 30, about 89% of commit-message skills could be one general skill, against 73% for code review and 71% for unit tests. Most need a few settings, such as the commit types or the test framework.',
 		status: 'done'
 	}
 ];
@@ -48,7 +48,7 @@ export const limits: { title: string; detail: string }[] = [
 	{ title: 'Labels changed after the review', detail: 'A second labeling pass changed 4.3% of skills after the random review; only 15 of them were spot-checked.' },
 	{ title: 'Edited copies', detail: 'RQ2 counts identical files only. Edited copies and most forks are missing, so its shares are a lower bound on copying.' },
 	{ title: 'No ranges on the RQ2 shares', detail: "A skill's copies do not split cleanly by owner, so the copied shares have no intervals." },
-	{ title: 'RQ3 covers three tasks', detail: 'Ten versions per task from working repositories describe these three tasks, not every skill. The verdicts are judgments, so we report how often the two readers agreed.' },
+	{ title: 'RQ3 covers three tasks', detail: 'The shares describe versions of these three tasks in working repositories, not every task. 600 of the 630 versions were coded by Claude, which matched our reading on 27 of 30 but leaned slightly toward calling versions general.' },
 	{ title: 'Facets', detail: 'Form, specificity, target agent and the other extra fields on the Explore page have no human check.' }
 ];
 

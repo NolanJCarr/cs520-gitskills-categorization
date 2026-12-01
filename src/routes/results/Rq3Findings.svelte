@@ -2,8 +2,8 @@
 	import * as Collapsible from '#lib/components/ui/collapsible/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import BarList from '#lib/components/BarList.svelte';
-	import VerdictBars from '#lib/components/VerdictBars.svelte';
-	import type { Rq3Agreement, Rq3Results } from '#lib/data/index.ts';
+	import VerdictBars, { type VerdictTask } from '#lib/components/VerdictBars.svelte';
+	import { wilsonInterval, type Rq3Agreement, type Rq3Results } from '#lib/data/index.ts';
 	import { docUrl, researchQuestions } from '#lib/project.ts';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 
@@ -13,8 +13,19 @@
 	const percent = (share: number) => `${Math.round(share * 100)}%`;
 	const kappa = (a: Rq3Agreement) => `κ ${a.kappa.toFixed(2)}`;
 	const range = (a: Rq3Agreement) => `${a.low.toFixed(2)}–${a.high.toFixed(2)}`;
+
+	const model = $derived(rq3.model);
+	const scale = $derived(model?.validation.passed ? model.scale : null);
+	const scaleTasks = $derived<VerdictTask[]>(
+		(scale?.tasks ?? []).map((t) => ({ key: t.key, name: t.name, expected: t.expected, versions: t.general.of, verdicts: t.verdicts, range: { low: t.general.low, high: t.general.high } }))
+	);
+	// The people's 30 get the same ranges, so it is plain how little 10 versions per task can say.
+	const humanTasks = $derived<VerdictTask[]>(
+		rq3.tasks.map((t) => ({ ...t, range: wilsonInterval(t.verdicts['as-is'] + t.verdicts.settings, t.versions) }))
+	);
+	const scaled = $derived(scale ? scale.tasks.reduce((sum, t) => sum + t.general.of, 0) : 0);
 	const checklistAgreement = $derived(rq3.tasks.map((t) => t.agreement.checklist.agree / t.agreement.checklist.items));
-	const total = $derived(rq3.tasks.reduce((sum, t) => sum + t.versions, 0));
+	const pValue = (p: number) => (p < 0.001 ? 'p < 0.001' : `p = ${p.toFixed(3)}`);
 </script>
 
 <section class="flex flex-col gap-10">
@@ -24,49 +35,55 @@
 	</div>
 
 	<div class="grid gap-10 lg:grid-cols-2">
-		<div class="flex min-w-0 flex-col gap-4">
-			<div class="flex flex-col gap-1">
-				<h3 class="text-base font-semibold tracking-[-0.01em]">Could one general skill replace each version?</h3>
+		{#if scale && model}
+			<div class="flex min-w-0 flex-col gap-4">
+				<div class="flex flex-col gap-1">
+					<h3 class="text-base font-semibold tracking-[-0.01em]">{scale.tasks.reduce((s, t) => s + t.coded, 0)} versions, coded by Claude</h3>
+					<p class="text-sm leading-relaxed text-muted-foreground">
+						Could one general skill replace each version? {scale.tasks.reduce((s, t) => s + t.offTask, 0)} versions that turned out to be about another task are left out, which leaves {scaled}. "With settings" means a general skill plus a few named settings, such as the commit types or the test framework. The bracket is the 95% range for the share that could be general.
+					</p>
+				</div>
+				<VerdictBars tasks={scaleTasks} showExpected />
 				<p class="text-sm leading-relaxed text-muted-foreground">
-					Two readers read {total} skills, 10 per task from 10 different owners, and judged each one. "With settings" means a general skill plus a few named settings, such as the commit types or the test framework. We wrote down what we expected for each task before reading.
+					The tasks differ: commit messages generalize more than code review and tests (χ² {scale.test.chiSquare.toFixed(1)}, df {scale.test.df}, {pValue(scale.test.p)}; Cramér's V {scale.test.v.toFixed(2)}). Few versions work with no settings at all: {scale.tasks.map((t) => percent(t.asIs.share)).join(', ')}.
 				</p>
 			</div>
-			<VerdictBars tasks={rq3.tasks} showExpected />
-		</div>
+		{/if}
 
 		<div class="flex min-w-0 flex-col gap-4">
 			<div class="flex flex-col gap-1">
-				<h3 class="text-base font-semibold tracking-[-0.01em]">Did the readers agree?</h3>
+				<h3 class="text-base font-semibold tracking-[-0.01em]">{rq3.tasks.reduce((s, t) => s + t.versions, 0)} versions, read by two of us</h3>
 				<p class="text-sm leading-relaxed text-muted-foreground">
-					Each reader judged every version alone, before any discussion. They gave the same verdict for {rq3.agreement.verdict.agree} of {rq3.agreement.verdict.items} ({kappa(rq3.agreement.verdict)}, likely between {range(rq3.agreement.verdict)}), and agreed on {percent(Math.min(...checklistAgreement))}–{percent(Math.max(...checklistAgreement))} of the checklist items. A third teammate settled the rest.
+					Two readers judged every version alone, before discussing: the same verdict for {rq3.agreement.verdict.agree} of {rq3.agreement.verdict.items} ({kappa(rq3.agreement.verdict)}), and {percent(Math.min(...checklistAgreement))}–{percent(Math.max(...checklistAgreement))} agreement on the checklist. With 10 per task the ranges are wide, too wide to tell the tasks apart{scale ? ', which is why we coded more' : ''}.
 				</p>
 			</div>
-			<BarList
-				compact
-				bars={rq3.tasks.map((t) => ({ key: t.key, label: t.name, value: t.agreement.verdict.agree / t.agreement.verdict.items, hint: kappa(t.agreement.verdict) }))}
-				format={(v) => `${Math.round(v * 10)} of 10`}
-				showShare={false}
-				scale={1}
-			/>
-			<p class="text-sm leading-relaxed text-muted-foreground">
-				With 10 versions per task, a single disagreement moves κ a lot, so the per-task ranges are wide. The verdicts that weren't general came from versions built around one project's workflow, such as a commit step that runs the project's own release checks, or tests tied to one app's fixtures.
-			</p>
+			<VerdictBars tasks={humanTasks} />
 		</div>
 	</div>
+
+	{#if model}
+		<div class="flex max-w-3xl flex-col gap-1.5">
+			<h3 class="text-base font-semibold tracking-[-0.01em]">Can the model's coding be trusted?</h3>
+			<p class="text-sm leading-relaxed text-muted-foreground">
+				Claude ({model.model}) used the readers' checklists and rules word for word. We fixed a pass mark before running it: on the 30 versions we read, at least κ 0.60 on verdicts and 90% on checklist items. It reached {model.validation.verdict.agree} of {model.validation.verdict.items} verdicts ({kappa(model.validation.verdict)}, likely between {range(model.validation.verdict)}) and {percent(model.validation.checklist.agree / model.validation.checklist.items)} of checklist items, closer to our final answers than the two readers were to each other.
+				{#if model.validation.lenient && !model.validation.strict}Each time it disagreed with us about whether a version could be general ({model.validation.lenient} versions), it said yes where we said no, so its shares may run a little high.{:else if model.validation.lenient > model.validation.strict}When it disagreed with us about whether a version could be general, it more often said yes ({model.validation.lenient} of {model.validation.lenient + model.validation.strict}), so its shares may run a little high.{/if}
+				Its prompt was checked only on 9 separate calibration versions and was not changed after that.
+			</p>
+		</div>
+	{/if}
 
 	<div class="flex flex-col gap-4">
 		<div class="flex max-w-3xl flex-col gap-1">
 			<h3 class="text-base font-semibold tracking-[-0.01em]">What most versions share</h3>
 			<p class="text-sm leading-relaxed text-muted-foreground">
-				Every task has a shared core that a general skill would start from: {rq3.tasks.map((t) => `${t.items.filter((i) => i.core).length} items for ${t.name.toLowerCase()}`).join(', ')} appear in at least half the versions. These are the five most common; the full lists are under "All RQ3 numbers" and the item wording is in <a class="underline" href={docUrl('rq3/checklists.md')}>docs/rq3/checklists.md</a>.
+				Every task has a shared core that a general skill would start from: {(scale?.tasks ?? rq3.tasks).map((t) => `${t.items.filter((i) => i.core).length} checklist items for ${t.name.toLowerCase()}`).join(', ')} appear in at least half the versions{scale ? ' Claude coded' : ''}. These are the five most common; the full lists are under "All RQ3 numbers" and the item wording is in <a class="underline" href={docUrl('rq3/checklists.md')}>docs/rq3/checklists.md</a>.
 			</p>
 		</div>
 		<div class="grid gap-x-10 gap-y-8 md:grid-cols-3">
-			{#each rq3.tasks as task (task.key)}
+			{#each scale?.tasks ?? rq3.tasks as task (task.key)}
 				<div class="flex min-w-0 flex-col gap-3">
 					<h4 class="text-sm font-semibold text-foreground-emphasis">{task.name}</h4>
-					<BarList compact wrap
-						bars={task.items.slice(0, 5).map((i) => ({ key: i.id, label: i.label, value: i.share }))} format={percent} showShare={false} scale={1} />
+					<BarList compact wrap bars={task.items.slice(0, 5).map((i) => ({ key: i.id, label: i.label, value: i.share }))} format={percent} showShare={false} scale={1} />
 				</div>
 			{/each}
 		</div>
@@ -79,11 +96,40 @@
 			{/snippet}
 		</Collapsible.Trigger>
 		<Collapsible.Content class="flex flex-col gap-8">
+			{#if scale}
+				<div class="overflow-x-auto rounded-2xl border bg-card">
+					<table class="sticky-first-col w-full min-w-[44rem] border-collapse text-sm">
+						<thead>
+							<tr class="border-b text-xs font-medium text-muted-foreground">
+								<th class="px-4 py-3 text-left">Task, coded by Claude</th>
+								<th class="px-3 py-3 text-right">As is</th>
+								<th class="px-3 py-3 text-right">With settings</th>
+								<th class="px-3 py-3 text-right">Not general</th>
+								<th class="px-3 py-3 text-right">Off task</th>
+								<th class="px-4 py-3 text-right">General, 95% range</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each scale.tasks as t (t.key)}
+								<tr class="border-b last:border-b-0">
+									<td class="px-4 py-2 whitespace-nowrap text-foreground">{t.name}</td>
+									<td class="px-3 py-2 text-right tabular-nums">{t.verdicts['as-is']}</td>
+									<td class="px-3 py-2 text-right tabular-nums">{t.verdicts.settings}</td>
+									<td class="px-3 py-2 text-right tabular-nums">{t.verdicts.no}</td>
+									<td class="px-3 py-2 text-right text-muted-foreground tabular-nums">{t.offTask}</td>
+									<td class="px-4 py-2 text-right font-medium text-foreground-emphasis tabular-nums">{percent(t.general.share)} ({percent(t.general.low)}–{percent(t.general.high)})</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+			{/if}
+
 			<div class="overflow-x-auto rounded-2xl border bg-card">
 				<table class="sticky-first-col w-full min-w-[46rem] border-collapse text-sm">
 					<thead>
 						<tr class="border-b text-xs font-medium text-muted-foreground">
-							<th class="px-4 py-3 text-left">Task</th>
+							<th class="px-4 py-3 text-left">Task, read by two of us</th>
 							<th class="px-3 py-3 text-right">As is</th>
 							<th class="px-3 py-3 text-right">With settings</th>
 							<th class="px-3 py-3 text-right">Not general</th>
@@ -110,9 +156,10 @@
 
 			<div class="grid gap-x-10 gap-y-8 md:grid-cols-3">
 				{#each rq3.tasks as task (task.key)}
+					{@const coded = scale?.tasks.find((t) => t.key === task.key)}
 					<div class="flex min-w-0 flex-col gap-3">
-						<h4 class="text-sm font-semibold text-foreground-emphasis">{task.name}: every checklist item</h4>
-						<BarList compact bars={task.items.map((i) => ({ key: i.id, label: i.label, hint: i.id, value: i.share, title: i.label }))} format={percent} showShare={false} scale={1} />
+						<h4 class="text-sm font-semibold text-foreground-emphasis">{task.name}: every checklist item{coded ? ', coded by Claude' : ''}</h4>
+						<BarList compact bars={(coded ?? task).items.map((i) => ({ key: i.id, label: i.label, hint: i.id, value: i.share, title: i.label }))} format={percent} showShare={false} scale={1} />
 						{#if task.settings.length}
 							<h4 class="mt-2 text-sm font-semibold text-foreground-emphasis">Settings the readers named</h4>
 							<ul class="flex list-disc flex-col gap-1 pl-4 text-sm text-muted-foreground">

@@ -288,4 +288,49 @@ export interface Rq3Results {
 		agreement: { verdict: Rq3Agreement; checklist: Rq3Agreement; onTask: { items: number; agree: number } };
 	}[];
 	agreement: { verdict: Rq3Agreement };
+	/** The extension: Claude coding with the readers' rules, checked against them, then on 200 more versions per task. */
+	model: Rq3ModelResults | null;
+}
+
+/** A share with its 95% Wilson interval. */
+export interface Rq3Share {
+	n: number;
+	of: number;
+	share: number;
+	low: number;
+	high: number;
+}
+
+export interface Rq3ModelResults {
+	model: string;
+	promptHash: string;
+	/** Against the readers' calibration coding (the only set the prompt could be tuned on). */
+	calibration: { verdict: Rq3Agreement; checklist: Rq3Agreement };
+	/** Against the resolved final.csv on the 30 human-coded versions, with the pass rule fixed beforehand. */
+	validation: {
+		verdict: Rq3Agreement;
+		checklist: Rq3Agreement;
+		passed: boolean;
+		/** Disagreements where the model was more general than the readers, and less. */
+		lenient: number;
+		strict: number;
+	};
+	scale: {
+		tasks: {
+			key: string;
+			name: string;
+			expected: string;
+			/** Versions coded without error, and of those the ones the model called off task (left out of the shares). */
+			coded: number;
+			offTask: number;
+			verdicts: Record<Rq3Verdict, number>;
+			general: Rq3Share;
+			asIs: Rq3Share;
+			items: { id: string; label: string; share: number; core: boolean }[];
+			specificKinds: Count[];
+		}[];
+		/** Task × general or not. */
+		test: { chiSquare: number; df: number; p: number; v: number };
+		errors: number;
+	} | null;
 }

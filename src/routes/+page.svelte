@@ -37,9 +37,15 @@
 	const copiedFiles = rq2 ? rq2.groups.reduce((sum, g) => sum + g.copiedFiles, 0) / rq2.groups.reduce((sum, g) => sum + g.files, 0) : null;
 
 
-	// RQ3: how many read versions could be one general skill, as is or with settings.
-	const general = rq3 ? rq3.tasks.reduce((sum, t) => sum + t.verdicts['as-is'] + t.verdicts.settings, 0) : 0;
-	const read = rq3 ? rq3.tasks.reduce((sum, t) => sum + t.versions, 0) : 0;
+	// RQ3: the scaled coding when the model passed its check against our reading, else the 30 we read.
+	const rq3Scale = rq3?.model?.validation.passed ? rq3.model.scale : null;
+	const rq3Bars = rq3Scale
+		? rq3Scale.tasks.map((t) => ({ key: t.key, name: t.name, versions: t.general.of, verdicts: t.verdicts, range: { low: t.general.low, high: t.general.high } }))
+		: (rq3?.tasks ?? []);
+	const rq3Share = (key: string) => {
+		const t = rq3Scale?.tasks.find((t) => t.key === key);
+		return t ? `${Math.round(t.general.share * 100)}%` : '';
+	};
 
 	const timelineDot: Record<string, string> = {
 		done: 'bg-foreground-emphasis border-foreground-emphasis',
@@ -117,9 +123,11 @@
 				<li class="grid gap-5 py-7 md:grid-cols-2 md:gap-12">
 					{@render finding(
 						`Most versions of a common task could be one general skill.`,
-						`Two of us read 10 versions each of three common tasks, written by different owners. ${general} of ${read} could be replaced by one general skill, usually with a few settings such as the commit types or the test framework. Unit tests generalized about as well as commit messages, which we did not expect.`
+						rq3Scale
+							? `We asked whether different owners' versions of three common tasks could be replaced by one general skill, usually with a few settings such as the commit types or the test framework. Commit messages generalize most (${rq3Share('commit')}), code review (${rq3Share('review')}) and unit tests (${rq3Share('tests')}) less. Two of us read 30 versions, and Claude coded 600 more after matching our verdicts on those 30.`
+							: `Two of us read 10 versions each of three common tasks, written by different owners, and judged whether one general skill could replace each.`
 					)}
-					<VerdictBars tasks={rq3.tasks} />
+					<VerdictBars tasks={rq3Bars} />
 				</li>
 			{/if}
 			{#if mainReview && contextReview}

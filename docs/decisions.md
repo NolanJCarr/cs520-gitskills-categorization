@@ -2,6 +2,16 @@
 
 Every project decision, newest first, with why we made it and what else we considered. Add new entries at the top.
 
+## RQ3 coded at scale with the model
+
+*2026-12-01*
+
+**Decision:** Extend RQ3 with Claude (`claude-opus-5-5`, effort high) coding 200 more versions per task with the readers' checklists, rules and verdict definitions, and report its shares as the main RQ3 estimate. The human reading stays as the case study and as the check on the model. This changes the scope set on 2026-11-04 ("a case study, not a dataset-wide estimate"). The rules and pass mark were committed before any model output (docs/rq3.md, "Extension").
+
+**Why:** With 10 versions per task, the general shares had 95% intervals of 40–94%, too wide to compare the tasks, and two people couldn't read hundreds of skills before the deadline. The prompt quotes the readers' rules verbatim. It was checked on the 9 calibration versions (8 of 9 verdicts, 96.5% of checklist items) and not changed. On the 30 human-coded versions it reached 27 of 30 verdicts (κ 0.83) and 94.8% of checklist items, above the fixed pass mark of κ 0.60 and 90%, and closer to the resolved answers than the readers were to each other (κ 0.68). Both of its general-or-not disagreements said general where the readers said no, so the shares may run slightly high. At scale, commit messages generalize in 89% of versions (84–93%), code review in 73% (66–79%) and tests in 71% (65–77%); χ² 21.8, df 2, p < 0.001, Cramér's V 0.19. The human sample's apparent tie between tests and commit messages didn't hold. No refusal fallback was set, so every coding comes from the same model; there were no errors or refusals. The cost was about $17 at list price.
+
+**Considered:** Reading more versions by hand (20 per task would still leave intervals of about ±17 points); Claude Haiku 5.5, which labeled RQ1 (cheaper, but this is a judgment task and the model must stand in for the readers); tuning the prompt on the one calibration disagreement (one example would overfit); keeping RQ3 as a case study only.
+
 ## RQ3 results
 
 *2026-12-01*
