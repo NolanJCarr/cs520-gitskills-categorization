@@ -113,7 +113,10 @@ async function codeOne(task: Rq3Task, item: Item) {
 const csv = (rows: (string | number)[][]) =>
 	rows.map((row) => row.map((cell) => (/[",\n]/.test(String(cell)) ? `"${String(cell).replaceAll('"', '""')}"` : cell)).join(',')).join('\n') + '\n';
 
-/** Codes one set and writes docs/rq3/model-<set>.csv: the same fields as a reader's form, plus the model and tokens. */
+/**
+ * Codes one set and writes docs/rq3/model-<set>.csv: the same fields as a reader's form, plus the model and tokens.
+ * With a limit it is a trial run, written to model-<set>-first<N>.csv, which the analysis never reads.
+ */
 export async function codeRq3(set: Rq3ModelSet, limit?: number) {
 	const items = itemsFor(set).slice(0, limit);
 	if (!items.length) throw new Error(`No snapshots for ${set}; run rq3-sample first.`);
@@ -139,13 +142,15 @@ export async function codeRq3(set: Rq3ModelSet, limit?: number) {
 		}
 	};
 	await Promise.all(Array.from({ length: Math.min(CONCURRENCY, items.length) }, worker));
+	// A limited run is a trial: it gets its own file, so it never replaces a full set's (paid) codings.
+	const file = limit ? `model-${set}-first${items.length}.csv` : `model-${set}.csv`;
 	writeFileSync(
-		join(DOCS, `model-${set}.csv`),
+		join(DOCS, file),
 		csv([['task', 'position', 'sha', 'on_task', 'checklist', 'project_specific', 'specific_kinds', 'verdict', 'settings', 'reason', 'model', 'prompt_hash', 'input_tokens', 'output_tokens', 'error'], ...rows])
 	);
 	const input = rows.reduce((s, r) => s + Number(r[12]), 0);
 	const output = rows.reduce((s, r) => s + Number(r[13]), 0);
 	const errors = rows.filter((r) => r[14]).length;
-	console.log(`Wrote docs/rq3/model-${set}.csv: ${rows.length} codings, ${errors} errors, prompt ${hash}, ~$${((input * 4 + output * 20) / 1e6).toFixed(2)} at list price`);
+	console.log(`Wrote docs/rq3/${file}: ${rows.length} codings, ${errors} errors, prompt ${hash}, ~$${((input * 4 + output * 20) / 1e6).toFixed(2)} at list price`);
 	return { set, codings: rows.length, errors, promptHash: hash };
 }

@@ -39,6 +39,9 @@ export function parseCsv(text: string): Row[] {
 	return body.map((r) => Object.fromEntries(header.map((h, i) => [h.trim(), (r[i] ?? '').trim()])));
 }
 
+/** The readers' forms (form-<reader>.csv), sorted by name: directory order differs between operating systems. */
+const readerForms = () => readdirSync(DIR).filter((f) => /^form-.+\.csv$/.test(f) && f !== 'form.csv').sort();
+
 const read = (file: string) => parseCsv(readFileSync(join(DIR, file), 'utf8').replace(/^﻿/, ''));
 const key = (r: Row) => `${r.task}#${r.position}`;
 const verdictOf = (r: Row): Rq3Verdict | '' => {
@@ -72,7 +75,7 @@ const agreement = (cells: { a: string; b: string }[]): Rq3Agreement => {
 };
 
 export function analyzeRq3() {
-	const forms = readdirSync(DIR).filter((f) => /^form-.+\.csv$/.test(f) && f !== 'form.csv');
+	const forms = readerForms();
 	if (forms.length !== 2) throw new Error(`Expected two reader forms in docs/rq3, found ${forms.length}: ${forms.join(', ')}`);
 	if (!existsSync(join(DIR, 'final.csv'))) throw new Error('docs/rq3/final.csv is missing: resolve the disagreements first.');
 	const [a, b] = forms.map((f) => new Map(read(f).map((r) => [key(r), r])));
@@ -140,7 +143,7 @@ export function analyzeRq3() {
  */
 export function compareRq3Model(set: 'calibration' | 'validation') {
 	const model = new Map(read(`model-${set}.csv`).map((r) => [key(r), r]));
-	const forms = readdirSync(DIR).filter((f) => /^form-.+\.csv$/.test(f) && f !== 'form.csv');
+	const forms = readerForms();
 	const gold = set === 'validation' ? read('final.csv') : read(forms[0]).filter((r) => r.role === 'calibration');
 	const checklists = readChecklists();
 	const pairs = gold.map((g) => [g, model.get(key(g))] as const).filter((p): p is readonly [Row, Row] => !!p[1] && !p[1].error);
@@ -194,9 +197,7 @@ function modelResults(): Rq3ModelResults | null {
 	// A like-for-like check: the model against each reader's own form, and the readers against each other, on the same 30.
 	const modelRows = new Map(coded.map((r) => [key(r), r]));
 	const keys = read('final.csv').map(key);
-	const forms = readdirSync(DIR)
-		.filter((f) => /^form-.+\.csv$/.test(f) && f !== 'form.csv')
-		.map((f) => new Map(read(f).map((r) => [key(r), r])));
+	const forms = readerForms().map((f) => new Map(read(f).map((r) => [key(r), r])));
 	const versus = (x: Map<string, Row>, y: Map<string, Row>) => agreement(keys.map((k) => ({ a: verdictOf(x.get(k)!), b: verdictOf(y.get(k)!) })));
 	const byReader = forms.map((form) => versus(modelRows, form));
 	const readersOnSame = versus(forms[0], forms[1]);
