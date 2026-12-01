@@ -2,6 +2,28 @@
 
 Every project decision, newest first, with why we made it and what else we considered. Add new entries at the top.
 
+## RQ3 coded at scale with the model
+
+*2026-12-01*
+
+**Decision:** Extend RQ3 with Claude (`claude-opus-5-5`, effort high) coding 200 more versions per task with the readers' checklists, rules and verdict definitions, and report its shares as the main RQ3 estimate. The human reading stays as the case study and as the check on the model. This changes the scope set on 2026-11-04 ("a case study, not a dataset-wide estimate"). The rules and pass mark were committed before any model output (docs/rq3.md, "Extension").
+
+**Why:** With 10 versions per task, the general shares had 95% intervals of 40–94%, too wide to compare the tasks, and two people couldn't read hundreds of skills before the deadline. The prompt quotes the readers' rules verbatim. It was checked on the 9 calibration versions (8 of 9 verdicts, 96.5% of checklist items) and not changed. On the 30 human-coded versions it reached 27 of 30 verdicts (κ 0.83) and 94.8% of checklist items, above the fixed pass mark of κ 0.60 and 90%, Against each reader's own form, before discussion, it agreed about as well as the readers agreed with each other (κ 0.89 and 0.66, against 0.67 on the same 30). It called 25 of the 30 general where the readers called 23 (both of its general-or-not disagreements said general where the readers said no), so the shares may run about 7 points high; even 7 points lower, each task stays mostly general. At scale, commit messages generalize in 89% of versions (84–93%), code review in 73% (66–79%) and tests in 71% (65–77%); χ² 21.8, df 2, p < 0.001, Cramér's V 0.19. The human sample's apparent tie between tests and commit messages didn't hold. No refusal fallback was set, so every coding comes from the same model; there were no errors or refusals. The cost was about $17 at list price.
+
+**Considered:** Reading more versions by hand (20 per task would still leave intervals of about ±17 points); Claude Haiku 5.5, which labeled RQ1 (cheaper, but this is a judgment task and the model must stand in for the readers); tuning the prompt on the one calibration disagreement (one example would overfit); keeping RQ3 as a case study only.
+
+## RQ3 results
+
+*2026-12-01*
+
+> Partly superseded by "RQ3 coded at scale with the model" above: with 200 versions per task, tests (71%) and code review (73%) generalize less than commit messages (89%). The apparent tie between tests and commit messages below came from 10 versions per task and didn't hold.
+
+**Decision:** Report RQ3 from the resolved `docs/rq3/final.csv`: 23 of 30 versions could be one general skill for their task (8 as is, 15 with settings), and 7 could not. Agreement is reported from the two forms as handed in, over the 30 original sample rows: same verdict for 24 of 30, Cohen's κ 0.68 (approx. 95% interval 0.45–0.91; by task 0.51, 0.64 and 0.85), and 93–96% agreement on checklist items (κ 0.86–0.92).
+
+**Why:** The result contradicts one of the expectations written before reading. Tests were expected to generalize poorly, but 8 of 10 test versions could be one general skill with settings such as the framework profile, about the same as commit messages (7 of 10). Every task has a shared core: 8, 11 and 12 checklist items appear in at least half the versions of commit messages, code review and tests. The 7 versions that were not general bundle the task with a project's own workflow, such as release gates, tracker updates, history rewriting or one app's fixtures and contracts. Calibration added checklist items (C13–C16, R14–R17, T14–T15) and fixed the rules before independent reading. A sampled version was replaced only when both readers marked it off task, which happened once (tests #1, replaced by reserve #11).
+
+**Considered:** Percentile bootstrap intervals for κ, which the readers' own summary used (0.44–0.89 overall); the site uses the same approximate interval as every other κ in the project.
+
 ## RQ3 tasks and sample
 
 *2026-12-01*

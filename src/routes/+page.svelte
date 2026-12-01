@@ -2,8 +2,9 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import BarList from '#lib/components/BarList.svelte';
 	import AccuracyCard from '#lib/components/AccuracyCard.svelte';
+	import VerdictBars from '#lib/components/VerdictBars.svelte';
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
-	import { contextReview, headlineContext, loadResults, mainReview, rq1, rq2, weightedReview } from '#lib/data/index.ts';
+	import { contextReview, headlineContext, loadResults, mainReview, rq1, rq2, rq3, weightedReview } from '#lib/data/index.ts';
 	import { groupName } from '#lib/labels.ts';
 	import { milestones, project, researchQuestions } from '#lib/project.ts';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
@@ -35,6 +36,16 @@
 	const copied = rq2 ? rq2.overall.copied / rq2.overall.unique : null;
 	const copiedFiles = rq2 ? rq2.groups.reduce((sum, g) => sum + g.copiedFiles, 0) / rq2.groups.reduce((sum, g) => sum + g.files, 0) : null;
 
+
+	// RQ3: the scaled coding when the model passed its check against our reading, else the 30 we read.
+	const rq3Scale = rq3?.model?.validation.passed ? rq3.model.scale : null;
+	const rq3Bars = rq3Scale
+		? rq3Scale.tasks.map((t) => ({ key: t.key, name: t.name, versions: t.general.of, verdicts: t.verdicts, range: { low: t.general.low, high: t.general.high } }))
+		: (rq3?.tasks ?? []);
+	const rq3Share = (key: string) => {
+		const t = rq3Scale?.tasks.find((t) => t.key === key);
+		return t ? `${Math.round(t.general.share * 100)}%` : '';
+	};
 
 	const timelineDot: Record<string, string> = {
 		done: 'bg-foreground-emphasis border-foreground-emphasis',
@@ -106,6 +117,17 @@
 						showShare={false}
 						scale={1}
 					/>
+				</li>
+			{/if}
+			{#if rq3}
+				<li class="grid gap-5 py-7 md:grid-cols-2 md:gap-12">
+					{@render finding(
+						`Most versions of a common task could be one general skill.`,
+						rq3Scale
+							? `We asked whether different owners' versions of three common tasks could be replaced by one general skill, usually with a few settings such as the commit types or the test framework. Commit messages generalize most (${rq3Share('commit')}), code review (${rq3Share('review')}) and unit tests (${rq3Share('tests')}) less. Two of us read 30 versions, and Claude coded 600 more after matching our verdicts on those 30.`
+							: `Two of us read 10 versions each of three common tasks, written by different owners, and judged whether one general skill could replace each.`
+					)}
+					<VerdictBars tasks={rq3Bars} />
 				</li>
 			{/if}
 			{#if mainReview && contextReview}

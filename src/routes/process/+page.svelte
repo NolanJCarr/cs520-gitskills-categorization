@@ -38,7 +38,16 @@
 		{ title: 'Fix what review found', detail: 'Review found one systematic mistake, so version 4 relabeled those skills, changing the code of 4.3%.' }
 	];
 
+	// RQ3 is read by hand rather than counted, so it gets its own short walk-through.
+	const rq3Steps = [
+		{ title: 'Pick three tasks', detail: 'Commit messages, code review and unit tests: common tasks we expected to generalize well, in between and poorly. We wrote the expectations down first.' },
+		{ title: 'Draw versions at random', detail: '10 versions per task, each from a different owner, from working repositories. A seed fixes the draw, and edited copies are skipped.' },
+		{ title: 'Read them twice', detail: 'Two of us agreed on a checklist per task, then each judged every version alone: could one general skill replace it, as is, with a few settings, or not at all?' },
+		{ title: 'Check on 600 more', detail: 'Claude coded 200 more versions per task with the same checklist and rules, after first showing it agrees with our verdicts on the 30 we read.' }
+	];
+
 	const more = [
+		{ href: docUrl('rq3.md'), label: 'The RQ3 reading protocol', external: true },
 		{ href: docUrl('process.md'), label: 'Every step in detail, and the timeline', external: true },
 		{ href: docUrl('analysis.md'), label: 'The full analysis plan', external: true },
 		{ href: docUrl('decisions.md'), label: 'Every decision and why we made it', external: true },
@@ -121,6 +130,26 @@
 		</ol>
 		<div class="flex flex-wrap gap-2">
 			<Button href="/checks">How we checked the labels <ArrowRight data-icon="inline-end" /></Button>
+		</div>
+	</section>
+
+	<section class="flex flex-col gap-5">
+		<div class="flex max-w-3xl flex-col gap-1.5">
+			<h2 class="text-xl font-bold tracking-[-0.02em]">RQ3: reading versions side by side</h2>
+			<p class="text-sm leading-relaxed text-muted-foreground">
+				RQ1 and RQ2 count labels. RQ3 asks whether different owners' versions of the same task could be one general skill, which takes reading them.
+			</p>
+		</div>
+		<ol class="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+			{#each rq3Steps as step (step.title)}
+				<li class="flex min-w-0 flex-col gap-1 border-t pt-4">
+					<h3 class="text-sm font-semibold text-foreground-emphasis">{step.title}</h3>
+					<p class="text-sm leading-relaxed text-muted-foreground">{step.detail}</p>
+				</li>
+			{/each}
+		</ol>
+		<div class="flex flex-wrap gap-2">
+			<Button href="/results" variant="outline">See the RQ3 results <ArrowRight data-icon="inline-end" /></Button>
 		</div>
 	</section>
 

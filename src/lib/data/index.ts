@@ -1,5 +1,5 @@
 import { kappaInterval } from './agreement.ts';
-import type { DatasetSummary, ReviewSummary, Rq1Results, Rq2Results, RunResults, RunSummary } from './types.ts';
+import type { DatasetSummary, ReviewSummary, Rq1Results, Rq2Results, Rq3Results, RunResults, RunSummary } from './types.ts';
 
 export type * from './types.ts';
 
@@ -10,6 +10,7 @@ const runsFile = import.meta.glob<RunSummary[]>('./runs.json', { eager: true, im
 const reviewsFile = import.meta.glob<ReviewSummary[]>('./reviews.json', { eager: true, import: 'default' });
 const rq1File = import.meta.glob<Rq1Results>('./rq1.json', { eager: true, import: 'default' });
 const rq2File = import.meta.glob<Rq2Results>('./rq2.json', { eager: true, import: 'default' });
+const rq3File = import.meta.glob<Rq3Results>('./rq3.json', { eager: true, import: 'default' });
 const resultFiles = import.meta.glob<RunResults>('./results/*.json', { import: 'default' });
 
 export const dataset: DatasetSummary | null = datasetFile['./dataset.json'] ?? null;
@@ -17,6 +18,7 @@ export const runs: RunSummary[] = runsFile['./runs.json'] ?? [];
 export const reviews: ReviewSummary[] = reviewsFile['./reviews.json'] ?? [];
 export const rq1: Rq1Results | null = rq1File['./rq1.json'] ?? null;
 export const rq2: Rq2Results | null = rq2File['./rq2.json'] ?? null;
+export const rq3: Rq3Results | null = rq3File['./rq3.json'] ?? null;
 
 /** Runs that have exported results, newest first. */
 export const runsWithResults = runs.filter((run) => `./results/${run.id}.json` in resultFiles);

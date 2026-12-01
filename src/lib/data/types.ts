@@ -256,3 +256,87 @@ export interface ReviewSummary {
 	/** Every reviewer's verdicts after seeing the label, first reviewer first. */
 	verdictsByReviewer: { reviewer: string; verdicts: Count[] }[];
 }
+
+export type Rq3Verdict = 'as-is' | 'settings' | 'no';
+
+/** Agreement between the two RQ3 readers before discussion, on the original sample rows. */
+export interface Rq3Agreement {
+	items: number;
+	agree: number;
+	kappa: number;
+	low: number;
+	high: number;
+}
+
+/** RQ3: a hand-read case study of three tasks (docs/rq3.md), from the readers' forms and the resolved final.csv. */
+export interface Rq3Results {
+	generatedAt: string;
+	readers: [string, string];
+	tasks: {
+		key: string;
+		name: string;
+		expected: string;
+		/** Versions in the final sample, after replacing off-task ones. */
+		versions: number;
+		replaced: number;
+		verdicts: Record<Rq3Verdict, number>;
+		/** Checklist items with the share of versions that contain them, most common first. `core` is at least half. */
+		items: { id: string; label: string; share: number; core: boolean }[];
+		/** Settings named for `settings` verdicts, one entry per version. */
+		settings: string[];
+		specificKinds: Count[];
+		agreement: { verdict: Rq3Agreement; checklist: Rq3Agreement; onTask: { items: number; agree: number } };
+	}[];
+	agreement: { verdict: Rq3Agreement };
+	/** The extension: Claude coding with the readers' rules, checked against them, then on 200 more versions per task. */
+	model: Rq3ModelResults | null;
+}
+
+/** A share with its 95% Wilson interval. */
+export interface Rq3Share {
+	n: number;
+	of: number;
+	share: number;
+	low: number;
+	high: number;
+}
+
+export interface Rq3ModelResults {
+	model: string;
+	promptHash: string;
+	/** Against the first reader form's calibration rows (the only set the prompt could be tuned on). */
+	calibration: { verdict: Rq3Agreement; checklist: Rq3Agreement };
+	/** Against the resolved final.csv on the 30 human-coded versions, with the pass rule fixed beforehand. */
+	validation: {
+		verdict: Rq3Agreement;
+		checklist: Rq3Agreement;
+		passed: boolean;
+		/** Disagreements where the model was more general than the readers, and less. */
+		lenient: number;
+		strict: number;
+		/** Versions called general (as is or with settings) by the readers' final answers and by the model. */
+		humanGeneral: number;
+		modelGeneral: number;
+		/** Verdict agreement with each reader's own form, before discussion, next to the readers' agreement with each other on the same 30. */
+		byReader: Rq3Agreement[];
+		readersOnSame: Rq3Agreement;
+	};
+	scale: {
+		tasks: {
+			key: string;
+			name: string;
+			expected: string;
+			/** Versions coded without error, and of those the ones the model called off task (left out of the shares). */
+			coded: number;
+			offTask: number;
+			verdicts: Record<Rq3Verdict, number>;
+			general: Rq3Share;
+			asIs: Rq3Share;
+			items: { id: string; label: string; share: number; core: boolean }[];
+			specificKinds: Count[];
+		}[];
+		/** Task × general or not. */
+		test: { chiSquare: number; df: number; p: number; v: number };
+		errors: number;
+	} | null;
+}

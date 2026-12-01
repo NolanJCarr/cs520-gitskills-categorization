@@ -1,4 +1,4 @@
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { all } from './db.ts';
 import { DATA_DIR, ROOT } from './config.ts';
@@ -40,18 +40,21 @@ export interface Rq3Task {
 	code: string;
 	/** Extra SQL condition on the model's task verb and object. */
 	where: string;
+	/** What we expected before reading (docs/rq3.md). */
+	expected: string;
 }
 
 /** Chosen to span how well a task should generalize: commits well, code review in between, tests poorly. */
 export const RQ3_TASKS: Rq3Task[] = [
-	{ key: 'commit', name: 'Write commit messages', code: 'E1', where: 'true' },
+	{ key: 'commit', name: 'Write commit messages', code: 'E1', where: 'true', expected: 'Generalizes well' },
 	{
 		key: 'review',
 		name: 'Review code changes',
 		code: 'B1',
-		where: `regexp_matches(task_object, '(code|pull request|merge request|diff|change)') AND NOT regexp_matches(task_object, '(plan|audit|security|accessibility)')`
+		where: `regexp_matches(task_object, '(code|pull request|merge request|diff|change)') AND NOT regexp_matches(task_object, '(plan|audit|security|accessibility)')`,
+		expected: 'In between'
 	},
-	{ key: 'tests', name: 'Write unit and integration tests', code: 'C1', where: `task_verb IN ('write', 'generate', 'create', 'add')` }
+	{ key: 'tests', name: 'Write unit and integration tests', code: 'C1', where: `task_verb IN ('write', 'generate', 'create', 'add')`, expected: 'Generalizes poorly' }
 ];
 
 interface Candidate {
@@ -87,7 +90,7 @@ export function overlap(a: Set<string>, b: Set<string>) {
 
 const githubUrl = (repo: string, path: string) => `https://github.com/${repo}/blob/HEAD/${path.split('/').map(encodeURIComponent).join('/')}`;
 
-async function candidates(task: Rq3Task, seed: number) {
+async function candidates(task: Rq3Task, seed: number, limit = 200) {
 	// One occurrence per skill in a non-fork working repository, then one skill per owner, in seeded order.
 	return all<Candidate>(
 		`WITH l AS (
@@ -110,7 +113,7 @@ async function candidates(task: Rq3Task, seed: number) {
 		WHERE s.body_chars BETWEEN $5 AND $6
 		QUALIFY row_number() OVER (PARTITION BY split_part(occ.repo, '/', 1) ORDER BY hash(occ.file_sha || $4)) = 1
 		ORDER BY hash(occ.file_sha || $4)
-		LIMIT 200`,
+		LIMIT ${Math.floor(limit)}`,
 		[RQ3_PURPOSE_RUN, task.code, RQ3_CONTEXT_RUN, `rq3-${task.key}-${seed}`, RQ3_LENGTH.min, RQ3_LENGTH.max]
 	);
 }
@@ -161,5 +164,49 @@ export async function createRq3Sample(seed = 1) {
 	const order: Rq3Role[] = ['calibration', 'sample', 'reserve'];
 	const rows = [...picks].sort((a, b) => order.indexOf(a.role) - order.indexOf(b.role) || RQ3_TASKS.findIndex((t) => t.key === a.task) - RQ3_TASKS.findIndex((t) => t.key === b.task) || a.position - b.position);
 	writeFileSync(join(outDir, 'form.csv'), csv([['task', 'position', 'role', 'url', ...RQ3_FORM_FIELDS], ...rows.map((p) => [p.task, p.position, p.role, p.url, ...RQ3_FORM_FIELDS.map(() => '')])]));
+	return { seed, picks: picks.length, skippedNearCopies: skipped };
+}
+
+/** Versions per task the model codes in the RQ3 extension (docs/rq3.md). */
+export const RQ3_SCALE_SIZE = 200;
+
+/**
+ * The RQ3 extension's sample: more versions per task with the same rules and another seed, leaving out
+ * every version and owner of the human sample, so the two never overlap. Texts go to data/rq3-scale/
+ * (gitignored) and the list of picks to docs/rq3/scale-sample.csv.
+ */
+export async function createRq3ScaleSample(seed = 2, perTask = RQ3_SCALE_SIZE) {
+	const humanFile = join(ROOT, 'docs', 'rq3', 'sample.csv');
+	if (!existsSync(humanFile)) throw new Error('Draw the human sample first (rq3-sample).');
+	const human = readFileSync(humanFile, 'utf8').trim().split('\n').slice(1).map((line) => line.split(','));
+	const takenSha = new Set(human.map((r) => r[3]));
+	const takenOwner = new Set(human.map((r) => r[4]));
+	const textDir = join(DATA_DIR, 'rq3-scale');
+	rmSync(textDir, { recursive: true, force: true });
+	const picks: Rq3Pick[] = [];
+	let skipped = 0;
+	for (const task of RQ3_TASKS) {
+		const accepted: { sha: string; shingles: Set<string> }[] = [];
+		mkdirSync(join(textDir, task.key), { recursive: true });
+		for (const candidate of await candidates(task, seed, perTask * 2)) {
+			if (accepted.length >= perTask) break;
+			if (takenSha.has(candidate.sha) || takenOwner.has(candidate.owner)) continue;
+			const own = shingles(candidate.content);
+			if (accepted.some((a) => { const o = overlap(own, a.shingles); return o.jaccard >= RQ3_NEAR_COPY.jaccard || o.containment >= RQ3_NEAR_COPY.containment; })) {
+				skipped++;
+				continue;
+			}
+			accepted.push({ sha: candidate.sha, shingles: own });
+			const position = accepted.length;
+			const { content, ...meta } = candidate;
+			const pick: Rq3Pick = { task: task.key, position, role: 'sample', ...meta, url: githubUrl(candidate.repo, candidate.path) };
+			picks.push(pick);
+			writeFileSync(join(textDir, task.key, `${String(position).padStart(3, '0')}-${candidate.sha.slice(0, 8)}.md`), `<!-- ${task.name} #${position} (scale) · ${pick.url} -->\n\n${content}`);
+		}
+		if (accepted.length < perTask) throw new Error(`Only ${accepted.length} versions for ${task.key}`);
+	}
+	const cell = (value: string | number) => (/[",\n]/.test(String(value)) ? `"${String(value).replaceAll('"', '""')}"` : String(value));
+	const rows = [['task', 'position', 'sha', 'owner', 'repo', 'path', 'body_chars', 'url'], ...picks.map((p) => [p.task, p.position, p.sha, p.owner, p.repo, p.path, p.body_chars, p.url])];
+	writeFileSync(join(ROOT, 'docs', 'rq3', 'scale-sample.csv'), rows.map((row) => row.map(cell).join(',')).join('\n') + '\n');
 	return { seed, picks: picks.length, skippedNearCopies: skipped };
 }

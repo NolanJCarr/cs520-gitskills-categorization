@@ -46,6 +46,10 @@ npm run pipeline:cli -- review-set context-20261018-144151 50
 npm run pipeline:cli -- review-set-weighted context-20261018-144151 20 P2,U1
 npm run pipeline:cli -- export             # or: export reviews, export rq1, export rq2 (only those summaries)
 npm run pipeline:cli -- rq3-sample 1       # the RQ3 reading sample (docs/rq3.md); texts go to data/rq3/
+npm run pipeline:cli -- rq3-scale-sample 2 # 200 more versions per task for the model (data/rq3-scale/)
+npm run pipeline:cli -- rq3-code validation  # Claude codes a set (calibration, validation or scale) into docs/rq3/model-<set>.csv
+npm run pipeline:cli -- rq3-compare validation  # the model against the readers
+npm run pipeline:cli -- rq3-analyze       # RQ3 agreement and results from the forms, final.csv and the model codings
 ```
 
 ## Tech Stack

@@ -9,6 +9,10 @@
 //   npm run pipeline:cli -- review-set-weighted <run id> <size per code> <code,code> [seed]
 //   npm run pipeline:cli -- export [reviews|rq1|rq2]
 //   npm run pipeline:cli -- rq3-sample [seed]
+//   npm run pipeline:cli -- rq3-analyze
+//   npm run pipeline:cli -- rq3-scale-sample [seed]
+//   npm run pipeline:cli -- rq3-code calibration|validation|scale [limit]
+//   npm run pipeline:cli -- rq3-compare calibration|validation
 //   npm run pipeline:cli -- sql "SELECT count(*) FROM skills"
 import { all } from './lib/db.ts';
 import { exportAll, exportReviews, exportRq1, exportRq2 } from './lib/export.ts';
@@ -16,7 +20,9 @@ import { fetchGithub } from './lib/github.ts';
 import { ingestFull, ingestMetadata, ingestSample } from './lib/ingest.ts';
 import { listJobs, startJob, type Job } from './lib/jobs.ts';
 import { createFileWeightedReviewSet, createReviewSet } from './lib/review.ts';
-import { createRq3Sample } from './lib/rq3.ts';
+import { createRq3Sample, createRq3ScaleSample } from './lib/rq3.ts';
+import { analyzeRq3, compareRq3Model } from './lib/rq3-analysis.ts';
+import { codeRq3, type Rq3ModelSet } from './lib/rq3-model.ts';
 import { createRun } from './lib/runs.ts';
 
 const [command, ...args] = process.argv.slice(2);
@@ -72,9 +78,21 @@ switch (command) {
 	case 'rq3-sample':
 		console.log(await createRq3Sample(args[0] ? Number(args[0]) : undefined));
 		break;
+	case 'rq3-analyze':
+		analyzeRq3();
+		break;
+	case 'rq3-scale-sample':
+		console.log(await createRq3ScaleSample(args[0] ? Number(args[0]) : undefined));
+		break;
+	case 'rq3-code':
+		await codeRq3(args[0] as Rq3ModelSet, args[1] ? Number(args[1]) : undefined);
+		break;
+	case 'rq3-compare':
+		compareRq3Model(args[0] === 'validation' ? 'validation' : 'calibration');
+		break;
 	case 'sql':
 		console.table(await all(args.join(' ')));
 		break;
 	default:
-		console.log('Commands: ingest <step> | github <scope> | run <task> <scope> [limit] [mode] | review-set <run id> <size> [seed] | review-set-weighted <run id> <size per code> <code,code> [seed] | export [reviews|rq1|rq2] | rq3-sample [seed] | sql <query>');
+		console.log('Commands: ingest <step> | github <scope> | run <task> <scope> [limit] [mode] | review-set <run id> <size> [seed] | review-set-weighted <run id> <size per code> <code,code> [seed] | export [reviews|rq1|rq2] | rq3-sample [seed] | rq3-analyze | rq3-code <set> [limit] | rq3-compare <set> | sql <query>');
 }

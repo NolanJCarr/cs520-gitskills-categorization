@@ -19,6 +19,7 @@
 		format = (value: number) => value.toLocaleString(),
 		showShare = true,
 		compact = false,
+		wrap = false,
 		scale
 	}: {
 		bars: Bar[];
@@ -27,6 +28,8 @@
 		format?: (value: number) => string;
 		showShare?: boolean;
 		compact?: boolean;
+		/** Let long labels wrap instead of truncating them. */
+		wrap?: boolean;
 		/** Value of a full-width bar; defaults to the largest bar. Pass 1 to draw shares against 100%. */
 		scale?: number;
 	} = $props();
@@ -39,7 +42,7 @@
 	{#each bars as bar (bar.key)}
 		<li title={bar.title}>
 			<div class="flex items-baseline justify-between gap-3 text-sm">
-				<span class="min-w-0 truncate text-foreground">
+				<span class={['min-w-0 text-foreground', !wrap && 'truncate']}>
 					{bar.label}
 					{#if bar.hint}<span class="ml-1 text-xs text-muted-foreground tabular-nums">{bar.hint}</span>{/if}
 				</span>
