@@ -2,6 +2,16 @@
 
 Every project decision, newest first, with why we made it and what else we considered. Add new entries at the top.
 
+## RQ3 results
+
+*2026-12-01*
+
+**Decision:** Report RQ3 from the resolved `docs/rq3/final.csv`: 23 of 30 versions could be one general skill for their task (8 as is, 15 with settings), and 7 could not. Agreement is reported from the two forms as handed in, over the 30 original sample rows: same verdict for 24 of 30, Cohen's κ 0.68 (approx. 95% interval 0.45–0.91; by task 0.51, 0.64 and 0.85), and 93–96% agreement on checklist items (κ 0.86–0.92).
+
+**Why:** The result contradicts one of the expectations written before reading. Tests were expected to generalize poorly, but 8 of 10 test versions could be one general skill with settings such as the framework profile, about the same as commit messages (7 of 10). Every task has a shared core: 8, 11 and 12 checklist items appear in at least half the versions of commit messages, code review and tests. The 7 versions that were not general bundle the task with a project's own workflow, such as release gates, tracker updates, history rewriting or one app's fixtures and contracts. Calibration added checklist items (C13–C16, R14–R17, T14–T15) and fixed the rules before independent reading. A sampled version was replaced only when both readers marked it off task, which happened once (tests #1, replaced by reserve #11).
+
+**Considered:** Percentile bootstrap intervals for κ, which the readers' own summary used (0.44–0.89 overall); the site uses the same approximate interval as every other κ in the project.
+
 ## RQ3 tasks and sample
 
 *2026-12-01*

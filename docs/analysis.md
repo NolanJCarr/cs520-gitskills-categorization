@@ -45,7 +45,7 @@ How the labels answer each research question, and what about them is still unche
 - **What we compare:** The selected tasks against each other, to see which generalize well and which do not.
 - **How we read it:** A large shared part with small project-specific parts supports one general skill with project settings. Little in common means the variants only look alike from a distance, so separate skills may be reasonable. This is a case study, not a dataset-wide estimate of reinvention.
 - **How we check it:** Two people read the same examples, and we report where they agree and disagree.
-- **So far:** The plan and the sample are fixed (2026-12-01). The 30 versions, 6 reserves and 9 calibration versions are listed in `docs/rq3/sample.csv`. Reading hasn't started.
+- **So far:** Done (2026-12-01). 23 of 30 versions could be one general skill for their task: commit messages 3 as is, 4 with settings and 3 not general; code review 2, 6 and 2; tests 3, 5 and 2. Tests generalized about as well as commit messages, against our expectation. Before discussion the readers gave the same verdict for 24 of 30 (Cohen's κ 0.68, approx. 95% interval 0.45–0.91) and agreed on 93–96% of checklist items (κ 0.86–0.92). Every task has a shared core of 8 to 12 checklist items found in at least half its versions. Results: `npm run pipeline:cli -- rq3-analyze`, which writes `src/lib/data/rq3.json`.
 
 ## Known limits
 

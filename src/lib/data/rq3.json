@@ -1,0 +1,503 @@
+{
+	"generatedAt": "2026-12-01T18:34:16.900Z",
+	"readers": [
+		"Nolan",
+		"Walter"
+	],
+	"tasks": [
+		{
+			"key": "commit",
+			"name": "Write commit messages",
+			"expected": "Generalizes well",
+			"versions": 10,
+			"replaced": 0,
+			"verdicts": {
+				"as-is": 3,
+				"settings": 4,
+				"no": 3
+			},
+			"items": [
+				{
+					"id": "C6",
+					"label": "Explain what or why in the body, or follow body formatting or wrapping rules",
+					"share": 1,
+					"core": true
+				},
+				{
+					"id": "C5",
+					"label": "Follow subject length, mood, capitalization, or punctuation rules",
+					"share": 0.9,
+					"core": true
+				},
+				{
+					"id": "C1",
+					"label": "Look at the changes first (git status, diff, staged files, or equivalents)",
+					"share": 0.6,
+					"core": true
+				},
+				{
+					"id": "C3",
+					"label": "Use Conventional Commits types (feat, fix, etc.)",
+					"share": 0.6,
+					"core": true
+				},
+				{
+					"id": "C4",
+					"label": "Use a scope in the subject, including an explicitly optional scope",
+					"share": 0.6,
+					"core": true
+				},
+				{
+					"id": "C10",
+					"label": "Follow rules about AI attribution or co-author lines",
+					"share": 0.6,
+					"core": true
+				},
+				{
+					"id": "C8",
+					"label": "Run checks before committing or follow an explicit hook policy",
+					"share": 0.5,
+					"core": true
+				},
+				{
+					"id": "C12",
+					"label": "Give example commit messages",
+					"share": 0.5,
+					"core": true
+				},
+				{
+					"id": "C2",
+					"label": "Keep commits atomic: one logical change, split or stage selectively",
+					"share": 0.4,
+					"core": false
+				},
+				{
+					"id": "C7",
+					"label": "Mark breaking changes or include issue, ticket, or other commit footers",
+					"share": 0.4,
+					"core": false
+				},
+				{
+					"id": "C11",
+					"label": "Follow rules about when to push or never push",
+					"share": 0.4,
+					"core": false
+				},
+				{
+					"id": "C13",
+					"label": "Infer commit conventions from repository history or configuration",
+					"share": 0.4,
+					"core": false
+				},
+				{
+					"id": "C14",
+					"label": "Screen changes for secrets or unintended files before staging or committing",
+					"share": 0.3,
+					"core": false
+				},
+				{
+					"id": "C9",
+					"label": "Confirm the proposed message or get explicit approval before committing",
+					"share": 0.2,
+					"core": false
+				},
+				{
+					"id": "C16",
+					"label": "Restrict which branches may receive commits or when existing commits may be amended",
+					"share": 0.1,
+					"core": false
+				},
+				{
+					"id": "C15",
+					"label": "Verify or report the commit result after committing",
+					"share": 0,
+					"core": false
+				}
+			],
+			"settings": [
+				"VCS adapter; plain subject rules; trailer policy; push helper",
+				"Guard command and exclusions; required bullet body",
+				"Fixed prefix; approval and hook policy",
+				"AI attribution template; scope list"
+			],
+			"specificKinds": [
+				{
+					"key": "team-rules",
+					"n": 7
+				},
+				{
+					"key": "commands",
+					"n": 5
+				},
+				{
+					"key": "paths",
+					"n": 4
+				},
+				{
+					"key": "names",
+					"n": 4
+				},
+				{
+					"key": "stack",
+					"n": 2
+				}
+			],
+			"agreement": {
+				"verdict": {
+					"items": 10,
+					"agree": 7,
+					"kappa": 0.5081967213114753,
+					"low": 0.04257215700768363,
+					"high": 0.973821285615267
+				},
+				"checklist": {
+					"items": 160,
+					"agree": 154,
+					"kappa": 0.9249413604378421,
+					"low": 0.8660188144793923,
+					"high": 0.983863906396292
+				},
+				"onTask": {
+					"items": 10,
+					"agree": 10
+				}
+			}
+		},
+		{
+			"key": "review",
+			"name": "Review code changes",
+			"expected": "In between",
+			"versions": 10,
+			"replaced": 0,
+			"verdicts": {
+				"as-is": 2,
+				"settings": 6,
+				"no": 2
+			},
+			"items": [
+				{
+					"id": "R11",
+					"label": "Suggest concrete fixes",
+					"share": 1,
+					"core": true
+				},
+				{
+					"id": "R1",
+					"label": "Get the changes to review (diff, branch, staged files, PR)",
+					"share": 0.9,
+					"core": true
+				},
+				{
+					"id": "R10",
+					"label": "Follow a prescribed output structure, with file and line where requested",
+					"share": 0.9,
+					"core": true
+				},
+				{
+					"id": "R16",
+					"label": "Specify what to report when findings are absent or validation is incomplete",
+					"share": 0.9,
+					"core": true
+				},
+				{
+					"id": "R9",
+					"label": "Rank or label findings by severity",
+					"share": 0.8,
+					"core": true
+				},
+				{
+					"id": "R2",
+					"label": "Check correctness and bugs",
+					"share": 0.7,
+					"core": true
+				},
+				{
+					"id": "R5",
+					"label": "Check readability, style and maintainability",
+					"share": 0.7,
+					"core": true
+				},
+				{
+					"id": "R4",
+					"label": "Check performance",
+					"share": 0.6,
+					"core": true
+				},
+				{
+					"id": "R6",
+					"label": "Assess tests and coverage",
+					"share": 0.6,
+					"core": true
+				},
+				{
+					"id": "R3",
+					"label": "Check security",
+					"share": 0.5,
+					"core": true
+				},
+				{
+					"id": "R7",
+					"label": "Check design and architecture",
+					"share": 0.5,
+					"core": true
+				},
+				{
+					"id": "R8",
+					"label": "Check against project-specific rules or discover and apply local standards",
+					"share": 0.4,
+					"core": false
+				},
+				{
+					"id": "R13",
+					"label": "Use several review passes or sub-agents",
+					"share": 0.3,
+					"core": false
+				},
+				{
+					"id": "R12",
+					"label": "Keep the review explicitly read-only",
+					"share": 0.2,
+					"core": false
+				},
+				{
+					"id": "R14",
+					"label": "Run validation commands or tests to substantiate the review",
+					"share": 0.2,
+					"core": false
+				},
+				{
+					"id": "R15",
+					"label": "Assess user-facing interaction or accessibility",
+					"share": 0.1,
+					"core": false
+				},
+				{
+					"id": "R17",
+					"label": "Apply fixes or refactor the reviewed changes",
+					"share": 0,
+					"core": false
+				}
+			],
+			"settings": [
+				"Design review rubric; policy follow-up and lint rule defaults",
+				"Rule and risk map locations; rule status and approval policy",
+				"Stack and path triage; portability rules; evidence format",
+				"Static review tool adapter; focus and severity controls",
+				"Issue tracker discovery adapter; review artifact path",
+				"Frontend file scope; upstream guideline source"
+			],
+			"specificKinds": [
+				{
+					"key": "names",
+					"n": 7
+				},
+				{
+					"key": "paths",
+					"n": 7
+				},
+				{
+					"key": "team-rules",
+					"n": 7
+				},
+				{
+					"key": "commands",
+					"n": 5
+				},
+				{
+					"key": "stack",
+					"n": 2
+				},
+				{
+					"key": "domain",
+					"n": 1
+				}
+			],
+			"agreement": {
+				"verdict": {
+					"items": 10,
+					"agree": 8,
+					"kappa": 0.6428571428571429,
+					"low": 0.2001382704335699,
+					"high": 1
+				},
+				"checklist": {
+					"items": 170,
+					"agree": 158,
+					"kappa": 0.8569224295132558,
+					"low": 0.778878147752683,
+					"high": 0.9349667112738286
+				},
+				"onTask": {
+					"items": 10,
+					"agree": 10
+				}
+			}
+		},
+		{
+			"key": "tests",
+			"name": "Write unit and integration tests",
+			"expected": "Generalizes poorly",
+			"versions": 10,
+			"replaced": 1,
+			"verdicts": {
+				"as-is": 3,
+				"settings": 5,
+				"no": 2
+			},
+			"items": [
+				{
+					"id": "T1",
+					"label": "Specify what to test, including behavior, edge cases, or errors",
+					"share": 1,
+					"core": true
+				},
+				{
+					"id": "T12",
+					"label": "Avoid brittle or nondeterministic tests (no implementation details, no sleeps, or similar rules)",
+					"share": 1,
+					"core": true
+				},
+				{
+					"id": "T5",
+					"label": "Use mocking, fakes, or test doubles",
+					"share": 0.9,
+					"core": true
+				},
+				{
+					"id": "T8",
+					"label": "Distinguish unit, slice, integration, or other test levels",
+					"share": 0.9,
+					"core": true
+				},
+				{
+					"id": "T15",
+					"label": "Keep tests focused on a single behavior or use meaningful, specific assertions",
+					"share": 0.9,
+					"core": true
+				},
+				{
+					"id": "T3",
+					"label": "Follow explicit naming conventions for tests or files",
+					"share": 0.8,
+					"core": true
+				},
+				{
+					"id": "T4",
+					"label": "Use a named test framework or tool",
+					"share": 0.8,
+					"core": true
+				},
+				{
+					"id": "T11",
+					"label": "Run the tests or fix failures and rerun",
+					"share": 0.8,
+					"core": true
+				},
+				{
+					"id": "T7",
+					"label": "Manage fixtures, setup, cleanup, or state isolation",
+					"share": 0.7,
+					"core": true
+				},
+				{
+					"id": "T13",
+					"label": "Provide test code examples or templates",
+					"share": 0.7,
+					"core": true
+				},
+				{
+					"id": "T2",
+					"label": "Structure tests (Arrange-Act-Assert, Given-When-Then, or equivalent)",
+					"share": 0.6,
+					"core": true
+				},
+				{
+					"id": "T10",
+					"label": "Specify where test files go",
+					"share": 0.5,
+					"core": true
+				},
+				{
+					"id": "T9",
+					"label": "Meet an explicit coverage target",
+					"share": 0.4,
+					"core": false
+				},
+				{
+					"id": "T6",
+					"label": "Use table-driven or parameterized tests",
+					"share": 0.2,
+					"core": false
+				},
+				{
+					"id": "T14",
+					"label": "Use coverage reports to target gaps or verify coverage gains",
+					"share": 0,
+					"core": false
+				}
+			],
+			"settings": [
+				"Jest framework profile; React test adapter where applicable",
+				"PHPUnit or Pest profile and module runner; explicit opt-in; local standards and ownership references; escalation and reporting rules",
+				"Go test conventions; local database fixture adapter",
+				"Generator agent and model; test levels and coverage by component tier; real and mocked boundaries; colocated file naming",
+				"Jest and ts-jest profile; colocated test files; engine and route test scope; coverage targets"
+			],
+			"specificKinds": [
+				{
+					"key": "stack",
+					"n": 7
+				},
+				{
+					"key": "commands",
+					"n": 6
+				},
+				{
+					"key": "names",
+					"n": 6
+				},
+				{
+					"key": "team-rules",
+					"n": 6
+				},
+				{
+					"key": "paths",
+					"n": 5
+				},
+				{
+					"key": "domain",
+					"n": 3
+				}
+			],
+			"agreement": {
+				"verdict": {
+					"items": 10,
+					"agree": 9,
+					"kappa": 0.8507462686567164,
+					"low": 0.5732210053464168,
+					"high": 1
+				},
+				"checklist": {
+					"items": 150,
+					"agree": 144,
+					"kappa": 0.9132613723978411,
+					"low": 0.8452582883577485,
+					"high": 0.9812644564379337
+				},
+				"onTask": {
+					"items": 10,
+					"agree": 10
+				}
+			}
+		}
+	],
+	"agreement": {
+		"verdict": {
+			"items": 30,
+			"agree": 24,
+			"kappa": 0.6814159292035399,
+			"low": 0.45340823800846897,
+			"high": 0.9094236203986108
+		}
+	}
+}

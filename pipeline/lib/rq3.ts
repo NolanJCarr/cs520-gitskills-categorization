@@ -40,18 +40,21 @@ export interface Rq3Task {
 	code: string;
 	/** Extra SQL condition on the model's task verb and object. */
 	where: string;
+	/** What we expected before reading (docs/rq3.md). */
+	expected: string;
 }
 
 /** Chosen to span how well a task should generalize: commits well, code review in between, tests poorly. */
 export const RQ3_TASKS: Rq3Task[] = [
-	{ key: 'commit', name: 'Write commit messages', code: 'E1', where: 'true' },
+	{ key: 'commit', name: 'Write commit messages', code: 'E1', where: 'true', expected: 'Generalizes well' },
 	{
 		key: 'review',
 		name: 'Review code changes',
 		code: 'B1',
-		where: `regexp_matches(task_object, '(code|pull request|merge request|diff|change)') AND NOT regexp_matches(task_object, '(plan|audit|security|accessibility)')`
+		where: `regexp_matches(task_object, '(code|pull request|merge request|diff|change)') AND NOT regexp_matches(task_object, '(plan|audit|security|accessibility)')`,
+		expected: 'In between'
 	},
-	{ key: 'tests', name: 'Write unit and integration tests', code: 'C1', where: `task_verb IN ('write', 'generate', 'create', 'add')` }
+	{ key: 'tests', name: 'Write unit and integration tests', code: 'C1', where: `task_verb IN ('write', 'generate', 'create', 'add')`, expected: 'Generalizes poorly' }
 ];
 
 interface Candidate {

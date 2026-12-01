@@ -2,8 +2,9 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import BarList from '#lib/components/BarList.svelte';
 	import AccuracyCard from '#lib/components/AccuracyCard.svelte';
+	import VerdictBars from '#lib/components/VerdictBars.svelte';
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
-	import { contextReview, headlineContext, loadResults, mainReview, rq1, rq2, weightedReview } from '#lib/data/index.ts';
+	import { contextReview, headlineContext, loadResults, mainReview, rq1, rq2, rq3, weightedReview } from '#lib/data/index.ts';
 	import { groupName } from '#lib/labels.ts';
 	import { milestones, project, researchQuestions } from '#lib/project.ts';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
@@ -35,6 +36,10 @@
 	const copied = rq2 ? rq2.overall.copied / rq2.overall.unique : null;
 	const copiedFiles = rq2 ? rq2.groups.reduce((sum, g) => sum + g.copiedFiles, 0) / rq2.groups.reduce((sum, g) => sum + g.files, 0) : null;
 
+
+	// RQ3: how many read versions could be one general skill, as is or with settings.
+	const general = rq3 ? rq3.tasks.reduce((sum, t) => sum + t.verdicts['as-is'] + t.verdicts.settings, 0) : 0;
+	const read = rq3 ? rq3.tasks.reduce((sum, t) => sum + t.versions, 0) : 0;
 
 	const timelineDot: Record<string, string> = {
 		done: 'bg-foreground-emphasis border-foreground-emphasis',
@@ -106,6 +111,15 @@
 						showShare={false}
 						scale={1}
 					/>
+				</li>
+			{/if}
+			{#if rq3}
+				<li class="grid gap-5 py-7 md:grid-cols-2 md:gap-12">
+					{@render finding(
+						`Most versions of a common task could be one general skill.`,
+						`Two of us read 10 versions each of three common tasks, written by different owners. ${general} of ${read} could be replaced by one general skill, usually with a few settings such as the commit types or the test framework. Unit tests generalized about as well as commit messages, which we did not expect.`
+					)}
+					<VerdictBars tasks={rq3.tasks} />
 				</li>
 			{/if}
 			{#if mainReview && contextReview}

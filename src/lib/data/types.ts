@@ -256,3 +256,36 @@ export interface ReviewSummary {
 	/** Every reviewer's verdicts after seeing the label, first reviewer first. */
 	verdictsByReviewer: { reviewer: string; verdicts: Count[] }[];
 }
+
+export type Rq3Verdict = 'as-is' | 'settings' | 'no';
+
+/** Agreement between the two RQ3 readers before discussion, on the original sample rows. */
+export interface Rq3Agreement {
+	items: number;
+	agree: number;
+	kappa: number;
+	low: number;
+	high: number;
+}
+
+/** RQ3: a hand-read case study of three tasks (docs/rq3.md), from the readers' forms and the resolved final.csv. */
+export interface Rq3Results {
+	generatedAt: string;
+	readers: [string, string];
+	tasks: {
+		key: string;
+		name: string;
+		expected: string;
+		/** Versions in the final sample, after replacing off-task ones. */
+		versions: number;
+		replaced: number;
+		verdicts: Record<Rq3Verdict, number>;
+		/** Checklist items with the share of versions that contain them, most common first. `core` is at least half. */
+		items: { id: string; label: string; share: number; core: boolean }[];
+		/** Settings named for `settings` verdicts, one entry per version. */
+		settings: string[];
+		specificKinds: Count[];
+		agreement: { verdict: Rq3Agreement; checklist: Rq3Agreement; onTask: { items: number; agree: number } };
+	}[];
+	agreement: { verdict: Rq3Agreement };
+}
