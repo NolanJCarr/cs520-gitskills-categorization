@@ -85,3 +85,18 @@ We read the answer from the verdict split and the core. A large core with a few 
 - **Small:** 10 versions per task describe these tasks and these owners, not every task.
 - **Judged by people:** the verdict is a judgment. Two independent readers and their agreement show how much it depends on who reads.
 - **Not every version:** the sample only covers working repositories and high-confidence labels. Catalog versions, which are often general already, are left out on purpose.
+
+## Extension: coding more versions with the model
+
+Added on 2026-12-01, after the human reading and before any model coding. The human study above stays as it is. This extension tests whether its answer holds for many more versions of the same three tasks.
+
+**Why:** 10 versions per task give wide ranges (40–94% per task), too wide to compare the tasks. Two people can't read hundreds of skills before the deadline, so Claude (`claude-opus-5-5`) codes them with the same checklists, rules and verdict definitions, after a check that it agrees with the readers.
+
+**Steps:**
+
+1. **Prompt:** the model receives the coding rules and the task's checklist from `docs/rq3/checklists.md` and the verdict definitions above, verbatim, plus one skill's snapshot text. It answers with the same form fields, constrained to the allowed values. The prompt is tuned **only on the 9 calibration versions**, against the readers' calibration coding. Then it is frozen, and its hash is recorded.
+2. **Validation:** the frozen prompt codes the 30 human-coded sample versions (with tests #11 in place of #1, as in `final.csv`). The model's verdicts and checklists are compared with `final.csv`. **Pass rule, fixed now:** verdict κ of at least 0.60 across the 30 (the two readers reached 0.68) and checklist agreement of at least 90%. If it fails, the extension is reported as failed and RQ3 rests on the human study alone.
+3. **Scaled sample:** if it passes, `rq3-sample` draws 200 more versions per task with the same rules and seed 2. These never overlap the 45 already drawn, and edited copies of each other are skipped. The model codes all 600.
+4. **Analysis:** for each task, the share of versions that could be one general skill (as is or with settings) with a 95% Wilson interval, the verdict split, and the share of each checklist item. A χ² test on the 3 × 2 table (task × general or not) with Cramér's V shows whether the tasks differ.
+
+**Reading the result:** the scaled shares describe the eligible versions of these three tasks as Claude codes them, and the validation shows how close that is to the readers. They do not cover other tasks.
