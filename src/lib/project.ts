@@ -48,7 +48,7 @@ export const limits: { title: string; detail: string }[] = [
 	{ title: 'Labels changed after the review', detail: 'A second labeling pass changed 4.3% of skills after the random review; only 15 of them were spot-checked.' },
 	{ title: 'Edited copies', detail: 'RQ2 counts identical files only. Edited copies and most forks are missing, so its shares are a lower bound on copying.' },
 	{ title: 'No ranges on the RQ2 shares', detail: "A skill's copies do not split cleanly by owner, so the copied shares have no intervals." },
-	{ title: 'RQ3 covers three tasks', detail: 'The shares describe versions of these three tasks in working repositories, not every task. 600 of the 630 versions were coded by Claude, which matched our reading on 27 of 30 but leaned slightly toward calling versions general.' },
+	{ title: 'RQ3 covers three tasks', detail: 'The shares describe versions of these three tasks in working repositories, not every task. 600 of the 630 versions were coded by Claude, which matched our reading on 27 of 30 verdicts but called 25 of them general where we called 23, so its shares may run about 7 points high.' },
 	{ title: 'Facets', detail: 'Form, specificity, target agent and the other extra fields on the Explore page have no human check.' }
 ];
 

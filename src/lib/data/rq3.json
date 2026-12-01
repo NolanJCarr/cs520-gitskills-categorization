@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-01T19:09:24.568Z",
+	"generatedAt": "2026-12-01T19:34:16.563Z",
 	"readers": [
 		"Nolan",
 		"Walter"
@@ -536,7 +536,32 @@
 			},
 			"passed": true,
 			"lenient": 2,
-			"strict": 0
+			"strict": 0,
+			"humanGeneral": 23,
+			"modelGeneral": 25,
+			"byReader": [
+				{
+					"items": 30,
+					"agree": 28,
+					"kappa": 0.8859315589353612,
+					"low": 0.7332013421955832,
+					"high": 1
+				},
+				{
+					"items": 30,
+					"agree": 24,
+					"kappa": 0.6616541353383458,
+					"low": 0.4195031099150093,
+					"high": 0.9038051607616824
+				}
+			],
+			"readersOnSame": {
+				"items": 30,
+				"agree": 24,
+				"kappa": 0.6727272727272727,
+				"low": 0.43850118995415444,
+				"high": 0.906953355500391
+			}
 		},
 		"scale": {
 			"tasks": [

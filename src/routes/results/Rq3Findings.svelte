@@ -25,6 +25,9 @@
 	);
 	const scaled = $derived(scale ? scale.tasks.reduce((sum, t) => sum + t.general.of, 0) : 0);
 	const checklistAgreement = $derived(rq3.tasks.map((t) => t.agreement.checklist.agree / t.agreement.checklist.items));
+	// How much more often the model called a version general than the readers did, on the 30 both coded.
+	const lean = $derived(model ? (model.validation.modelGeneral - model.validation.humanGeneral) / model.validation.verdict.items : 0);
+	const points = (share: number) => `${Math.round(share * 100)} points`;
 	const pValue = (p: number) => (p < 0.001 ? 'p < 0.001' : `p = ${p.toFixed(3)}`);
 </script>
 
@@ -65,8 +68,8 @@
 		<div class="flex max-w-3xl flex-col gap-1.5">
 			<h3 class="text-base font-semibold tracking-[-0.01em]">Can the model's coding be trusted?</h3>
 			<p class="text-sm leading-relaxed text-muted-foreground">
-				Claude ({model.model}) used the readers' checklists and rules word for word. We fixed a pass mark before running it: on the 30 versions we read, at least κ 0.60 on verdicts and 90% on checklist items. It reached {model.validation.verdict.agree} of {model.validation.verdict.items} verdicts ({kappa(model.validation.verdict)}, likely between {range(model.validation.verdict)}) and {percent(model.validation.checklist.agree / model.validation.checklist.items)} of checklist items, closer to our final answers than the two readers were to each other.
-				{#if model.validation.lenient && !model.validation.strict}Each time it disagreed with us about whether a version could be general ({model.validation.lenient} versions), it said yes where we said no, so its shares may run a little high.{:else if model.validation.lenient > model.validation.strict}When it disagreed with us about whether a version could be general, it more often said yes ({model.validation.lenient} of {model.validation.lenient + model.validation.strict}), so its shares may run a little high.{/if}
+				Claude ({model.model}) used the readers' checklists and rules word for word. We fixed a pass mark before running it: on the 30 versions we read, at least κ 0.60 on verdicts and 90% on checklist items. It reached {model.validation.verdict.agree} of {model.validation.verdict.items} verdicts ({kappa(model.validation.verdict)}, likely between {range(model.validation.verdict)}) and {percent(model.validation.checklist.agree / model.validation.checklist.items)} of checklist items. Against each reader's own answers, before discussion, it agreed about as well as the two readers agreed with each other ({model.validation.byReader.map((a) => a.kappa.toFixed(2)).join(' and ')}, against {model.validation.readersOnSame.kappa.toFixed(2)}).
+				{#if lean > 0}It leans toward calling versions general: on those 30 it called {model.validation.modelGeneral} general where we called {model.validation.humanGeneral}, about {points(lean)} more, so its shares may run that much high.{scale ? ` Even ${points(lean)} lower, every task would still be mostly general (${scale.tasks.map((t) => percent(Math.max(0, t.general.share - lean))).join(', ')}).` : ''}{/if}
 				Its prompt was checked only on 9 separate calibration versions and was not changed after that.
 			</p>
 		</div>

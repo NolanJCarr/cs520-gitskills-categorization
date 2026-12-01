@@ -304,7 +304,7 @@ export interface Rq3Share {
 export interface Rq3ModelResults {
 	model: string;
 	promptHash: string;
-	/** Against the readers' calibration coding (the only set the prompt could be tuned on). */
+	/** Against the first reader form's calibration rows (the only set the prompt could be tuned on). */
 	calibration: { verdict: Rq3Agreement; checklist: Rq3Agreement };
 	/** Against the resolved final.csv on the 30 human-coded versions, with the pass rule fixed beforehand. */
 	validation: {
@@ -314,6 +314,12 @@ export interface Rq3ModelResults {
 		/** Disagreements where the model was more general than the readers, and less. */
 		lenient: number;
 		strict: number;
+		/** Versions called general (as is or with settings) by the readers' final answers and by the model. */
+		humanGeneral: number;
+		modelGeneral: number;
+		/** Verdict agreement with each reader's own form, before discussion, next to the readers' agreement with each other on the same 30. */
+		byReader: Rq3Agreement[];
+		readersOnSame: Rq3Agreement;
 	};
 	scale: {
 		tasks: {

@@ -134,8 +134,9 @@ export function analyzeRq3() {
 }
 
 /**
- * The model's codings of one set against the human answer: the readers' calibration coding (done together,
- * so both forms agree) for `calibration`, and the resolved final.csv for `validation`.
+ * The model's codings of one set against the human answer: for `calibration`, the calibration rows of the
+ * first reader form by file name (the readers coded these together, and their forms differ on one checklist
+ * item, commit #14); for `validation`, the resolved final.csv.
  */
 export function compareRq3Model(set: 'calibration' | 'validation') {
 	const model = new Map(read(`model-${set}.csv`).map((r) => [key(r), r]));
@@ -162,6 +163,8 @@ export function compareRq3Model(set: 'calibration' | 'validation') {
 		checklist,
 		onTask,
 		items: pairs.length,
+		humanGeneral: pairs.filter(([g]) => general(g)).length,
+		modelGeneral: pairs.filter(([, m]) => general(m)).length,
 		lenient: pairs.filter(([g, m]) => !general(g) && general(m)).length,
 		strict: pairs.filter(([g, m]) => general(g) && !general(m)).length
 	};
@@ -188,11 +191,20 @@ function modelResults(): Rq3ModelResults | null {
 	const validation = compareRq3Model('validation');
 	const passed = validation.verdict.kappa >= 0.6 && validation.checklist.agree / validation.checklist.items >= 0.9;
 	const coded = read('model-validation.csv');
+	// A like-for-like check: the model against each reader's own form, and the readers against each other, on the same 30.
+	const modelRows = new Map(coded.map((r) => [key(r), r]));
+	const keys = read('final.csv').map(key);
+	const forms = readdirSync(DIR)
+		.filter((f) => /^form-.+\.csv$/.test(f) && f !== 'form.csv')
+		.map((f) => new Map(read(f).map((r) => [key(r), r])));
+	const versus = (x: Map<string, Row>, y: Map<string, Row>) => agreement(keys.map((k) => ({ a: verdictOf(x.get(k)!), b: verdictOf(y.get(k)!) })));
+	const byReader = forms.map((form) => versus(modelRows, form));
+	const readersOnSame = versus(forms[0], forms[1]);
 	const result: Rq3ModelResults = {
 		model: coded[0]?.model ?? '',
 		promptHash: coded[0]?.prompt_hash ?? '',
 		calibration: { verdict: calibration.verdict, checklist: calibration.checklist },
-		validation: { verdict: validation.verdict, checklist: validation.checklist, passed, lenient: validation.lenient, strict: validation.strict },
+		validation: { verdict: validation.verdict, checklist: validation.checklist, passed, lenient: validation.lenient, strict: validation.strict, humanGeneral: validation.humanGeneral, modelGeneral: validation.modelGeneral, byReader, readersOnSame },
 		scale: null
 	};
 	if (!passed || !existsSync(join(DIR, 'model-scale.csv'))) return result;
