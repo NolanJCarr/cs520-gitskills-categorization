@@ -38,14 +38,14 @@ How the labels answer each research question, and what about them is still unche
 
 **Question:** For selected common tasks, could the different versions be generalized?
 
-**Method:** A small case study of 3 common tasks: two people read about 10 variants per task from different owners and compare them.
+**Method:** A small case study of 3 common tasks: two people read 10 versions per task from different owners and compare them. The full protocol is in [rq3.md](rq3.md).
 
-- **What we count:** About 10 variants from different owners for each of 3 common tasks, such as writing commit messages, reviewing code and planning implementation. The existing labels find candidates, and reading the skills confirms they do the same task.
+- **What we count:** 10 versions from different owners for each of 3 tasks picked to span how well a task should generalize: writing commit messages (expected to generalize well), reviewing code changes (in between) and writing unit and integration tests (expected to generalize poorly). A seeded draw from high-confidence labels in working repositories finds them, and reading confirms they do the task.
 - **What we measure:** For each task: what the variants share, what is project-specific, and whether one general skill could cover them.
 - **What we compare:** The selected tasks against each other, to see which generalize well and which do not.
 - **How we read it:** A large shared part with small project-specific parts supports one general skill with project settings. Little in common means the variants only look alike from a distance, so separate skills may be reasonable. This is a case study, not a dataset-wide estimate of reinvention.
 - **How we check it:** Two people read the same examples, and we report where they agree and disagree.
-- **So far:** Not started.
+- **So far:** The plan and the sample are fixed (2026-12-01). The 30 versions, 6 reserves and 9 calibration versions are listed in `docs/rq3/sample.csv`. Reading hasn't started.
 
 ## Known limits
 

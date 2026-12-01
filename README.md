@@ -45,6 +45,7 @@ npm run pipeline:cli -- run context sample 200
 npm run pipeline:cli -- review-set context-20261018-144151 50
 npm run pipeline:cli -- review-set-weighted context-20261018-144151 20 P2,U1
 npm run pipeline:cli -- export             # or: export reviews, export rq1, export rq2 (only those summaries)
+npm run pipeline:cli -- rq3-sample 1       # the RQ3 reading sample (docs/rq3.md); texts go to data/rq3/
 ```
 
 ## Tech Stack

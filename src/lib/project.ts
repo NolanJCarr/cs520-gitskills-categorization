@@ -36,8 +36,8 @@ export const researchQuestions: { id: string; title: string; question: string; a
 		id: 'RQ3',
 		title: 'Can it be generalized?',
 		question: 'For a few common tasks, could the different versions be one general skill?',
-		answer: 'Not started. Two of us will read about 10 versions from different owners for each of 3 common tasks, such as writing commit messages, and record what they share.',
-		status: 'next'
+		answer: 'In progress. We picked 10 versions from different owners for each of three tasks: commit messages, code review and unit tests. Two of us will read them and judge whether one general skill could replace each.',
+		status: 'active'
 	}
 ];
 
@@ -55,9 +55,9 @@ export const milestones: { date: string; title: string; status: Status }[] = [
 	{ date: 'Sep 24', title: 'Project chosen', status: 'done' },
 	{ date: 'Oct 19', title: 'Every skill and repository labeled', status: 'done' },
 	{ date: 'Nov 3', title: 'Labels checked by people', status: 'done' },
-	{ date: 'Nov 3', title: 'RQ1 answered', status: 'done' },
-	{ date: 'Nov 4', title: 'RQ2 answered', status: 'done' },
-	{ date: 'Nov 12', title: 'Mid-point check-in', status: 'next' },
-	{ date: 'Nov–Dec', title: 'RQ3 case study', status: 'later' },
-	{ date: 'Dec 15', title: 'Final report', status: 'later' }
+	{ date: 'Nov 4', title: 'RQ1 and RQ2 answered', status: 'done' },
+	{ date: 'Nov 12', title: 'Mid-point check-in', status: 'done' },
+	{ date: 'Dec 1', title: 'RQ3 sample picked', status: 'done' },
+	{ date: 'Dec 2–6', title: 'RQ3 reading', status: 'next' },
+	{ date: 'Dec 10–15', title: 'Final presentation and report', status: 'later' }
 ];

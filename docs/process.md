@@ -28,6 +28,7 @@ How the categorization works, step by step, and the project timeline. The site's
 | 2026-11-03 | Catalog and personal label review | 40 repositories picked by file count: catalog labels 85% exact code, personal configuration labels 65%. |
 | 2026-11-03 | RQ1 analysis | Purposes counted by unique contents, files and owners; operational projects against catalogs, with Cramér's V 0.18 and owner-resampled intervals. |
 | 2026-11-04 | RQ2 analysis | Exact copies between owners, per purpose: 12.3% of unique skills are copied, and purposes differ only slightly (Cramér's V 0.07). |
+| 2026-12-01 | RQ3 plan and sample | Protocol fixed before reading (docs/rq3.md); a seeded draw of 10 versions, 2 reserves and 3 calibration versions for each of commit messages, code review and tests, one per owner, from working repositories. |
 | 2026-11-05 | Second repository review | A second person blind-guessed the same 50 repositories: the two reviewers agree with each other (κ 0.67) more than with the model (κ 0.45 and 0.29). |
 
 What comes next is on the site's Overview page.
