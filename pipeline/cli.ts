@@ -8,6 +8,7 @@
 //   npm run pipeline:cli -- review-set <run id> <size> [seed]
 //   npm run pipeline:cli -- review-set-weighted <run id> <size per code> <code,code> [seed]
 //   npm run pipeline:cli -- export [reviews|rq1|rq2]
+//   npm run pipeline:cli -- rq3-sample [seed]
 //   npm run pipeline:cli -- sql "SELECT count(*) FROM skills"
 import { all } from './lib/db.ts';
 import { exportAll, exportReviews, exportRq1, exportRq2 } from './lib/export.ts';
@@ -15,6 +16,7 @@ import { fetchGithub } from './lib/github.ts';
 import { ingestFull, ingestMetadata, ingestSample } from './lib/ingest.ts';
 import { listJobs, startJob, type Job } from './lib/jobs.ts';
 import { createFileWeightedReviewSet, createReviewSet } from './lib/review.ts';
+import { createRq3Sample } from './lib/rq3.ts';
 import { createRun } from './lib/runs.ts';
 
 const [command, ...args] = process.argv.slice(2);
@@ -67,9 +69,12 @@ switch (command) {
 	case 'export':
 		await waitFor(startJob('export', 'export', 'Export JSON summaries', args[0] === 'reviews' ? exportReviews : args[0] === 'rq1' ? exportRq1 : args[0] === 'rq2' ? exportRq2 : exportAll));
 		break;
+	case 'rq3-sample':
+		console.log(await createRq3Sample(args[0] ? Number(args[0]) : undefined));
+		break;
 	case 'sql':
 		console.table(await all(args.join(' ')));
 		break;
 	default:
-		console.log('Commands: ingest <step> | github <scope> | run <task> <scope> [limit] [mode] | review-set <run id> <size> [seed] | review-set-weighted <run id> <size per code> <code,code> [seed] | export [reviews|rq1|rq2] | sql <query>');
+		console.log('Commands: ingest <step> | github <scope> | run <task> <scope> [limit] [mode] | review-set <run id> <size> [seed] | review-set-weighted <run id> <size per code> <code,code> [seed] | export [reviews|rq1|rq2] | rq3-sample [seed] | sql <query>');
 }

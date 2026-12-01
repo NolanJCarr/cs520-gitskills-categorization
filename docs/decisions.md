@@ -2,6 +2,16 @@
 
 Every project decision, newest first, with why we made it and what else we considered. Add new entries at the top.
 
+## RQ3 tasks and sample
+
+*2026-12-01*
+
+**Decision:** RQ3 reads three tasks: writing commit messages (E1), reviewing code changes (B1) and writing unit and integration tests (C1). For each task, a seeded draw (seed 1) gives 10 versions to read, 2 reserves and 3 calibration versions. Each comes from high-confidence final labels, is a body of 500 to 15,000 characters, sits in a non-fork operational project or personal configuration, and has one version per owner, with edited copies skipped. Two readers code each version against a per-task checklist and give a verdict: replaceable by a general skill as is, with settings, or not. Readers read the labeled snapshot, not GitHub. The protocol is in docs/rq3.md.
+
+**Why:** The three tasks are among the most common in the labels (thousands of owners each) and come from three purpose groups. They span the range from a shared convention (commits) to stack-specific work (tests), and we wrote the expected result for each before reading, so the result can contradict it. Catalogs, templates and demos are left out because their skills are written to be general for others. Calibration versions are separate from the sample, so agreement is measured on versions nobody discussed. On 2026-12-01, 15 of the 30 GitHub copies no longer matched the labeled text, so the snapshot is the only stable thing to read.
+
+**Considered:** Implementation planning instead of tests (a narrower spread of expected results); picking the most copied version of each task (it would favour general versions); reading live GitHub pages; letting the readers pick versions.
+
 ## Second repository review
 
 *2026-11-05*
