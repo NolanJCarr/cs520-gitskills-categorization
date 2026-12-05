@@ -26,6 +26,10 @@ Each example has two parts: the steps, which any project would keep, and a setti
   - **Tests (119):**
     - the mocking policy (64) and the framework (52, often Vitest, pytest or Jest)
     - naming (38), integration tests (29), assertions (29) and coverage (25)
+- **A few steps added by us.** Some less common items are fixed steps rather than settings, because they are cheap safeguards:
+  - **Commit messages:** don't stage unintended files or secrets (36% of versions), and report the commit afterwards (40%).
+  - **Code review:** say what was checked when nothing is found (40%).
+  - **Tests:** arrange, act, assert (42%).
 - **Defaults chosen by us.** Each setting's default is a common, cautious choice: never push, read-only reviews, and infer the test framework from the project. These defaults are our judgment, not a finding.
 
 The counts come from simple keyword matches on the model's short notes, so they're approximate.
