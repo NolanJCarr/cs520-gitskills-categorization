@@ -6,6 +6,7 @@
 	import { wilsonInterval, type Rq3Agreement, type Rq3Results } from '#lib/data/index.ts';
 	import { docUrl, researchQuestions } from '#lib/project.ts';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
+	import ExternalLink from '@lucide/svelte/icons/external-link';
 
 	let { rq3 }: { rq3: Rq3Results } = $props();
 
@@ -28,6 +29,13 @@
 	// How much more often the model called a version general than the readers did, on the 30 both coded.
 	const lean = $derived(model ? (model.validation.modelGeneral - model.validation.humanGeneral) / model.validation.verdict.items : 0);
 	const points = (share: number) => `${Math.round(share * 100)} points`;
+	// Example general skills, kept in docs/ because they are long text.
+	const examples = [
+		{ file: 'rq3/examples/commit/SKILL.md', label: 'Write commit messages' },
+		{ file: 'rq3/examples/review/SKILL.md', label: 'Review code changes' },
+		{ file: 'rq3/examples/tests/SKILL.md', label: 'Write unit and integration tests' },
+		{ file: 'rq3/examples/README.md', label: 'How the examples were built, and what they don’t show' }
+	];
 	const pValue = (p: number) => (p < 0.001 ? 'p < 0.001' : `p = ${p.toFixed(3)}`);
 </script>
 
@@ -90,6 +98,25 @@
 				</div>
 			{/each}
 		</div>
+	</div>
+
+	<div class="flex flex-col gap-4">
+		<div class="flex max-w-3xl flex-col gap-1">
+			<h3 class="text-base font-semibold tracking-[-0.01em]">What a general skill could look like</h3>
+			<p class="text-sm leading-relaxed text-muted-foreground">
+				One example per task: the shared core as fixed steps, and the things versions most often configured as settings with a default. These are untested illustrations, not results; nobody has run them against the versions they would replace.
+			</p>
+		</div>
+		<ul class="flex max-w-3xl flex-col divide-y rounded-2xl border bg-card">
+			{#each examples as example (example.file)}
+				<li>
+					<a class="flex items-center justify-between gap-3 px-5 py-3.5 text-sm text-foreground hover:bg-accent/60" href={docUrl(example.file)} target="_blank" rel="noreferrer">
+						<span class="min-w-0">{example.label}</span>
+						<ExternalLink class="size-3.5 shrink-0 text-muted-foreground" />
+					</a>
+				</li>
+			{/each}
+		</ul>
 	</div>
 
 	<Collapsible.Root class="flex flex-col gap-6">
